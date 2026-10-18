@@ -4,6 +4,9 @@ from scipy.optimize import fsolve
 
 from python.parameters import *
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  
+from plotstyle import C
+
 
 def density_flibe(temp_k, pressure_kpa=101.325):
     """Calculate FLiBe density from Humrickhouse (2017), INL-44148.
@@ -151,17 +154,17 @@ def set_xs_path():
     xs_path = None # os.environ.get("OPENMC_CROSS_SECTIONS")
     
     if xs_path is None:
-        # print(f"{C.YELLOW}Warning.{C.END} 'OPENMC_CROSS_SECTIONS' is NOT set in PATH.")
+        # print(f"{C.Y}Warning.{C.X} 'OPENMC_CROSS_SECTIONS' is NOT set in PATH.")
         print(os.path.isfile(xs_path_wsl))
         if os.path.isfile(xs_path_wsl):
-            print(f"{C.YELLOW}Warning.{C.END} 'OPENMC_CROSS_SECTIONS' manually set to {xs_path_wsl}.")
+            print(f"{C.Y}Warning.{C.X} 'OPENMC_CROSS_SECTIONS' manually set to {xs_path_wsl}.")
             return xs_path_wsl
         
         else:
-            sys.exit(f"{C.RED}Fatal. Cannot find cross section XML!{C.END}")
+            sys.exit(f"{C.RED}Fatal. Cannot find cross section XML!{C.X}")
     
     else:
-        print(f"{C.GREEN}'OPENMC_CROSS_SECTIONS' found!{C.END}")
+        print(f"{C.GREEN}'OPENMC_CROSS_SECTIONS' found!{C.X}")
         return xs_path
 
 

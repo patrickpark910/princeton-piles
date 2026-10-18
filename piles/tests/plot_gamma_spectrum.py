@@ -7,8 +7,9 @@ Run from the repository root:
 Requires matplotlib, numpy, and pandas. No OpenMC installation is required.
 Rates are in photons/s per energy bin, as in the CSV file. Select pairs by
 the sum of photons_per_s across all energy bins, not by the largest peak.
-Both axes use logarithmic scales. If the first bin starts at zero, the
-energy axis starts at that bin's midpoint.
+The energy axis is logarithmic. The rate axis is symmetric-logarithmic:
+it is linear from 0 to 1e-3 and logarithmic above 1e-3. The energy axis
+is in keV and spans 10 keV to 20 MeV.
 """
 
 import argparse
@@ -23,7 +24,7 @@ import pandas as pd
 
 
 DEFAULT_CSV = (Path(__file__).resolve().parents[1] / 'outputs'
-               / 'a02_flibe_900K_U238_0001.00kgm3_1e6x10' / 'total.csv')
+               / 'a02_flibe_900K_U238_0001.00kgm3_1e5x100' / 'total.csv')
 TOP_COUNT = 24
 
 
@@ -54,9 +55,7 @@ def plot_spectra(data, top, output):
     if np.any(high_indices != low_indices + 1):
         raise ValueError('The spectra must use a common energy grid without overlapping bins.')
     data = data.assign(bin_index=low_indices)
-    midpoints = (edges[:-1] + edges[1:]) / 2000.
-    # Zero cannot appear on a logarithmic axis. Retain its bin's midpoint.
-    energy_min = edges[0] / 1000. if edges[0] > 0. else midpoints[0]
+    midpoints = (edges[:-1] + edges[1:]) / 2.
     groups = data.groupby(['nuclide', 'component'])
     colors = list(plt.get_cmap('tab20').colors) + list(plt.get_cmap('Dark2').colors[:4])
     styles = {'prompt': '-', 'daughter': '--', 'passive': ':'}
@@ -68,15 +67,17 @@ def plot_spectra(data, top, output):
             rates = np.zeros(len(edges) - 1)
             np.add.at(rates, group.bin_index.to_numpy(), group.photons_per_s.to_numpy())
             label = f'{rank:2d}. {nuclide} ({component}): {total:.3e} /s'
-            ax.stairs(np.where(rates > 0., rates, np.nan), edges / 1000.,
+            ax.stairs(np.where(rates > 0., rates, np.nan), edges,
                       baseline=None, color=colors[rank - 1],
                       linestyle=styles.get(component, '-'), linewidth=1.2, label=label)
             # Mark positive bins so that isolated narrow peaks remain visible.
             positive = rates > 0.
             ax.plot(midpoints[positive], rates[positive], '.', color=colors[rank - 1],
                     markersize=2.5)
-        ax.set(xscale='log', yscale='log', xlim=(energy_min, edges[-1] / 1000.),
-               xlabel='Gamma energy [MeV]', ylabel='Photon rate [photons/s per bin]',
+        ax.set_yscale('symlog', linthresh=1e-3)
+        ax.set_ylim(bottom=0.)
+        ax.set(xscale='log', xlim=(10., 2e4),
+               xlabel='Gamma energy [keV]', ylabel='Photon rate [photons/s per bin]',
                title=f'Gamma spectra: {len(top)} highest isotope-component combinations\n'
                      'Ranked by total photon rate across all energy bins')
         ax.grid(True, which='major', alpha=0.25)

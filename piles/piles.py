@@ -1,10 +1,13 @@
 from pathlib import Path
 import argparse
-import os
+import os, sys
 
 from python.model      import Pile
 from python.parameters import *
 from python.utilities  import *
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  
+from plotstyle import C
 
 
 def main():

@@ -3,6 +3,9 @@ import openmc
 from python.parameters import *
 from python.utilities  import *
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  
+from plotstyle import C
+
 class Geometry:
 
     def build_geometry(self):
@@ -52,6 +55,8 @@ class Geometry:
             box_shape = (face_length, face_length, pile_depth)
             box.fill = openmc.model.create_triso_lattice(trisos, lower_left, lengths / np.array(box_shape), (20, 20, 50), self.m_breeder)
 
+        vol_triso = n_triso * 4/3 * 3.1415 * TRISO_RADII[-1]**3
+        print(f"{C.Y}Comment. This system uses {n_triso} TRISO particles taking up {vol_triso} cm³.{C.X}")
         self.n_trisos = n_triso
         self.cells = [box]
         self.geometry = openmc.Geometry(openmc.Universe(cells=self.cells))

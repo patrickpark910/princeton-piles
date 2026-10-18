@@ -43,12 +43,24 @@
     </material>
     <material id="8" name="fertile" depletable="true" volume="2.1764875228118057" temperature="900">
       <density value="10.5" units="g/cm3"/>
-      <nuclide name="U234" ao="1.7999999999999997e-05"/>
-      <nuclide name="U235" ao="0.0024013333333333334"/>
-      <nuclide name="U238" ao="0.330914"/>
-      <nuclide name="O16" ao="0.6650803999999999"/>
-      <nuclide name="O17" ao="0.00025266666666666666"/>
-      <nuclide name="O18" ao="0.0013335999999999999"/>
+      <nuclide name="U234" ao="8.999988e-05"/>
+      <nuclide name="U235" ao="0.01012401"/>
+      <nuclide name="U236" ao="4.600004e-05"/>
+      <nuclide name="U238" ao="0.3230723"/>
+      <nuclide name="Pa231" ao="9.921975e-12"/>
+      <nuclide name="Th227" ao="2.067042e-19"/>
+      <nuclide name="Th230" ao="2.539318e-10"/>
+      <nuclide name="Th231" ao="4.187774e-14"/>
+      <nuclide name="Th232" ao="1.360503e-12"/>
+      <nuclide name="Th234" ao="4.770919e-12"/>
+      <nuclide name="Ac227" ao="1.033607e-16"/>
+      <nuclide name="Ra223" ao="1.166859e-19"/>
+      <nuclide name="Ra226" ao="1.166534e-15"/>
+      <nuclide name="Pb207" ao="7.706896e-19"/>
+      <nuclide name="O16" ao="0.6650477"/>
+      <nuclide name="O17" ao="0.0002530003"/>
+      <nuclide name="O18" ao="0.001367001"/>
+      <nuclide name="He4" ao="3.153446e-10"/>
     </material>
   </materials>
   <geometry>
@@ -131844,8 +131856,8 @@
   </geometry>
   <settings>
     <run_mode>fixed source</run_mode>
-    <particles>1000000</particles>
-    <batches>10</batches>
+    <particles>100000</particles>
+    <batches>100</batches>
     <source type="independent" strength="1.0" particle="neutron">
       <space type="cartesian">
         <x type="uniform" parameters="-10.0 10.0"/>
@@ -131864,7 +131876,7 @@
       <tallies>false</tallies>
     </output>
     <state_point>
-      <batches>5 10</batches>
+      <batches>5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100</batches>
     </state_point>
     <photon_transport>true</photon_transport>
     <cutoff>
@@ -131886,7 +131898,7 @@
     </filter>
     <tally id="1" name="a02 prompt production">
       <filters>1 2</filters>
-      <nuclides>Be9 C12 C13 F19 Li6 Li7 O16 O17 O18 Si28 Si29 Si30 U234 U235 U238</nuclides>
+      <nuclides>Ac227 Be9 C12 C13 F19 He4 Li6 Li7 O16 O17 O18 Pa231 Pb207 Ra223 Ra226 Si28 Si29 Si30 Th227 Th230 Th231 Th232 Th234 U234 U235 U236 U238</nuclides>
       <scores>events</scores>
       <estimator>analog</estimator>
     </tally>

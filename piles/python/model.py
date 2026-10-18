@@ -14,6 +14,9 @@ from python.tallies    import Tally
 from python.settings   import Settings
 from python.neutron_exit import exit_grid_id, export_exit_maps
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  
+from plotstyle import C
+
 
 class Pile(Material, Geometry, Tally, Settings, ABC):
 
@@ -64,7 +67,7 @@ class Pile(Material, Geometry, Tally, Settings, ABC):
         self.path = DIR_OPENMC/self.name
 
         start_msg = f"\n======== {breeder} blanket - {fertile_isotope} {fertile_kgm3:07.2f} kg/m3 - {self.temp_k} K ========"
-        print(f"{C.CYAN}{start_msg}{C.END}")
+        print(f"{C.CYAN}{start_msg}{C.X}")
 
 
 
@@ -82,9 +85,9 @@ class Pile(Material, Geometry, Tally, Settings, ABC):
 
         if self.print_xml:
             self.model.export_to_model_xml(self.path)
-            print(f"{C.YELLOW}Comment.{C.END} OpenMC model XML files printed to: {self.path}")
+            print(f"{C.Y}Comment.{C.X} OpenMC model XML files printed to: {self.path}")
         else:
-            print(f"{C.RED}Warning.{C.END} OpenMC model XML files NOT printed (print_xml=False) to: {self.path}")
+            print(f"{C.RED}Warning.{C.X} OpenMC model XML files NOT printed (print_xml=False) to: {self.path}")
 
 
     def openmc(self):
@@ -92,7 +95,7 @@ class Pile(Material, Geometry, Tally, Settings, ABC):
         statepoint = self.path / f"statepoint.{self.n_cycles}.h5"
         if self.run_openmc:
             if statepoint.is_file():
-                print(f"{C.YELLOW}Warning.{C.END} File {self.path}/statepoint.{str(self.n_cycles).zfill(2)}.h5 already exists, so this OpenMC run will be skipped...")
+                print(f"{C.Y}Warning.{C.X} File {self.path}/statepoint.{str(self.n_cycles).zfill(2)}.h5 already exists, so this OpenMC run will be skipped...")
             else:
                 statepoint = Path(self.model.run(cwd=self.path))
 
@@ -104,14 +107,14 @@ class Pile(Material, Geometry, Tally, Settings, ABC):
                             batch_num = int(filename.split('.')[1])  
                             # Delete if it's less than the final programmed cycle
                             if batch_num < self.n_cycles:
-                                print(f"{C.YELLOW}Comment.{C.END} Removing intermediate statepoint.{batch_num}.h5 (< {self.n_cycles} cycles)...")
+                                print(f"{C.Y}Comment.{C.X} Removing intermediate statepoint.{batch_num}.h5 (< {self.n_cycles} cycles)...")
                                 file_path = os.path.join(self.path, filename)
                                 os.remove(file_path)
                         except ValueError:
                             # Safely ignore any improperly formatted statepoint files
                             pass
         else:    
-            print(f"{C.RED}Warning.{C.END} OpenMC calculation skipped (run_openmc=False) for: {self.path}")
+            print(f"{C.RED}Warning.{C.X} OpenMC calculation skipped (run_openmc=False) for: {self.path}")
 
         return statepoint if statepoint.is_file() else None
 
@@ -131,7 +134,7 @@ class Pile(Material, Geometry, Tally, Settings, ABC):
     def plot(self):
 
         if not self.run_openmc:
-            print(f"{C.YELLOW}Warning.{C.END} Geometry plotting skipped.")
+            print(f"{C.Y}Warning.{C.X} Geometry plotting skipped.")
             return
 
         self.build_materials()
@@ -189,4 +192,4 @@ class Pile(Material, Geometry, Tally, Settings, ABC):
             if not png_file.is_file():
                 raise FileNotFoundError(f"Plot image missing: {png_file}")
 
-            print(f"{C.GREEN}Comment.{C.END} Plot saved to: {png_file}")
+            print(f"{C.GREEN}Comment.{C.X} Plot saved to: {png_file}")
