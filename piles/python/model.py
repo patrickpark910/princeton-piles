@@ -12,13 +12,14 @@ from python.materials  import Material
 from python.geometries import Geometry
 from python.tallies    import Tally
 from python.settings   import Settings
-from python.neutron_exit import exit_grid_id, export_exit_maps
+from python.postprocess import Postprocess
+from python.neutron_exit import exit_grid_id
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  
 from plotstyle import C
 
 
-class Pile(Material, Geometry, Tally, Settings, ABC):
+class Pile(Material, Geometry, Tally, Settings, Postprocess, ABC):
 
     def __init__(self, pile_code, breeder, 
                  temp_k=TEMP_K,
@@ -61,10 +62,11 @@ class Pile(Material, Geometry, Tally, Settings, ABC):
 
         run_size = f"{self.n_particles:.0e}x{self.n_cycles}".replace("+0", "").replace("+", "")
         self.name = f"{pile_code}_{breeder}_{temp_k}K_{fertile_isotope}_{fertile_kgm3:07.2f}kgm3_{run_size}"    
+        
         # Keep statepoints without exit tallies in their original directories.
-        if run_type == 'tallies' and pile_code != 'a02':
+        if run_type == 'tallies' and pile_code == 'a01':
             self.name += f"_exit{exit_pixel_cm:g}cm_{exit_energy_bins}g_{exit_grid_id(exit_pixel_cm, exit_energy_bins)}"
-        self.path = DIR_OPENMC/self.name
+        self.path = DIR_OPENMC / self.name
 
         start_msg = f"\n======== {breeder} blanket - {fertile_isotope} {fertile_kgm3:07.2f} kg/m3 - {self.temp_k} K ========"
         print(f"{C.CYAN}{start_msg}{C.X}")
@@ -76,21 +78,33 @@ class Pile(Material, Geometry, Tally, Settings, ABC):
         openmc.reset_auto_ids()
         
         self.build_materials()
+        self.materials.cross_sections = set_xs_path()
         self.build_geometry()
         self.build_settings()
         self.build_tallies()
 
-        self.materials.cross_sections = set_xs_path()
         self.model = openmc.model.Model(self.geometry, self.materials, self.settings, self.tallies)
 
         if self.print_xml:
             self.model.export_to_model_xml(self.path)
             print(f"{C.Y}Comment.{C.X} OpenMC model XML files printed to: {self.path}")
         else:
-            print(f"{C.RED}Warning.{C.X} OpenMC model XML files NOT printed (print_xml=False) to: {self.path}")
+            print(f"{C.R}Warning.{C.X} OpenMC model XML files NOT printed (print_xml=False) to: {self.path}")
 
 
     def openmc(self):
+
+        # a03 runs no transport; it reads the flux and reaction-rate tallies from the matching a02 run.
+        if self.pile_code == 'a03':
+            statepoint = DIR_OPENMC / self.name.replace('a03', 'a02', 1) / f"statepoint.{self.n_cycles}.h5"
+            if not statepoint.is_file():
+                print(f"{C.R}Warning.{C.X} Run a02 first. Statepoint not found: {statepoint}")
+            return statepoint if statepoint.is_file() else None
+
+        # a04 runs no transport; it builds the passive spectrum from the TEST001 decay inventory.
+        if self.pile_code == 'a04':
+            self.save_passive_spectrum()
+            return None
 
         statepoint = self.path / f"statepoint.{self.n_cycles}.h5"
         if self.run_openmc:
@@ -114,21 +128,9 @@ class Pile(Material, Geometry, Tally, Settings, ABC):
                             # Safely ignore any improperly formatted statepoint files
                             pass
         else:    
-            print(f"{C.RED}Warning.{C.X} OpenMC calculation skipped (run_openmc=False) for: {self.path}")
+            print(f"{C.R}Warning.{C.X} OpenMC calculation skipped (run_openmc=False) for: {self.path}")
 
         return statepoint if statepoint.is_file() else None
-
-
-    def extract_tallies(self, statepoint):
-        with openmc.StatePoint(statepoint, autolink=False) as sp:
-            for tally in sp.tallies.values():
-                # Save these spectra in compressed arrays instead of large CSV files.
-                if tally.name.startswith("neutron exit "):
-                    continue
-                name = tally.name.replace(" ", "_")
-                output = self.path / f"{tally.id:03d}_{name}.csv"
-                tally.get_pandas_dataframe().to_csv(output, index=False)
-            export_exit_maps(sp, self.path / "neutron_exit", self.source_rate)
 
 
     def plot(self):

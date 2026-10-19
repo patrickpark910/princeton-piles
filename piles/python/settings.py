@@ -1,3 +1,14 @@
+"""
+
+
+Various settings:
+  material_cell_offsets            'True' assigns/tracks a unique material for each TRISO sub-universe
+                                   Turn off otherwise WSL memory will blow up! (> 50 GB @ 10 kg/m³)
+  use_decay_photons                Replaces! prompt photons with direct-activation photons
+  delayed_photon_scaling           Scales up gamma yield from fission to include FP-decay gammas  
+  cutoff={energy_photon: <float>}  Cutoff energy for photon transport
+"""
+
 import openmc
 
 class Settings:
@@ -13,18 +24,21 @@ class Settings:
                                                            angle=openmc.stats.Monodirectional((0.0, 0.0, 1.0)),
                                                           energy=openmc.stats.Discrete([14.07e6], [1.0]),)
 
-        # Run type 
+        # Default run settings 
         self.settings.run_mode  = 'fixed source'
         self.settings.particles = self.n_particles
         self.settings.batches   = self.n_cycles
+        save_sp_every            = 5  # Dump data to statepoint intermittently to allow restarts later 
+        self.settings.statepoint = {'batches': sorted(set(range(save_sp_every, self.n_cycles + 1, save_sp_every)) | {self.n_cycles})}
+        self.settings.output     = {'summary': False, 'tallies': False}
+        self.settings.material_cell_offsets = False
 
         if self.pile_code == 'a02':
+
             self.settings.photon_transport = True
             self.settings.use_decay_photons = False
             self.settings.delayed_photon_scaling = False
-            self.settings.cutoff = {'energy_photon': 1.0}
+            self.settings.cutoff = {'energy_photon': 1_000.0}  # [eV] 
 
-        # Dump data to statepoint intermittently to allow restarts later 
-        save_sp_every = 5
-        self.settings.statepoint = {'batches': sorted(set(range(save_sp_every, self.n_cycles + 1, save_sp_every)) | {self.n_cycles})}
-        self.settings.output     = {'summary': False, 'tallies': False}
+
+

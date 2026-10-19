@@ -1,5 +1,6 @@
 import os, sys
 import numpy as np
+import pandas as pd
 from scipy.optimize import fsolve
 
 from python.parameters import *
@@ -161,7 +162,7 @@ def set_xs_path():
             return xs_path_wsl
         
         else:
-            sys.exit(f"{C.RED}Fatal. Cannot find cross section XML!{C.X}")
+            sys.exit(f"{C.R}Fatal. Cannot find cross section XML!{C.X}")
     
     else:
         print(f"{C.GREEN}'OPENMC_CROSS_SECTIONS' found!{C.X}")
@@ -188,6 +189,19 @@ def has_statepoint(directory_path,cycle=None):
             if filename.startswith("statepoint"):
                 found = True
     return found
+
+
+def save_spectrum(path, names, values, errors, edges):
+    """Write energy bounds and arithmetic midpoints in keV. Zero bins are omitted.
+    std_dev_percent is the relative standard deviation, 100 * std_dev / mean."""
+    edges_keV = edges / 1e3
+    rows = [(name, edges_keV[k], edges_keV[k + 1],
+             (edges_keV[k] + edges_keV[k + 1]) / 2., values[k, i], errors[k, i],
+             100. * errors[k, i] / values[k, i])
+            for i, name in enumerate(names) for k in np.flatnonzero(values[:, i] > 0.)]
+    pd.DataFrame(rows, columns=['nuclide', 'E_low_keV', 'E_high_keV', 'E_mid_keV',
+                               'photons_per_s', 'std_dev_photons_per_s',
+                               'std_dev_percent']).to_csv(path, index=False)
 
 
 if __name__ == "__main__":

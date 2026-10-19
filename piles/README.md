@@ -73,18 +73,6 @@ current tally.
 These are steady fixed-source results for the current composition. They do
 not assume activation saturation or simulate one hour of irradiation.
 
-## Check the calculation
-
-```bash
-PYTHONPATH=piles .venv/bin/python -m unittest discover -s piles/tests -v
-```
-
-The checks use six directed neutron sources in material with negligible
-scattering. They test face selection, outward signs, pixel coordinates,
-spectra, modal energy bins, normalization, empty pixels, and guard bins.
-They require OpenMC and a neutron data library. Set `OPENMC_CROSS_SECTIONS`
-when the library is not at the default local path.
-
 # Gamma source spectra (a02)
 
 ```bash
@@ -130,6 +118,10 @@ use the available library energy nearest the configured monoenergetic source
 energy. The supplied chain and
 cross-section library determine the included reaction and decay paths.
 
+The A02 activation tally used by A03 includes all reachable chain nuclides
+with neutron data. The prompt tally uses the initial nuclides. Nuclides
+without neutron data remain in the chain for decay calculations.
+
 Use `--chain_file PATH` to select a decay chain and `--gamma_energy_bins N`
 to change the default 1000 logarithmic bins from 1 keV to 20 MeV. Guard bins
 retain lower and higher energies. Transport files stay in the existing run
@@ -143,13 +135,3 @@ No metadata file or additional output subdirectory is created.
 All pile codes use the same `20 x 20 x 50` TRISO search lattice. This grid
 preserves the individual TRISO positions, radii, and material layers.
 
-Check the irradiation calculation:
-
-```bash
-PYTHONPATH=piles .venv/bin/python -m unittest discover -s piles/tests -v
-```
-
-These checks compare the inventories with analytic decay and activation
-solutions. They also check the component sum, statepoint reuse, CSV
-regeneration, and cleanup. Transport is mocked for the run checks. They
-require OpenMC's Python package, but no simulation or nuclear data library.

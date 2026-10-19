@@ -16,13 +16,14 @@ class Geometry:
 
         n_triso = round(self.fertile_kgm3 * (pile_volume/1e3) / FERTILE_MASS_IN_TRISO[self.fertile_isotope])  # [#] number of TRISO particles in pile
 
-        # Create TRISO universe
+        # Create TRISO universe: one particle centered in its lattice element, breeder outside
         spheres = [openmc.Sphere(r=r) for r in TRISO_RADII]
-        cells   = [openmc.Cell(fill=self.m_xo2,  region=-spheres[0]),
-                   openmc.Cell(fill=self.m_buff, region=+spheres[0] & -spheres[1]),
-                   openmc.Cell(fill=self.m_PyC1, region=+spheres[1] & -spheres[2]),
-                   openmc.Cell(fill=self.m_SiC,  region=+spheres[2] & -spheres[3]),
-                   openmc.Cell(fill=self.m_PyC2, region=+spheres[3])]
+        cells   = [openmc.Cell(fill=self.m_xo2,     region=-spheres[0]),
+                   openmc.Cell(fill=self.m_buff,    region=+spheres[0] & -spheres[1]),
+                   openmc.Cell(fill=self.m_PyC1,    region=+spheres[1] & -spheres[2]),
+                   openmc.Cell(fill=self.m_SiC,     region=+spheres[2] & -spheres[3]),
+                   openmc.Cell(fill=self.m_PyC2,    region=+spheres[3] & -spheres[4]),
+                   openmc.Cell(fill=self.m_breeder, region=+spheres[4])]
         u_triso = openmc.Universe(cells=cells)
 
         boundary = openmc.model.RectangularParallelepiped(-hl, hl, -hl, hl, 0, pile_depth, boundary_type="vacuum")
@@ -44,19 +45,31 @@ class Geometry:
             if np.any(pitch < 2 * TRISO_RADII[-1]):
                 raise ValueError("TRISO diameter exceeds lattice spacing.")
 
-            centers = lattice_coords(lower_left, shape, pitch)
+            # Select exactly n_triso sites across the grid (flat index in x, y, z order)
+            indices = ((np.arange(n_triso) + 0.5) * np.prod(shape) / n_triso).astype(int)
+            nx, ny, nz = shape
+            i, rem = np.divmod(indices, ny * nz)
+            j, k = np.divmod(rem, nz)
 
-            # Select exactly n_triso sites across the grid
-            indices = ((np.arange(n_triso) + 0.5) * len(centers) / n_triso).astype(int)
-            trisos = [openmc.model.TRISO(TRISO_RADII[-1], u_triso, center=centers[i]) for i in indices]
+            centers = lower_left + (np.column_stack([i, j, k]) + 0.5) * pitch
+            self.plot_origin = centers[np.argmin(np.linalg.norm(centers - self.plot_origin, axis=1))].copy()
 
-            self.plot_origin = min((triso.center for triso in trisos), key=lambda point: np.linalg.norm(point - self.plot_origin)).copy()
+            # One TRISO per lattice element; unselected sites hold only breeder.
+            # OpenMC orders universes as [z][y][x], with y running from high to low.
+            u_breeder = openmc.Universe(cells=[openmc.Cell(fill=self.m_breeder)])
+            grid = np.full((nz, ny, nx), u_breeder, dtype=object)
+            grid[k, ny - 1 - j, i] = u_triso
 
-            box_shape = (face_length, face_length, pile_depth)
-            box.fill = openmc.model.create_triso_lattice(trisos, lower_left, lengths / np.array(box_shape), (20, 20, 50), self.m_breeder)
+            lattice            = openmc.RectLattice()
+            lattice.lower_left = lower_left
+            lattice.pitch      = pitch
+            lattice.outer      = u_breeder
+            lattice.universes  = grid
+            box.fill           = lattice
 
         vol_triso = n_triso * 4/3 * 3.1415 * TRISO_RADII[-1]**3
         print(f"{C.Y}Comment. This system uses {n_triso} TRISO particles taking up {vol_triso} cm³.{C.X}")
+        
         self.n_trisos = n_triso
         self.cells = [box]
         self.geometry = openmc.Geometry(openmc.Universe(cells=self.cells))
