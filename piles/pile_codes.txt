@@ -5,7 +5,7 @@ A       14 MeV planar source; TRISO in regular lattice;
 
 A01     -- neutron leakage map
 
-A02     -- prompt  gammas during IR
+A02     -- prompt gammas during IR
         ** assumes no depletion and no prompt gammas from built-up products
         >> run time ~3.5 min @ 1.0 kg/m³ & 1e7 nps
 
@@ -13,4 +13,10 @@ A03     -- delayed gammas after 1 hr IR at various timesteps
 
 
 A04     -- passive gammas from XO2 in system
+-----------------------------------------------------------------------
+B       Excalibur with P385 A3083 generator in concrete room
+        Pile face 40x40x50cm
+        TRISO in regular lattice
+        Fixed source calculation
+
 

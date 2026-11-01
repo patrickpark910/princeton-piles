@@ -55,11 +55,14 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 OUTPUTS    = SCRIPT_DIR.parents[1] / "outputs"
 
 # Runs to plot; must match the A02/A03 output folder names
+PILE     = 'b'
 BLANKET  = 'flibe'
 TEMP_K   = 900
 ISOTOPE  = 'U238'
-LOADINGS = [1.0, 0.1]  # [kg/m³]
-RUN_SIZE = '1e6x100'   # [particles x batches]
+LOADINGS = [0.025, 1.000]  # [kg/m³]
+DIMS     = '20x50cm'
+DIST     = 75
+RUN_SIZE = '1e5x100'   # [particles x batches]
 
 TOP_COUNT  = 16
 Y_MIN      = 1e-6         # [photons/s] A source is named in the legend only if it gives at least this
@@ -83,11 +86,11 @@ def main():
     plots = []
     for kgm3 in LOADINGS:
 
-        run     = f"{BLANKET}_{TEMP_K}K_{ISOTOPE}_{kgm3:07.2f}kgm3_{RUN_SIZE}"
-        prompt  = read_spectrum(OUTPUTS / f"a02_{run}" / "prompt.csv")
-        passive = read_spectrum(OUTPUTS / f"a04_{run}" / "passive.csv")
+        run     = f"{DIMS}_{BLANKET}_{TEMP_K}K_{ISOTOPE}_{kgm3:07.3f}kgm3_{RUN_SIZE}_d{DIST}cm"
+        prompt  = read_spectrum(OUTPUTS / f"{PILE}02_{run}" / "prompt.csv")
+        passive = read_spectrum(OUTPUTS / f"{PILE}04_{run}" / "passive.csv")
 
-        for path in sorted((OUTPUTS / f"a03_{run}").glob("delayed_t+*s.csv")):
+        for path in sorted((OUTPUTS / f"{PILE}03_{run}").glob("delayed_t+*s.csv")):
 
             t       = int(path.stem.removeprefix("delayed_t+").removesuffix("s"))  # [s] after shutoff
             delayed = read_spectrum(path)
@@ -111,7 +114,7 @@ def main():
             by_source = {'prompt': prompt, 'delayed': delayed, 'passive': passive}
             if t > 0:
                 del by_source['prompt']  # prompt only while beam is on
-            save_peaks(by_source, SCRIPT_DIR / run / f"peaks_t+{t:06d}s.csv")
+            save_peaks(by_source, SCRIPT_DIR / f"{PILE}_{run}" / f"peaks_t+{t:06d}s.csv")
 
     styles = assign_styles([p['top'] for p in plots])
 
@@ -119,7 +122,7 @@ def main():
     frames = {}
     for p in plots:
 
-        output = SCRIPT_DIR / p['run'] / f"gammas_t+{p['t']:06d}s.png"
+        output = SCRIPT_DIR / f"{PILE}_{p['run']}" / f"gammas_t+{p['t']:06d}s.png"
         plot_spectra(p, styles, output)
         frames.setdefault(p['run'], []).append(output)
 
@@ -127,7 +130,7 @@ def main():
         print("    " + ", ".join(f"{n} {v:.2e}" for n, v in p['top'].head(5).items()) + " ... [photons/s]")
 
     for run, paths in frames.items():
-        save_animation(paths, SCRIPT_DIR / run / "gammas")
+        save_animation(paths, SCRIPT_DIR / f"{PILE}_{run}" / "gammas")
 
     # Breeder vs uranium totals. Imported here, since test002_totals imports from this file.
     from test002_totals import main as plot_totals

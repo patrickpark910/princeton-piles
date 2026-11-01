@@ -1,16 +1,11 @@
-"""Tally and plot neutron leakage on the six vacuum boundary faces."""
+"""Tally and plot outward neutron crossings on the six pile faces."""
 
-import hashlib
 import json
 from pathlib import Path
 
 import numpy as np
 import openmc
 import pandas as pd
-
-from python.parameters import (
-    EXIT_ENERGY_MIN_EV, EXIT_ENERGY_MAX_EV, EXIT_MODE_MAX_REL_ERROR,
-)
 
 
 FACES = ("x_min", "x_max", "y_min", "y_max", "z_min", "z_max")
@@ -19,25 +14,20 @@ FACES = ("x_min", "x_max", "y_min", "y_max", "z_min", "z_max")
 ENERGY_CEILING_EV = 1e30
 
 
-def exit_grid_id(pixel_cm, energy_bins):
-    """Keep cached statepoints separate when the energy grid changes."""
-    grid = np.asarray([pixel_cm, energy_bins, EXIT_ENERGY_MIN_EV,
-                       EXIT_ENERGY_MAX_EV, ENERGY_CEILING_EV], dtype="<f8")
-    return hashlib.sha256(grid.tobytes()).hexdigest()[:8]
-
-
-def build_exit_tallies(boundary, pixel_cm, energy_bins):
-    """Use a surface filter for leakage and a mesh filter for face pixels.
+def build_exit_tallies(boundary, pile_cell=None):
+    """Use a surface filter for crossings and a mesh filter for face pixels.
 
     One mesh dimension spans the normal direction. This avoids storing unused
     interior mesh surfaces. Signed currents are converted to outward currents
-    during export. All six physical surfaces must have vacuum boundaries.
+    during export. A cell-from filter selects outward crossings on each face.
+    Transmission faces permit room scattering and repeated exits after re-entry.
     """
     lower, upper = (-boundary).bounding_box
     lower, upper = np.asarray(lower), np.asarray(upper)
-    dimensions = np.maximum(1, np.ceil((upper - lower) / pixel_cm).astype(int))
+    # Pixels no wider than 1 cm; 300 log energy bins from 1e-5 eV to 20 MeV.
+    dimensions = np.maximum(1, np.ceil((upper - lower) / 1.0).astype(int))
     energy = openmc.EnergyFilter(np.r_[
-        0.0, np.geomspace(EXIT_ENERGY_MIN_EV, EXIT_ENERGY_MAX_EV, energy_bins + 1),
+        0.0, np.geomspace(1e-5, 20e6, 301),
         ENERGY_CEILING_EV,
     ])
     particle = openmc.ParticleFilter(["neutron"])
@@ -58,9 +48,13 @@ def build_exit_tallies(boundary, pixel_cm, energy_bins):
         for side in ("min", "max"):
             face = f"{'xyz'[axis]}_{side}"
             surface = getattr(boundary, face.replace("_", ""))
-            if surface.boundary_type != "vacuum":
-                raise ValueError("Neutron exit maps require vacuum pile boundaries.")
+            if surface.boundary_type not in ("vacuum", "transmission"):
+                raise ValueError("Neutron exit maps require vacuum or transmission pile boundaries.")
+            if surface.boundary_type == "transmission" and pile_cell is None:
+                raise ValueError("Transmission exit maps require the pile cell to select outward crossings.")
             filters = [openmc.SurfaceFilter(surface), pixels, particle]
+            if pile_cell is not None:
+                filters.append(openmc.CellFromFilter(pile_cell))
             # The separate energy-integrated tally retains the correct variance.
             # Energy-bin errors cannot be summed without their covariances.
             for suffix, selected_filters in (
@@ -124,7 +118,7 @@ def _read_face(statepoint, face, source_rate):
     mode = np.where(valid, mode, np.nan)
     mode_lower = np.where(valid, mode_lower, np.nan)
     mode_upper = np.where(valid, mode_upper, np.nan)
-    reliable = valid & np.isfinite(mode_error) & (mode_error <= EXIT_MODE_MAX_REL_ERROR)
+    reliable = valid & np.isfinite(mode_error) & (mode_error <= 0.5)
     area = np.multiply.outer(np.diff(edges[1]), np.diff(edges[0]))
     scale = source_rate if source_rate is not None else 1.0
     return {
@@ -177,7 +171,7 @@ def _plot_faces(faces, output_dir):
                       ylabel=f"{face['v_axis']} [cm]", aspect="equal")
         fig.colorbar(image, ax=list(panels.flat), label=label, shrink=0.85)
         if key == "modal_energy_eV":
-            fig.suptitle(f"Gray: no finite mode or mode-bin relative error exceeds {EXIT_MODE_MAX_REL_ERROR:.0%}")
+            fig.suptitle(f"Gray: no finite mode or mode-bin relative error exceeds 50%")
         fig.savefig(output_dir / filename, dpi=180)
         plt.close(fig)
 
@@ -198,12 +192,13 @@ def export_exit_maps(statepoint, output_dir, source_rate=None):
         "pixel_index_base": 0,
         "spectrum_units": "neutrons / pixel / source neutron / energy bin",
         "current_units": "neutrons / pixel / source neutron",
+        "current_definition": "Outward crossings; repeated exits after re-entry are counted.",
         "current_density_units": str(faces[0]["current_density_units"]),
         "statistical_error": "One standard error of the estimated mean",
         "batches": int(statepoint.n_realizations),
         "map_axes": "Global coordinates; no face is mirrored.",
         "mode_definition": "Maximum dJ/d(ln E) over finite positive energy bins",
-        "mode_bin_max_relative_error": EXIT_MODE_MAX_REL_ERROR,
+        "mode_bin_max_relative_error": 0.5,
         "mode_reliable_note": "This tests precision in the selected bin, not separation from competing peaks.",
         "guard_bins": "First: [0, minimum). Last: [maximum, 1e30 eV]. Included in spectra and currents; excluded from log-energy mode.",
         "current_uncertainty": "Taken from an independent energy-integrated tally; energy-bin covariance is not discarded.",
@@ -215,7 +210,7 @@ def export_exit_maps(statepoint, output_dir, source_rate=None):
         # The original boundary tally has no spatial or energy restrictions.
         # It provides an independent check for missed surface pixels.
         try:
-            reference = statepoint.get_tally(name="current")
+            reference = statepoint.get_tally(name="neutron current")
         except LookupError:
             reference = None
         if reference is not None:

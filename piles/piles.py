@@ -29,13 +29,30 @@ def main():
                         type=str, nargs="+", default=ISOTOPES,
                         help=f"Specify fertile isotopes, separated by space, among this list: {ISOTOPES}" )
     
-    parser.add_argument("-f", "--fertile",
+    parser.add_argument("-f", "--loadings",
                         type=float, nargs="+", default=FERTILE_KGM3,
                         help=f"Specify fertile loadings in kg/m3 (default: {FERTILE_KGM3})")
 
-    parser.add_argument("-p", "--pile_code", 
-                        type=str, default=None, 
-                        help=f"Specify pile code" )
+    parser.add_argument("-pc", "--pile_codes", 
+                        type=str, nargs="+", 
+                        choices=[f"{category}{calculation:02d}" for category in "ab" for calculation in range(1, 5)],
+                        help="A: isolated pile. B: pile in Excalibur. Calculations: 01–04." )
+
+    parser.add_argument("-pf", "--pile_faces", 
+                        type=float, nargs="+", default=PILE_FACE,
+                        help="Specify pile face length in cm (default: {PILE_FACE})" )
+
+    parser.add_argument("-pd", "--pile_depths", 
+                        type=float, nargs="+", default=PILE_DEPTH,
+                        help="Specify pile depth in cm (default: {PILE_DEPTH})" )
+
+    parser.add_argument("-td", "--target_dist", 
+                        type=float, default=TARGET_DIST[PILE_FACE],
+                        help="Specify distance of pile from D-T source in cm (default: {TARGET_DIST[PILE_FACE]}, min: 61.0 cm)" )
+
+    parser.add_argument("-t", "--temps",
+                        type=float, default=TEMP_K,
+                        help="Specify breeder temperature in Kelvin. Use 294 K for room temp to match ENDF lookups. (default: {TEMP_K})")
 
     parser.add_argument("-np", "--n_particles", 
                         type=lambda x: int(float(x)), default=N_PARTICLES,
@@ -53,72 +70,66 @@ def main():
                         dest="run_openmc", action="store_false",
                         help="Disable running the OpenMC calculation")
 
-    parser.add_argument("--exit_pixel_cm", type=float, default=EXIT_PIXEL_CM,
-                        help="Maximum neutron exit pixel width in cm (default: 1)")
-    parser.add_argument("--exit_energy_bins", type=int, default=EXIT_ENERGY_BINS,
-                        help="Number of logarithmic exit energy bins (default: 300)")
-
     # Set defaults for the 'dest' targets above so they are True unless the flag is used
     parser.set_defaults(print_xml=True, run_openmc=True, run_debug=True)
 
     args = parser.parse_args()
 
-    run_type    = args.run_type
-    pile_code   = args.pile_code
-    blankets    = args.blankets
-    isotopes    = args.isotopes
-    densities   = args.fertile
-    # li_enrich   = parser.parse_args().lithium
-    print_xml   = args.print_xml
-    run_openmc  = args.run_openmc
-    run_debug   = args.run_debug
-    n_particles = args.n_particles
-    n_cycles    = args.n_cycles
+
+    if args.run_type == "plot":
+
+        for pile_code in args.pile_codes:
+            for pile_face in args.pile_faces:
+                for pile_depth in args.pile_depths:
+                    for blanket in args.blankets:
+                        for fertile_isotope in args.isotopes:
+                            for fertile_kgm3 in args.loadings:
+                                current_run = Pile(pile_code=pile_code,
+                                                pile_face=pile_face,
+                                                pile_depth=pile_depth,
+                                                target_dist=args.target_dist,
+                                                    breeder=blanket,
+                                            fertile_isotope=fertile_isotope,
+                                                fertile_kgm3=fertile_kgm3,
+                                                    run_type="plot",
+                                                n_particles=args.n_particles,
+                                                    n_cycles=args.n_cycles,
+                                                run_openmc=args.run_openmc,)
+                                current_run.plot()
 
 
-    if run_type == "plot":
-        for blanket in blankets:
-            for fertile_isotope in isotopes:
-                for fertile_kgm3 in densities:
-                    current_run = Pile(pile_code=pile_code,
-                                         breeder=blanket,
-                                 fertile_isotope=fertile_isotope,
-                                    fertile_kgm3=fertile_kgm3,
-                                        run_type="plot",
-                                     n_particles=n_particles,
-                                        n_cycles=n_cycles,
-                                      run_openmc=run_openmc,)
-                    current_run.plot()
+    elif args.run_type == 'tallies':
 
+        for pile_code in args.pile_codes:
+            for pile_face in args.pile_faces:
+                for pile_depth in args.pile_depths:
+                    for blanket in args.blankets:  # ['FLiBe', 'DCLL', 'HCPB', 'ARC', 'ARCB']  # make each blanket str match class name
+                        for fertile_isotope in args.isotopes:
+                            for fertile_kgm3 in args.loadings: 
+                                current_run = Pile(pile_code=pile_code,
+                                                pile_face=pile_face,
+                                                pile_depth=pile_depth,
+                                                target_dist=args.target_dist,
+                                                breeder=blanket,
+                                                fertile_isotope=fertile_isotope,
+                                                fertile_kgm3=fertile_kgm3, 
+                                                run_type='tallies',
+                                                n_particles=args.n_particles,
+                                                n_cycles=args.n_cycles,
+                                                print_xml=args.print_xml,
+                                                run_openmc=args.run_openmc,
+                                                run_debug=args.run_debug,)
 
-    elif run_type == 'tallies':
+                                print(f"Check if '{current_run.path}' exists: {os.path.isdir(current_run.path)}")
 
-        for blanket in blankets:  # ['FLiBe', 'DCLL', 'HCPB', 'ARC', 'ARCB']  # make each blanket str match class name
-            for fertile_isotope in isotopes:
-                for fertile_kgm3 in densities: 
-                    current_run = Pile(pile_code=pile_code,
-                                       breeder=blanket,
-                                       fertile_isotope=fertile_isotope,
-                                       fertile_kgm3=fertile_kgm3, 
-                                       run_type='tallies',
-                                       n_particles=n_particles,
-                                       n_cycles=n_cycles,
-                                       print_xml=print_xml,
-                                       run_openmc=run_openmc,
-                                       run_debug=run_debug,
-                                       exit_pixel_cm=args.exit_pixel_cm,
-                                       exit_energy_bins=args.exit_energy_bins,)
-
-                    print(f"Check if '{current_run.path}' exists: {os.path.isdir(current_run.path)}")
-
-                    current_run.compile()
-                    statepoint = current_run.openmc()
-                    
-                    if statepoint is not None:
-                        current_run.extract_tallies(statepoint)
-                    
-                print(f"Collating tallies for {blanket} {fertile_isotope} at {current_run.temp_k}")
-                # collate_tallies(blanket, fertile_isotope, current_run.breeder_enrich, current_run.temp_k, current_run.breeder_volume)
+                                current_run.compile()
+                                statepoint = current_run.openmc()
+                                
+                                if statepoint is not None:
+                                    current_run.extract_tallies(statepoint)
+                                
+                            print(f"Collating tallies for {blanket} {fertile_isotope} at {current_run.temp_k}")
+                            # collate_tallies(blanket, fertile_isotope, current_run.breeder_enrich, current_run.temp_k, current_run.breeder_volume)
 
 
 

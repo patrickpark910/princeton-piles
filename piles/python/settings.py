@@ -11,18 +11,34 @@ Various settings:
 
 import openmc
 
+from python.parameters import *
+
+
 class Settings:
     
     def build_settings(self):
 
         self.settings = openmc.Settings()
 
-        self.settings.source = openmc.IndependentSource(particle="neutron",
-                                                           space=openmc.stats.CartesianIndependent(x=openmc.stats.Uniform(-10.0, 10.0),
-                                                                                                   y=openmc.stats.Uniform(-10.0, 10.0),
-                                                                                                   z=openmc.stats.Discrete([1e-6], [1.0]),),
-                                                           angle=openmc.stats.Monodirectional((0.0, 0.0, 1.0)),
-                                                          energy=openmc.stats.Discrete([14.07e6], [1.0]),)
+        if self.pile_code[0] == "b":
+            # energy = openmc.stats.fusion_neutron_spectrum(DT_ION_EV, "DT")
+            energy=openmc.stats.Discrete([14.07e6], [1.0])
+
+            self.settings.source = openmc.IndependentSource(
+                particle="neutron",
+                space=openmc.stats.Point((-self.target_dist, 0.0, 0.0)),
+                angle=openmc.stats.Isotropic(), energy=energy)
+            
+            self.settings.temperature = {"default": 294}
+            
+        else:
+            hl = self.pile_face / 2.0
+            self.settings.source = openmc.IndependentSource(particle="neutron",
+                                                            space=openmc.stats.CartesianIndependent(x=openmc.stats.Discrete([1e-6], [1.0]),
+                                                                                                    y=openmc.stats.Uniform(-hl, hl),
+                                                                                                    z=openmc.stats.Uniform(-hl, hl),),
+                                                            angle=openmc.stats.Monodirectional((1.0, 0.0, 0.0)),
+                                                            energy=openmc.stats.Discrete([14.07e6], [1.0]),)
 
         # Default run settings 
         self.settings.run_mode  = 'fixed source'
@@ -33,7 +49,7 @@ class Settings:
         self.settings.output     = {'summary': False, 'tallies': False}
         self.settings.material_cell_offsets = False
 
-        if self.pile_code == 'a02':
+        if self.pile_code[1:] == '02':
 
             self.settings.photon_transport = True
             self.settings.use_decay_photons = False

@@ -38,7 +38,7 @@ import matplotlib.pyplot as plt
 
 from matplotlib.lines import Line2D
 
-from test002_main import (C, LONG_DASH, SCRIPT_DIR, OUTPUTS, BLANKET, TEMP_K, ISOTOPE, LOADINGS, RUN_SIZE,
+from test002_main import (C, LONG_DASH, SCRIPT_DIR, OUTPUTS, PILE, BLANKET, DIMS, DIST, TEMP_K, ISOTOPE, LOADINGS, RUN_SIZE,
                           ZERO_AT, Y_MAX, E_RANGE, MIDS_KEV, A03_IR_TIME, read_spectrum, pretty_time,
                           save_animation)
 
@@ -63,21 +63,21 @@ def main():
 
     for kgm3 in LOADINGS:
 
-        run     = f"{BLANKET}_{TEMP_K}K_{ISOTOPE}_{kgm3:07.2f}kgm3_{RUN_SIZE}"
-        prompt  = by_origin(read_spectrum(OUTPUTS / f"a02_{run}" / "prompt.csv"), 'prompt')
-        passive = by_origin(read_spectrum(OUTPUTS / f"a04_{run}" / "passive.csv"), 'passive')
+        run     = f"{DIMS}_{BLANKET}_{TEMP_K}K_{ISOTOPE}_{kgm3:07.3f}kgm3_{RUN_SIZE}_d{DIST}cm"
+        prompt  = by_origin(read_spectrum(OUTPUTS / f"{PILE}02_{run}" / "prompt.csv"), 'prompt')
+        passive = by_origin(read_spectrum(OUTPUTS / f"{PILE}04_{run}" / "passive.csv"), 'passive')
 
         # Delayed + passive at every A03 time; prompt is kept apart since it stops at shutoff
         times, delayeds, decay = [], [], []
-        for path in sorted((OUTPUTS / f"a03_{run}").glob("delayed_t+*s.csv")):
+        for path in sorted((OUTPUTS / f"{PILE}03_{run}").glob("delayed_t+*s.csv")):
             delayed = by_origin(read_spectrum(path), 'delayed')
             times.append(int(path.stem.removeprefix("delayed_t+").removesuffix("s")))  # [s] after shutoff
             delayeds.append(delayed)
             decay.append({o: delayed[o] + passive[o] for o in ORIGINS})
 
         title = f"{BLANKET} {TEMP_K} K, {ISOTOPE} {kgm3:g} kg/m³ -- after {A03_IR_TIME/3600:g}-hr irradiation"
-        plot_vs_time(times, decay, prompt, title, SCRIPT_DIR / run / "totals_vs_time.png")
-        plot_vs_energy(times, delayeds, prompt, passive, title, SCRIPT_DIR / run)
+        plot_vs_time(times, decay, prompt, title, SCRIPT_DIR / f"{PILE}_{run}" / "totals_vs_time.png")
+        plot_vs_energy(times, delayeds, prompt, passive, title, SCRIPT_DIR / f"{PILE}_{run}")
 
 
 def origin(nuclide, source):

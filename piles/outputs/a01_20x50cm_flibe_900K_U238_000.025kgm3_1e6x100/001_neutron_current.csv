@@ -1,0 +1,7 @@
+surface,cellfrom,particle,nuclide,score,mean,std. dev.
+7,7,neutron,total,current,0.01380095,1.1687387443405829e-05
+6,7,neutron,total,current,-0.14713228999999997,3.84900309677394e-05
+9,7,neutron,total,current,0.22055879000000003,4.193503463889568e-05
+8,7,neutron,total,current,-0.22059814,3.823879256156354e-05
+11,7,neutron,total,current,0.22063585,4.873766795530192e-05
+10,7,neutron,total,current,-0.2205962099999999,4.7435875475126865e-05

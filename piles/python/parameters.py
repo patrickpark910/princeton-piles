@@ -17,18 +17,19 @@ ISOTOPES     = ['U238', 'Th232']
 TEMP_K       = 900   # use 294 K for room temp (to align with endf available temps)
 N_PARTICLES  = int(1e5)
 N_CYCLES     = int(100)
-EXCALIBUR_SOURCE_RATE = int(1e8) # [n/s] -- real Excalibur source rate is 5e8-8e8 n/s
+
+# Pile settings
+PILE_FACE  = 20.0  # [cm]
+PILE_DEPTH = 50.0  # [cm]
+
+# Excalibur settings
+TARGET_DIST    = {20.0: 65.0, 40.0: 110.0}  # D-T source to pile face. Must be \geq 61. D-T is x = -60.96 cm deep in Excalibur
+# DT_ION_EV      = 565.6  # from Test 004
+DT_SOURCE_RATE = int(5e8) # [n/s] -- real Excalibur source rate is 5e8-8e8 n/s
 
 # Photon energy bin edges [eV] shared by A02/A03/A04 so spectra can be summed.
 # 1000 log bins from 1 keV to 20 MeV, plus guard bins below 1 keV and above 20 MeV (up to 100 MeV).
 GAMMA_EDGES = np.r_[0.0, np.geomspace(1e3, 20e6, 1001), 1e8]
-
-# Neutron exit maps. Edge bins also retain energies outside this log grid.
-EXIT_PIXEL_CM = 1.0
-EXIT_ENERGY_BINS = 300
-EXIT_ENERGY_MIN_EV = 1e-5
-EXIT_ENERGY_MAX_EV = 20e6
-EXIT_MODE_MAX_REL_ERROR = 0.5
 
 A02_IR_TIME = 3600.0 # [s] Irradiation time for a02; source stays on.
 
@@ -36,6 +37,7 @@ A02_IR_TIME = 3600.0 # [s] Irradiation time for a02; source stays on.
 A03_IR_TIME     = 3600.0 # [s]
 A03_DECAY_TIMES = [0, 10, 60, 300, 900, 1800, 3600, 7200, 14400, 28800] # [s] 0 s ... 8 h
 CHAIN_FILE      = Path("/home/patri/openmc/data/chain_endfb81_fast.xml") # beside the XS library in utilities.set_xs_path()
+A03_FISSION_YIELD_EV = 14.0e6 # [eV] fission-product yield set; most fertile fissions come from the uncollided D-T neutrons
 
 # A04 passive gammas: TEST001's decay of fresh XO2, at the same age used for materials.py
 A04_INVENTORY_DIR = ROOT / "tests" / "001_XO2_decay"  # isotopics_UO2.csv, isotopics_ThO2.csv [atoms per original U/Th atom]

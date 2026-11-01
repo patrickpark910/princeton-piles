@@ -18,10 +18,10 @@ def save_delayed_spectra(pile, sp):
     neutron-produced atoms and their decay chains are counted; the passive
     inventory belongs to a04. One CSV per time, labelled by decay parent.
     """
-    # One-group cross sections per material; the a02 tallies are binned in pile.materials order
+    # The calculation 02 tallies use pile_materials order, without facility materials.
     flux_tally = sp.get_tally(name="neutron flux by material")
     rate_tally = sp.get_tally(name="neutron microscopic reaction rates by material (micro_xs*phi)")
-    materials  = pile.materials
+    materials  = pile.pile_materials
     nuclides, reactions = rate_tally.nuclides, rate_tally.scores
     fluxes = flux_tally.mean.reshape(len(materials))
     rates  = rate_tally.mean.reshape(len(materials), len(nuclides), len(reactions))
@@ -42,9 +42,9 @@ def save_delayed_spectra(pile, sp):
     operator = IndependentOperator(materials, [np.array([f]) for f in fluxes], micros,
                                    chain_file=Chain.from_xml(CHAIN_FILE).reduce(targets),
                                    normalization_mode='source-rate',
-                                   fission_yield_opts={'energy': float(pile.settings.source[0].energy.x[0])})
+                                   fission_yield_opts={'energy': A03_FISSION_YIELD_EV})
     initial = operator.initial_condition()
-    rates   = operator(initial, pile.source_rate).rates
+    rates   = operator(initial, DT_SOURCE_RATE).rates
     chain   = operator.chain
 
     # Neutron-produced atoms at shutoff (t = 0), summed over materials

@@ -130,4 +130,57 @@ class Material:
             raise ValueError(f"Invalid fertile isotope: {self.fertile_isotope}. Must be 'U238' or 'Th232'.")
 
         # Add materials 
-        self.materials = openmc.Materials([self.m_breeder, self.m_buff, self.m_PyC1, self.m_PyC2, self.m_SiC, self.m_xo2]) # self.air, , self.breeder_xf4
+        self.pile_materials = openmc.Materials([self.m_breeder, self.m_buff, self.m_PyC1, self.m_PyC2, self.m_SiC, self.m_xo2])
+        self.materials = openmc.Materials(self.pile_materials)
+        if self.pile_code[0] == "b":
+            self._build_excalibur_materials()
+
+    def _build_excalibur_materials(self):
+        """Use the facility materials from tests/003_excalibur/excalibur.py."""
+        self.m_air = openmc.Material(name="Air", temperature=294)
+        self.m_air.set_density("atom/b-cm", 5.0269e-05)
+        self.m_air.add_nuclide("H1", 2.5956e-07)
+        self.m_air.add_element("C", 7.4820e-09)
+        self.m_air.add_nuclide("N14", 3.9127e-05)
+        self.m_air.add_nuclide("O16", 1.0642e-05)
+        self.m_air.add_element("Ar", 2.3230e-07)
+
+        self.m_steel = openmc.Material(name="Carbon Steel", temperature=294)
+        self.m_steel.set_density("g/cm3", 7.85)
+        for element, fraction in [("C", 0.026), ("Si", 0.400), ("P", 0.040),
+                                   ("S", 0.050), ("Fe", 99.284), ("Cu", 0.200)]:
+            self.m_steel.add_element(element, fraction, "wo")
+
+        self.m_bpoly = openmc.Material(name="Borated Polyethylene", temperature=294)
+        self.m_bpoly.set_density("g/cm3", 1.08)
+        self.m_bpoly.add_element("C", 0.815459, "wo")
+        self.m_bpoly.add_nuclide("B10", 0.009950, "wo")
+        self.m_bpoly.add_nuclide("B11", 0.040050, "wo")
+        self.m_bpoly.add_nuclide("H1", 0.134541, "wo")
+        self.m_bpoly.add_s_alpha_beta("c_H_in_CH2")
+
+        self.m_ss304 = openmc.Material(name="SS304", temperature=294)
+        self.m_ss304.set_density("g/cm3", 8.00)
+        self.m_ss304.add_element("C", 0.000160)
+        for nuclide, fraction in [
+                ("Si28", 0.000791), ("Si29", 0.000040), ("Si30", 0.000027),
+                ("P31", 0.000036), ("S32", 0.000022), ("S34", 0.000001),
+                ("Cr50", 0.000765), ("Cr52", 0.014751), ("Cr53", 0.001673),
+                ("Cr54", 0.000416), ("Mn55", 0.000877), ("Fe54", 0.003538),
+                ("Fe56", 0.055546), ("Fe57", 0.001283), ("Fe58", 0.000171),
+                ("Ni58", 0.005169), ("Ni60", 0.001991), ("Ni61", 0.000086),
+                ("Ni62", 0.000276), ("Ni64", 0.000070)]:
+            self.m_ss304.add_nuclide(nuclide, fraction)
+
+        self.m_concrete = openmc.Material(name="Concrete", temperature=294)
+        self.m_concrete.set_density("g/cm3", 2.30)
+        for nuclide, fraction in [
+                ("H1", 0.013742), ("O16", 0.046056), ("Na23", 0.001747),
+                ("Al27", 0.001745), ("Si28", 0.015327), ("Si29", 0.000779),
+                ("Si30", 0.000514), ("Ca40", 0.001474), ("Ca42", 0.000010),
+                ("Ca43", 0.000002), ("Ca44", 0.000032), ("Ca48", 0.000003),
+                ("Fe54", 0.000022), ("Fe56", 0.000339), ("Fe57", 0.000008),
+                ("Fe58", 0.000001)]:
+            self.m_concrete.add_nuclide(nuclide, fraction)
+        self.m_concrete.add_s_alpha_beta("c_H_in_H2O")
+        self.materials.extend([self.m_air, self.m_steel, self.m_bpoly, self.m_ss304, self.m_concrete])
