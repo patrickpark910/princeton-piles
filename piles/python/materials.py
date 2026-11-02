@@ -30,14 +30,13 @@ class Material:
             self.m_breeder.set_density('g/cm3', DENSITY['grph'])
             self.m_breeder.add_elements_from_formula('C', 'ao')
 
-        elif self.breeder == 'cllif':
+        elif self.breeder == 'cllif90':
 
-            self.m_breeder = openmc.Material(name='LiF-ClF2', temperature=self.temp_k)
-            self.m_breeder.set_density('g/cm3', DENSITY['cllif'])
-            self.m_breeder.add_elements_from_formula('F3LiCl', 'ao', 
-                                              enrichment_target='Li6', 
-                                              enrichment_type='ao',  
-                                              enrichment=self.li_enrich)
+            self.m_breeder = openmc.Material(name='0.7LiCl-0.3LiF (90%-enriched Cl)', temperature=self.temp_k)
+            self.m_breeder.set_density('g/cm3', density_cllif(self.temp_k))
+            self.m_breeder.add_element('Li', 1.000, 'ao', enrichment=self.li_enrich, enrichment_target='Li6', enrichment_type='ao')
+            self.m_breeder.add_element('Cl', 0.695, 'ao', enrichment=90.0, enrichment_target='Cl37', enrichment_type='ao')
+            self.m_breeder.add_element('F',  0.305, 'ao')
 
 
         # TRISO particle
@@ -135,6 +134,7 @@ class Material:
         if self.pile_code[0] == "b":
             self._build_excalibur_materials()
 
+
     def _build_excalibur_materials(self):
         """Use the facility materials from tests/003_excalibur/excalibur.py."""
         self.m_air = openmc.Material(name="Air", temperature=294)
@@ -147,8 +147,8 @@ class Material:
 
         self.m_steel = openmc.Material(name="Carbon Steel", temperature=294)
         self.m_steel.set_density("g/cm3", 7.85)
-        for element, fraction in [("C", 0.026), ("Si", 0.400), ("P", 0.040),
-                                   ("S", 0.050), ("Fe", 99.284), ("Cu", 0.200)]:
+        
+        for element, fraction in [("C", 0.026), ("Si", 0.400), ("P", 0.040), ("S", 0.050), ("Fe", 99.284), ("Cu", 0.200)]:
             self.m_steel.add_element(element, fraction, "wo")
 
         self.m_bpoly = openmc.Material(name="Borated Polyethylene", temperature=294)
@@ -162,25 +162,19 @@ class Material:
         self.m_ss304 = openmc.Material(name="SS304", temperature=294)
         self.m_ss304.set_density("g/cm3", 8.00)
         self.m_ss304.add_element("C", 0.000160)
-        for nuclide, fraction in [
-                ("Si28", 0.000791), ("Si29", 0.000040), ("Si30", 0.000027),
-                ("P31", 0.000036), ("S32", 0.000022), ("S34", 0.000001),
-                ("Cr50", 0.000765), ("Cr52", 0.014751), ("Cr53", 0.001673),
-                ("Cr54", 0.000416), ("Mn55", 0.000877), ("Fe54", 0.003538),
-                ("Fe56", 0.055546), ("Fe57", 0.001283), ("Fe58", 0.000171),
-                ("Ni58", 0.005169), ("Ni60", 0.001991), ("Ni61", 0.000086),
-                ("Ni62", 0.000276), ("Ni64", 0.000070)]:
+
+        for nuclide, fraction in [("Si28", 0.000791), ("Si29", 0.000040), ("Si30", 0.000027), ("P31", 0.000036), ("S32", 0.000022), ("S34", 0.000001),
+                ("Cr50", 0.000765), ("Cr52", 0.014751), ("Cr53", 0.001673), ("Cr54", 0.000416), ("Mn55", 0.000877), ("Fe54", 0.003538), ("Fe56", 0.055546), 
+                ("Fe57", 0.001283), ("Fe58", 0.000171), ("Ni58", 0.005169), ("Ni60", 0.001991), ("Ni61", 0.000086), ("Ni62", 0.000276), ("Ni64", 0.000070)]:
             self.m_ss304.add_nuclide(nuclide, fraction)
 
         self.m_concrete = openmc.Material(name="Concrete", temperature=294)
         self.m_concrete.set_density("g/cm3", 2.30)
-        for nuclide, fraction in [
-                ("H1", 0.013742), ("O16", 0.046056), ("Na23", 0.001747),
-                ("Al27", 0.001745), ("Si28", 0.015327), ("Si29", 0.000779),
-                ("Si30", 0.000514), ("Ca40", 0.001474), ("Ca42", 0.000010),
-                ("Ca43", 0.000002), ("Ca44", 0.000032), ("Ca48", 0.000003),
-                ("Fe54", 0.000022), ("Fe56", 0.000339), ("Fe57", 0.000008),
-                ("Fe58", 0.000001)]:
+
+        for nuclide, fraction in [("H1", 0.013742), ("O16", 0.046056), ("Na23", 0.001747), ("Al27", 0.001745), ("Si28", 0.015327), ("Si29", 0.000779),
+                ("Si30", 0.000514), ("Ca40", 0.001474), ("Ca42", 0.000010), ("Ca43", 0.000002), ("Ca44", 0.000032), ("Ca48", 0.000003),
+                ("Fe54", 0.000022), ("Fe56", 0.000339), ("Fe57", 0.000008), ("Fe58", 0.000001)]:
             self.m_concrete.add_nuclide(nuclide, fraction)
+
         self.m_concrete.add_s_alpha_beta("c_H_in_H2O")
         self.materials.extend([self.m_air, self.m_steel, self.m_bpoly, self.m_ss304, self.m_concrete])

@@ -104,6 +104,58 @@ def density_teflon(temp_k, rho_25=2.162):
     return densities.item() if densities.ndim == 0 else densities
 
 
+def density_cllif(temp_k, x_licl=69.5, extrapolate=False):
+    """Calculate ClLiF (LiCl-LiF) density from Janz et al. (1979), as used by Dunn et al. (2026).
+    Between 290 and 300 K, returns the density of the solid salt instead.
+
+    Args:
+        temp_k: temperature [K], between 290 and 300 K (solid) or 933.15 and 1273.15 K (liquid)
+        x_licl: LiCl concentration [mol%], default 69.5 (eutectic). LiF = 100 - x_licl.
+        extrapolate: if True, skip the temperature check. Dunn et al. extrapolate
+            down to 823.15 K (550°C) in their parameter scan.
+
+    Returns:
+        density [g/cm³], as a float or NumPy array
+
+    Raises:
+        ValueError: if temperature is outside 290--300 K and 933.15--1273.15 K (unless extrapolate=True)
+        ValueError: if LiCl concentration is outside 0--100 mol%
+
+    Notes:
+        The solid is treated as separate LiCl and LiF crystals, so their molar volumes add.
+        Assumes natural Li and Cl, no porosity, and a dry salt (LiCl absorbs water from air).
+
+    References:
+        G. J. Janz, R. P. T. Tomkins, C. B. Allen (1979), J Phys Chem Ref Data, 8 (1), 125, doi:10.1063/1.555590
+        C. S. Dunn et al. (2026), Fusion Sci Technol, 82 (4), 881--900, doi:10.1080/15361055.2025.2504844
+        CRC Handbook of Chemistry and Physics, Physical Constants of Inorganic Compounds (LiCl and LiF crystal densities)
+    """
+    # Ensure inputs are within the correlation's range
+    temps = np.asarray(temp_k, dtype=float)
+    x = np.asarray(x_licl, dtype=float)
+    solid = (temps >= 290) & (temps <= 300)
+
+    if not extrapolate and np.any(~solid & ((temps < 933.15) | (temps > 1273.15))):
+        raise ValueError("ClLiF temp must be in: [290, 300] or [933.15, 1273.15] K.")
+
+    if np.any(~np.isfinite(x) | (x < 0) | (x > 100)):
+        raise ValueError("LiCl concentration must be in: [0, 100] mol%.")
+
+    # Dunn et al. (2026), Table I
+    a = 2.25621; b = -8.20475e-3; c = -4.09235e-4; d = 6.37250e-5; e = -2.52846e-7; f = 8.73570e-9; g = -5.11184e-10
+
+    densities = (a + b*x + c*temps + d*x**2 + e*x**3 + f*temps*x**2 + g*temps**2*x)
+
+    # Solid near room temperature: mass of the mixture over the sum of the crystal volumes
+    m_licl, m_lif     = 42.394, 25.939  # [g/mol]
+    rho_licl, rho_lif = 2.068, 2.635    # [g/cm³] crystal densities at room temperature
+    x_frac = x / 100.0
+    rho_solid = (x_frac*m_licl + (1 - x_frac)*m_lif) / (x_frac*m_licl/rho_licl + (1 - x_frac)*m_lif/rho_lif)
+    densities = np.where(solid, rho_solid, densities)
+
+    return densities.item() if densities.ndim == 0 else densities
+
+
 def calc_fertile_mass_in_triso(fertile_isotope):
     """Return fertile isotope masses [g] per TRISO particle."""
 

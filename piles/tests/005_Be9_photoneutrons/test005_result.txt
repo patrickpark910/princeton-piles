@@ -1,0 +1,13 @@
+Extra neutrons per 14.07 MeV source neutron (1e+08 histories)
+  Be9 (n,2n)       1.0668e-01 ± 7.4e-06        74% of (n,xn)
+  F19 (n,2n)       1.9999e-02 ± 1.6e-06      13.9% of (n,xn)
+  Li7 (n,2n)       9.7310e-03 ± 7.3e-07      6.75% of (n,xn)
+  Li7 (n,2na)      5.6435e-03 ± 4.4e-07      3.91% of (n,xn)
+  Li6 (n,2np)      2.0773e-03 ± 1.5e-07      1.44% of (n,xn)
+  Li7 (n,3na)      2.4481e-05 ± 2.1e-09     0.017% of (n,xn)
+  all (n,xn)       1.4416e-01
+  Be9 (γ,xn)       7.3345e-06 ± 2.8e-09   0.00509% of (n,xn)
+Comment. Net gain, not neutrons emitted
+Reactions per source neutron x extra neutrons per reaction,
+1 for (n,2n), (n,2na), (n,2np), and (γ,n2α); 2 for (n,3na).
+eg. Be9 (n,2n) emits twice the value shown.

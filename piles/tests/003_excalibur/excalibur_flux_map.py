@@ -89,6 +89,9 @@ E_FAST      = 10e6 # [eV] "Flux over 10 MeV" sums the groups whose lower edge is
 # Beam-axis plot: one line style per mode, one color per quantity
 LINESTYLES = {"coll1": "-", "coll2": LONG_DASH}
 FLUX_COLOR, FAST_COLOR, MEDIAN_COLOR = '#0b0b0b', '#8c8b87', '#e34948'  # black, gray, red
+BEAM_FLUX_RANGE = (1e2, 1e8)   # [n/cm²/s] Beam-axis flux never drops below 1e3
+BEAM_E_RANGE    = (1e4, E_MAX) # [eV]
+AXIS_PAD        = 0.03         # Widen each axis limit by this fraction of the axis length
 
 SAVE_SP_EVERY = 5  # [cycles] Dump a statepoint this often to allow restarts
 
@@ -144,9 +147,17 @@ def plot_map(data, mode, cmap, norm, label, fmt, extend='neither'):
     return fig, cbar
 
 
+def padded(lo, hi, log=False):
+    """(lo, hi) widened by AXIS_PAD of the axis length on each side; log axes pad in decades."""
+    if log:
+        return tuple(10 ** np.array(padded(np.log10(lo), np.log10(hi))))
+    pad = AXIS_PAD * (hi - lo)
+    return lo - pad, hi + pad
+
+
 def plot_beam_axis(beam_axis):
     """Flux, flux over E_FAST, and median energy in the beam-axis voxels, beam_axis[mode][quantity][x], for all modes."""
-    fig, ax_flux = plt.subplots(figsize=(6.5, 3.6), layout='constrained')
+    fig, ax_flux = plt.subplots(figsize=(7.16, 3.), layout='constrained')
     ax_energy = ax_flux.twinx()
     for ax, quantity, color, name in ((ax_flux,   'flux',   FLUX_COLOR,   'flux'),
                                       (ax_flux,   'fast',   FAST_COLOR,   'flux > 10 MeV'),
@@ -156,17 +167,18 @@ def plot_beam_axis(beam_axis):
             ax.plot(x, lines[quantity], color=color, linestyle=LINESTYLES[mode], linewidth=0.75, label=f'{mode} {name}')
 
     exponent = int(np.log10(DT_SOURCE_RATE))
-    ax_flux.set(xlim=(0., X_MAX), yscale='log', ylim=FLUX_RANGE,
-                xlabel=f'Distance from source along the beam axis [cm] (voxels at y, z = 0 to {VOXEL:g} cm)',
+    ax_flux.set(xlim=padded(0., X_MAX), yscale='log', ylim=padded(*BEAM_FLUX_RANGE, log=True),
+                xlabel='Distance from source along the beam axis [cm]',
                 ylabel=f'Neutron flux [n/cm²/s] at {DT_SOURCE_RATE / 10**exponent:g}×10$^{{{exponent}}}$ n/s')
     ax_flux.xaxis.set_major_locator(MultipleLocator(TICK_EVERY))
     ax_flux.grid(True, which='major')
-    ax_energy.set(yscale='log', ylim=(E_MIN, E_PLOT), ylabel='Median neutron energy')
-    ax_energy.set_yticks([1e3, 1e4, 1e5, 1e6, 1e7], labels=['1 keV', '10 keV', '100 keV', '1 MeV', '10 MeV'])
+    ax_energy.set(yscale='log', ylim=padded(*BEAM_E_RANGE, log=True), ylabel='Median neutron energy')
+    ax_energy.set_yticks([1e4, 1e5, 1e6, 1e7], labels=['10 keV', '100 keV', '1 MeV', '10 MeV'])
 
-    # One legend for both axes, a column per quantity
+    # One legend for both axes, drawn on the twin so it sits above every line
     handles, labels = [sum(pair, []) for pair in zip(ax_flux.get_legend_handles_labels(), ax_energy.get_legend_handles_labels())]
-    fig.legend(handles, labels, loc='outside upper center', ncols=3, frameon=False)
+    legend = ax_energy.legend(handles, labels, loc='center right', fancybox=False, edgecolor='black')
+    legend.get_frame().set_linewidth(0.25)
     save(fig, SCRIPT_DIR / f"{'_'.join(beam_axis)}_beam_axis")
 
 

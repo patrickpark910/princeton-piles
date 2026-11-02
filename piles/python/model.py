@@ -59,7 +59,7 @@ class Pile(Material, Geometry, Tally, Settings, Postprocess, ABC):
 
         run_size = f"{self.n_particles:.0e}x{self.n_cycles}".replace("+0", "").replace("+", "")
         
-        self.name = f"{pile_code}_{round(pile_face)}x{round(pile_depth)}cm_{breeder}_{temp_k}K_{fertile_isotope}_{fertile_kgm3:07.3f}kgm3_{run_size}"    
+        self.name = f"{pile_code}_{round(pile_face)}x{round(pile_depth)}cm_{breeder}_{round(temp_k)}K_{fertile_isotope}_{fertile_kgm3:07.3f}kgm3_{run_size}"    
         start_msg = f"\n== pile {pile_code} - {pile_face}x{pile_face}x{pile_depth} - {breeder} blanket - {fertile_isotope} {fertile_kgm3:07.3f} kg/m3 - {temp_k} K =="
 
         if self.pile_code[0] == "b":

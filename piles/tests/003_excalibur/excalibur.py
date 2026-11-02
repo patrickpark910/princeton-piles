@@ -417,13 +417,13 @@ class Excalibur:
 
     def _build_settings(self):
         s = openmc.Settings()
-        s.photon_transport = True
-        s.temperature      = {"default": 293.6}
+        s.photon_transport = False  #  True
+        s.temperature      = {"default": 294}
 
         # DT neutrons from the target spot at the origin, isotropic over 4π
         s.run_mode  = "fixed source"
         s.batches   = 100
-        s.particles = int(1e5)      # per batch
+        s.particles = int(1e6)      # per batch
 
         s.source = openmc.IndependentSource(
             space  = openmc.stats.Point((0.0, 0.0, 0.0)),

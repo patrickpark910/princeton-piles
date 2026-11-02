@@ -2,7 +2,7 @@
 <model>
   <materials>
     <cross_sections>/home/patri/openmc/data/endf-b8.1-hdf5/cross_sections.xml</cross_sections>
-    <material id="1" name="2(LiF)-BeF2" temperature="900">
+    <material id="1" name="2(LiF)-BeF2" temperature="900.0">
       <density value="1.9507492269969369" units="g/cm3"/>
       <nuclide name="F19" ao="0.5714285714285714"/>
       <nuclide name="Li6" ao="0.021682857142857143"/>
@@ -35,7 +35,7 @@
       <nuclide name="Si29" ao="0.0234158"/>
       <nuclide name="Si30" ao="0.0154358"/>
     </material>
-    <material id="7" name="fertile" depletable="true" temperature="900">
+    <material id="7" name="fertile" depletable="true" temperature="900.0">
       <density value="10.5" units="g/cm3"/>
       <nuclide name="U234" ao="1.833331e-05"/>
       <nuclide name="U235" ao="0.002399993"/>

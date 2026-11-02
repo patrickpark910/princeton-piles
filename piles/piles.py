@@ -50,7 +50,7 @@ def main():
                         type=float, default=TARGET_DIST[PILE_FACE],
                         help="Specify distance of pile from D-T source in cm (default: {TARGET_DIST[PILE_FACE]}, min: 61.0 cm)" )
 
-    parser.add_argument("-t", "--temps",
+    parser.add_argument("-t", "--temp",
                         type=float, default=TEMP_K,
                         help="Specify breeder temperature in Kelvin. Use 294 K for room temp to match ENDF lookups. (default: {TEMP_K})")
 
@@ -87,6 +87,7 @@ def main():
                                 current_run = Pile(pile_code=pile_code,
                                                 pile_face=pile_face,
                                                 pile_depth=pile_depth,
+                                                temp_k=args.temp,
                                                 target_dist=args.target_dist,
                                                     breeder=blanket,
                                             fertile_isotope=fertile_isotope,
@@ -109,6 +110,7 @@ def main():
                                 current_run = Pile(pile_code=pile_code,
                                                 pile_face=pile_face,
                                                 pile_depth=pile_depth,
+                                                temp_k=args.temp,
                                                 target_dist=args.target_dist,
                                                 breeder=blanket,
                                                 fertile_isotope=fertile_isotope,

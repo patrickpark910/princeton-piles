@@ -1,0 +1,83 @@
+{
+  "source_rate_neutrons_per_s": 500000000,
+  "spectrum_array_order": [
+    "v_pixel",
+    "u_pixel",
+    "energy_bin"
+  ],
+  "pixel_index_base": 0,
+  "spectrum_units": "neutrons / pixel / source neutron / energy bin",
+  "current_units": "neutrons / pixel / source neutron",
+  "current_definition": "Outward crossings; repeated exits after re-entry are counted.",
+  "current_density_units": "neutrons / cm2 / s",
+  "statistical_error": "One standard error of the estimated mean",
+  "batches": 100,
+  "map_axes": "Global coordinates; no face is mirrored.",
+  "mode_definition": "Maximum dJ/d(ln E) over finite positive energy bins",
+  "mode_bin_max_relative_error": 0.5,
+  "mode_reliable_note": "This tests precision in the selected bin, not separation from competing peaks.",
+  "guard_bins": "First: [0, minimum). Last: [maximum, 1e30 eV]. Included in spectra and currents; excluded from log-energy mode.",
+  "current_uncertainty": "Taken from an independent energy-integrated tally; energy-bin covariance is not discarded.",
+  "faces": {
+    "x_min": {
+      "shape_v_u_energy": [
+        20,
+        20,
+        302
+      ],
+      "total_neutrons_per_source": 0.13484926,
+      "guard_neutrons_per_source": 0.0,
+      "reliable_mode_pixels": 400
+    },
+    "x_max": {
+      "shape_v_u_energy": [
+        20,
+        20,
+        302
+      ],
+      "total_neutrons_per_source": 0.015146159999999999,
+      "guard_neutrons_per_source": 0.0,
+      "reliable_mode_pixels": 400
+    },
+    "y_min": {
+      "shape_v_u_energy": [
+        20,
+        50,
+        302
+      ],
+      "total_neutrons_per_source": 0.18916468,
+      "guard_neutrons_per_source": 0.0,
+      "reliable_mode_pixels": 1000
+    },
+    "y_max": {
+      "shape_v_u_energy": [
+        20,
+        50,
+        302
+      ],
+      "total_neutrons_per_source": 0.18925567999999998,
+      "guard_neutrons_per_source": 0.0,
+      "reliable_mode_pixels": 1000
+    },
+    "z_min": {
+      "shape_v_u_energy": [
+        20,
+        50,
+        302
+      ],
+      "total_neutrons_per_source": 0.18917424,
+      "guard_neutrons_per_source": 0.0,
+      "reliable_mode_pixels": 1000
+    },
+    "z_max": {
+      "shape_v_u_energy": [
+        20,
+        50,
+        302
+      ],
+      "total_neutrons_per_source": 0.189205918779025,
+      "guard_neutrons_per_source": 0.0,
+      "reliable_mode_pixels": 1000
+    }
+  }
+}

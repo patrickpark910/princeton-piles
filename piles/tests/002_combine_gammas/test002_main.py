@@ -55,14 +55,14 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 OUTPUTS    = SCRIPT_DIR.parents[1] / "outputs"
 
 # Runs to plot; must match the A02/A03 output folder names
-PILE     = 'b'
-BLANKET  = 'flibe'
-TEMP_K   = 900
+PILE     = 'a'
+BLANKET  = 'cllif90'
+TEMP_K   = 294
 ISOTOPE  = 'U238'
 LOADINGS = [0.025, 1.000]  # [kg/m³]
 DIMS     = '20x50cm'
 DIST     = 75
-RUN_SIZE = '1e5x100'   # [particles x batches]
+RUN_SIZE = '1e6x100'   # [particles x batches]
 
 TOP_COUNT  = 16
 Y_MIN      = 1e-6         # [photons/s] A source is named in the legend only if it gives at least this
@@ -86,7 +86,11 @@ def main():
     plots = []
     for kgm3 in LOADINGS:
 
-        run     = f"{DIMS}_{BLANKET}_{TEMP_K}K_{ISOTOPE}_{kgm3:07.3f}kgm3_{RUN_SIZE}_d{DIST}cm"
+        run     = f"{DIMS}_{BLANKET}_{TEMP_K}K_{ISOTOPE}_{kgm3:07.3f}kgm3_{RUN_SIZE}"
+        
+        if PILE in ['b']:
+            run += "_d{DIST}cm"
+            
         prompt  = read_spectrum(OUTPUTS / f"{PILE}02_{run}" / "prompt.csv")
         passive = read_spectrum(OUTPUTS / f"{PILE}04_{run}" / "passive.csv")
 

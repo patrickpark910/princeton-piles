@@ -12,7 +12,7 @@ DIR_OPENMC  = ROOT/"outputs"
 
 # Run settings
 FERTILE_KGM3 = [0.01, 0.10, 1, 10, 100]
-BLANKETS     = ['flibe','cllif','grph','lead']
+BLANKETS     = ['flibe','cllif90','grph','lead']
 ISOTOPES     = ['U238', 'Th232']
 TEMP_K       = 900   # use 294 K for room temp (to align with endf available temps)
 N_PARTICLES  = int(1e5)
