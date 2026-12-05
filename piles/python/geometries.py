@@ -135,7 +135,7 @@ class Geometry:
             slope = math.tan(math.radians(17.5 / 2.0))
             right = tilted_plane(-slope, 1.0, 0.0, 0.0, "Slit right")
             left = tilted_plane(slope, 1.0, 0.0, 0.0, "Slit left")
-            slit = (-right & +left & +plane("z", -9.38) & -plane("z", 9.38)
+            slit = (-right & +left & +plane("z", -2.54) & -plane("z", 2.54)
                     & +plane("x", 0.0) & -mouth)
             cells["wedge"] = openmc.Cell(name="Collimator slit (air)", fill=self.m_air, region=slit & ~channel)
             cells["steel"] = openmc.Cell(name="Carbon steel", fill=self.m_steel, region=cs_cylinder & ~slit & ~channel)

@@ -15,8 +15,10 @@ A03     -- delayed gammas after 1 hr IR at various timesteps
 A04     -- passive gammas from XO2 in system
 -----------------------------------------------------------------------
 B       Excalibur with P385 A3083 generator in concrete room
-        Pile face 40x40x50cm
         TRISO in regular lattice
         Fixed source calculation
+        Pile dimensions standoff (s), y (face-horiz), z (face-vertical) varied, depth (x) as slack to satisfy loading kg/m3
+
+B01     Varied z
 
 
