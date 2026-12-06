@@ -217,7 +217,7 @@ def set_xs_path():
             sys.exit(f"{C.R}Fatal. Cannot find cross section XML!{C.X}")
     
     else:
-        print(f"{C.GREEN}'OPENMC_CROSS_SECTIONS' found!{C.X}")
+        print(f"{C.G}'OPENMC_CROSS_SECTIONS' found!{C.X}")
         return xs_path
 
 
