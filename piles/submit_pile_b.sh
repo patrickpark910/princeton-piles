@@ -10,7 +10,7 @@ widths=(16 20 24)
 heights=(10 12 14)
 loadings=(1 1000)
 ptfe_liters=20
-neutrons=1000
+neutrons=100000
 cycles=100
 
 for standoff in "${standoffs[@]}"; do
@@ -27,8 +27,8 @@ for standoff in "${standoffs[@]}"; do
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=2G
-#SBATCH --time=1:40:00
-#SBATCH --mail-type=FAIL
+#SBATCH --time=01:00:00
+#SBATCH --mail-type=time_limit,fail,end
 #SBATCH --mail-user=pp0191@princeton.edu
 
 set -eo pipefail

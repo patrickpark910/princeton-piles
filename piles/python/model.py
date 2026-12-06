@@ -1,5 +1,4 @@
 import openmc
-import os
 import numpy as np
 import pandas as pd
 from PIL import Image
@@ -114,20 +113,7 @@ class Pile(Material, Geometry, Tally, Settings, Postprocess, ABC):
             else:
                 statepoint = Path(self.model.run(cwd=self.path))
 
-                # Clean up intermediate statepoint files -- KEEP UNDER THIS LAST 'ELSE'!! --ppark 2026-05-01
-                for filename in sorted(os.listdir(self.path)):
-                    if filename.startswith('statepoint.') and filename.endswith('.h5'):
-                        try:
-                            # Extract the integer batch number from the filename
-                            batch_num = int(filename.split('.')[1])  
-                            # Delete if it's less than the final programmed cycle
-                            if batch_num < self.n_cycles:
-                                print(f"{C.Y}Comment.{C.X} Removing intermediate statepoint.{batch_num}.h5 (< {self.n_cycles} cycles)...")
-                                file_path = os.path.join(self.path, filename)
-                                os.remove(file_path)
-                        except ValueError:
-                            # Safely ignore any improperly formatted statepoint files
-                            pass
+                remove_intermediate_statepoints(self.path, self.n_cycles)
         else:    
             print(f"{C.R}Warning.{C.X} OpenMC calculation skipped (run_openmc=False) for: {self.path}")
 

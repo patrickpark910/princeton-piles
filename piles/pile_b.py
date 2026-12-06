@@ -271,6 +271,7 @@ def run_case(args):
         model.run(cwd=output_dir)
         if not statepoint.is_file():
             raise FileNotFoundError(f"OpenMC finished without writing the final statepoint: {statepoint}")
+        remove_intermediate_statepoints(output_dir, model.settings.batches)
     rates = output_dir / "reaction_rates.csv"
     
     write_rates(statepoint, rates)

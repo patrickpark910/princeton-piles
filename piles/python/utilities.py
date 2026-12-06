@@ -243,6 +243,15 @@ def has_statepoint(directory_path,cycle=None):
     return found
 
 
+def remove_intermediate_statepoints(directory, final_batch):
+    """Remove numbered statepoint files from batches before the final batch."""
+    for statepoint in sorted(directory.glob("statepoint.*.h5")):
+        batch = statepoint.name.removeprefix("statepoint.").removesuffix(".h5")
+        if batch.isdecimal() and int(batch) < final_batch and statepoint.is_file():
+            print(f"{C.Y}Comment.{C.X} Removing intermediate {statepoint.name} (< {final_batch} cycles)...")
+            statepoint.unlink(missing_ok=True)
+
+
 def save_spectrum(path, names, values, errors, edges):
     """Write energy bounds and arithmetic midpoints in keV. Zero bins are omitted.
     std_dev_percent is the relative standard deviation, 100 * std_dev / mean."""
