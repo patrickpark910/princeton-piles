@@ -42,14 +42,14 @@ class Settings:
 
         # Default run settings 
         self.settings.run_mode  = 'fixed source'
-        self.settings.particles = self.n_particles
-        self.settings.batches   = self.n_cycles
+        self.settings.particles = int(self.n_particles)
+        self.settings.batches   = int(self.n_cycles)
         save_sp_every            = 5  # Dump data to statepoint intermittently to allow restarts later 
         self.settings.statepoint = {'batches': sorted(set(range(save_sp_every, self.n_cycles + 1, save_sp_every)) | {self.n_cycles})}
         self.settings.output     = {'summary': False, 'tallies': False}
         self.settings.material_cell_offsets = False
 
-        if self.pile_code[1:] == '02':
+        if self.pile_code[1:] == 'a02':
 
             self.settings.photon_transport = True
             self.settings.use_decay_photons = False

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pile B — U-238 fission by geometry and standoff</title>
+<style>
+  * { box-sizing: border-box; }
+  body { max-width: 1540px; margin: 0 auto; padding: 28px 24px; color: #182634;
+    background: #f6f8fa; font: 15px system-ui, sans-serif; }
+  h1 { margin: 0 0 .4em; font-size: clamp(22px, 3vw, 32px); }
+  p { margin: .4em 0 1em; color: #476073; }
+  button { font: inherit; padding: .35em .8em; cursor: pointer; }
+  .scroll { overflow-x: auto; margin-top: 20px; }
+  #panels { min-width: max-content; display: grid; gap: 12px; }
+  .card { background: white; border: 1px solid #d8e1e9; border-radius: 8px; }
+  h2 { grid-column: 1 / -1; font-size: 16px; margin: 8px 0 0; }
+  h3 { font-size: 14px; text-align: center; margin: 10px 0 0; }
+  svg { width: 100%; display: block; touch-action: none; cursor: grab; }
+  svg:active { cursor: grabbing; }
+  svg text { fill: #344c5e; font: 11px system-ui, sans-serif; }
+  svg .axis-label { font-weight: 600; }
+  .legend { grid-column: 1 / -1; width: min(100%, 640px); margin-bottom: 14px; }
+  .scale { height: 14px; border-radius: 3px; margin: 6px 0 3px; }
+  .ticks { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+  #rankings { margin-top: 28px; }
+  #rankings > h2 { font-size: 21px; }
+  .ranking { margin: 20px 0; overflow-x: auto; }
+  .ranking h3 { text-align: left; margin: 0 0 8px; }
+  table { width: 100%; max-width: 860px; border-collapse: collapse; background: white;
+    font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #d8e1e9; }
+  th { background: #e9eff4; }
+  #tip { display: none; position: fixed; z-index: 1; pointer-events: none; white-space: pre-line;
+    background: #172b38; color: white; padding: 8px 11px; border-radius: 5px; font-size: 13px; }
+</style>
+<h1>Pile B · U-238 fission rate</h1>
+<p>Each point is one pile geometry. Drag to rotate all panels together. Hover for the rate and standard error.</p>
+<button id="reset" type="button">Reset view</button>
+<div class="scroll"><div id="panels"></div></div>
+<p>Each loading has its own colour scale. Zero indicates a zero tally estimate in the saved run.</p>
+<section id="rankings">
+  <h2>Geometry rankings by loading</h2>
+  <p>Each geometry is ranked by its highest U-238 fission estimate across the four standoffs.
+     Standard errors are shown for those estimates.</p>
+</section>
+<div id="tip" role="tooltip"></div>
+<script>
+const cases = [{"x": 125.1, "y": 16, "z": 10, "loading": 1, "gap": 2, "rate": 0.0, "error": 0.0}, {"x": 104.3, "y": 16, "z": 12, "loading": 1, "gap": 2, "rate": 0.0, "error": 0.0}, {"x": 89.4, "y": 16, "z": 14, "loading": 1, "gap": 2, "rate": 0.0, "error": 0.0}, {"x": 100.1, "y": 20, "z": 10, "loading": 1, "gap": 2, "rate": 0.0, "error": 0.0}, {"x": 83.4, "y": 20, "z": 12, "loading": 1, "gap": 2, "rate": 0.0, "error": 0.0}, {"x": 71.5, "y": 20, "z": 14, "loading": 1, "gap": 2, "rate": 0.0, "error": 0.0}, {"x": 83.4, "y": 24, "z": 10, "loading": 1, "gap": 2, "rate": 0.0, "error": 0.0}, {"x": 69.5, "y": 24, "z": 12, "loading": 1, "gap": 2, "rate": 0.007410073631105801, "error": 0.007410073631105801}, {"x": 59.6, "y": 24, "z": 14, "loading": 1, "gap": 2, "rate": 0.0, "error": 0.0}, {"x": 125.1, "y": 16, "z": 10, "loading": 1, "gap": 6, "rate": 0.0, "error": 0.0}, {"x": 104.3, "y": 16, "z": 12, "loading": 1, "gap": 6, "rate": 0.0, "error": 0.0}, {"x": 89.4, "y": 16, "z": 14, "loading": 1, "gap": 6, "rate": 0.0, "error": 0.0}, {"x": 100.1, "y": 20, "z": 10, "loading": 1, "gap": 6, "rate": 0.0, "error": 0.0}, {"x": 83.4, "y": 20, "z": 12, "loading": 1, "gap": 6, "rate": 0.0, "error": 0.0}, {"x": 71.5, "y": 20, "z": 14, "loading": 1, "gap": 6, "rate": 0.0, "error": 0.0}, {"x": 83.4, "y": 24, "z": 10, "loading": 1, "gap": 6, "rate": 0.0, "error": 0.0}, {"x": 69.5, "y": 24, "z": 12, "loading": 1, "gap": 6, "rate": 0.0, "error": 0.0}, {"x": 59.6, "y": 24, "z": 14, "loading": 1, "gap": 6, "rate": 0.0, "error": 0.0}, {"x": 125.1, "y": 16, "z": 10, "loading": 1, "gap": 10, "rate": 0.0, "error": 0.0}, {"x": 104.3, "y": 16, "z": 12, "loading": 1, "gap": 10, "rate": 0.0, "error": 0.0}, {"x": 89.4, "y": 16, "z": 14, "loading": 1, "gap": 10, "rate": 0.0, "error": 0.0}, {"x": 100.1, "y": 20, "z": 10, "loading": 1, "gap": 10, "rate": 0.0, "error": 0.0}, {"x": 83.4, "y": 20, "z": 12, "loading": 1, "gap": 10, "rate": 0.0, "error": 0.0}, {"x": 71.5, "y": 20, "z": 14, "loading": 1, "gap": 10, "rate": 0.0, "error": 0.0}, {"x": 83.4, "y": 24, "z": 10, "loading": 1, "gap": 10, "rate": 0.0, "error": 0.0}, {"x": 69.5, "y": 24, "z": 12, "loading": 1, "gap": 10, "rate": 0.0, "error": 0.0}, {"x": 59.6, "y": 24, "z": 14, "loading": 1, "gap": 10, "rate": 0.01929323255204232, "error": 0.01929323255204232}, {"x": 125.1, "y": 16, "z": 10, "loading": 1, "gap": 14, "rate": 0.0, "error": 0.0}, {"x": 104.3, "y": 16, "z": 12, "loading": 1, "gap": 14, "rate": 0.0, "error": 0.0}, {"x": 89.4, "y": 16, "z": 14, "loading": 1, "gap": 14, "rate": 0.0, "error": 0.0}, {"x": 100.1, "y": 20, "z": 10, "loading": 1, "gap": 14, "rate": 0.0, "error": 0.0}, {"x": 83.4, "y": 20, "z": 12, "loading": 1, "gap": 14, "rate": 0.0, "error": 0.0}, {"x": 71.5, "y": 20, "z": 14, "loading": 1, "gap": 14, "rate": 0.0, "error": 0.0}, {"x": 83.4, "y": 24, "z": 10, "loading": 1, "gap": 14, "rate": 0.0, "error": 0.0}, {"x": 69.5, "y": 24, "z": 12, "loading": 1, "gap": 14, "rate": 0.0, "error": 0.0}, {"x": 59.6, "y": 24, "z": 14, "loading": 1, "gap": 14, "rate": 0.0, "error": 0.0}, {"x": 230.1, "y": 16, "z": 10, "loading": 1000, "gap": 2, "rate": 12322.079889991774, "error": 8260.098531909529}, {"x": 191.7, "y": 16, "z": 12, "loading": 1000, "gap": 2, "rate": 11516.134567920031, "error": 7725.2070837977935}, {"x": 164.3, "y": 16, "z": 14, "loading": 1000, "gap": 2, "rate": 12397.1993979597, "error": 8506.104592501257}, {"x": 184.0, "y": 20, "z": 10, "loading": 1000, "gap": 2, "rate": 8175.299511033971, "error": 5474.61124519054}, {"x": 153.4, "y": 20, "z": 12, "loading": 1000, "gap": 2, "rate": 11482.831859907326, "error": 7872.274139965218}, {"x": 131.5, "y": 20, "z": 14, "loading": 1000, "gap": 2, "rate": 11091.634618899056, "error": 7403.4327262314855}, {"x": 153.4, "y": 24, "z": 10, "loading": 1000, "gap": 2, "rate": 15172.132938294297, "error": 10394.753029093248}, {"x": 127.8, "y": 24, "z": 12, "loading": 1000, "gap": 2, "rate": 12513.889769826385, "error": 8340.763608714175}, {"x": 109.6, "y": 24, "z": 14, "loading": 1000, "gap": 2, "rate": 9422.05611013644, "error": 6703.255495241602}, {"x": 230.1, "y": 16, "z": 10, "loading": 1000, "gap": 6, "rate": 6467.655131427858, "error": 4319.744096393179}, {"x": 191.7, "y": 16, "z": 12, "loading": 1000, "gap": 6, "rate": 10039.290387136809, "error": 7377.4218881162005}, {"x": 164.3, "y": 16, "z": 14, "loading": 1000, "gap": 6, "rate": 7166.201326657541, "error": 5093.665369978922}, {"x": 184.0, "y": 20, "z": 10, "loading": 1000, "gap": 6, "rate": 9072.518602705653, "error": 6062.751482772025}, {"x": 153.4, "y": 20, "z": 12, "loading": 1000, "gap": 6, "rate": 10018.060789207122, "error": 6680.079726915285}, {"x": 131.5, "y": 20, "z": 14, "loading": 1000, "gap": 6, "rate": 14647.346695368988, "error": 9816.568777852304}, {"x": 153.4, "y": 24, "z": 10, "loading": 1000, "gap": 6, "rate": 8418.191715089539, "error": 5632.160866627822}, {"x": 127.8, "y": 24, "z": 12, "loading": 1000, "gap": 6, "rate": 13991.669141635013, "error": 9692.442715063276}, {"x": 109.6, "y": 24, "z": 14, "loading": 1000, "gap": 6, "rate": 14058.186430864931, "error": 9421.733289956639}, {"x": 230.1, "y": 16, "z": 10, "loading": 1000, "gap": 10, "rate": 3941.5934873445945, "error": 3940.5602946852687}, {"x": 191.7, "y": 16, "z": 12, "loading": 1000, "gap": 10, "rate": 3948.1654782147543, "error": 3946.6370522467955}, {"x": 164.3, "y": 16, "z": 14, "loading": 1000, "gap": 10, "rate": 1781.4479361815888, "error": 1781.1412148789373}, {"x": 184.0, "y": 20, "z": 10, "loading": 1000, "gap": 10, "rate": 6262.996242386334, "error": 6249.997877904394}, {"x": 153.4, "y": 20, "z": 12, "loading": 1000, "gap": 10, "rate": 14634.723086493885, "error": 9761.467193442455}, {"x": 131.5, "y": 20, "z": 14, "loading": 1000, "gap": 10, "rate": 14178.30759311415, "error": 9693.396955909615}, {"x": 153.4, "y": 24, "z": 10, "loading": 1000, "gap": 10, "rate": 10952.0568587239, "error": 7385.614512326154}, {"x": 127.8, "y": 24, "z": 12, "loading": 1000, "gap": 10, "rate": 21265.9702865913, "error": 15333.124802288126}, {"x": 109.6, "y": 24, "z": 14, "loading": 1000, "gap": 10, "rate": 15887.811508332577, "error": 12368.24604927727}, {"x": 230.1, "y": 16, "z": 10, "loading": 1000, "gap": 14, "rate": 1389.9698762598475, "error": 1389.7799843971418}, {"x": 191.7, "y": 16, "z": 12, "loading": 1000, "gap": 14, "rate": 0.8030096778303584, "error": 0.8030096778303584}, {"x": 164.3, "y": 16, "z": 14, "loading": 1000, "gap": 14, "rate": 831.3882140013044, "error": 831.2326617193138}, {"x": 184.0, "y": 20, "z": 10, "loading": 1000, "gap": 14, "rate": 9479.922848290013, "error": 7021.1343247217055}, {"x": 153.4, "y": 20, "z": 12, "loading": 1000, "gap": 14, "rate": 11853.453724392397, "error": 9200.109558116226}, {"x": 131.5, "y": 20, "z": 14, "loading": 1000, "gap": 14, "rate": 12921.844540178869, "error": 8964.157255705999}, {"x": 153.4, "y": 24, "z": 10, "loading": 1000, "gap": 14, "rate": 9853.3390887916, "error": 6606.562517411921}, {"x": 127.8, "y": 24, "z": 12, "loading": 1000, "gap": 14, "rate": 13222.492026226268, "error": 8905.519927678735}, {"x": 109.6, "y": 24, "z": 14, "loading": 1000, "gap": 14, "rate": 10708.165202501164, "error": 7245.719128956771}];
+const palette = [[0, "#201552"], [.25, "#702177"], [.5, "#bc3754"],
+                 [.75, "#f98024"], [1, "#fcf9a4"]];
+const axes = ["x", "y", "z"];
+const axisNames = ["X depth (cm)", "Y width (cm)", "Z height (cm)"];
+const format = new Intl.NumberFormat("en", {maximumFractionDigits: 2});
+const rateFormat = new Intl.NumberFormat("en", {maximumSignificantDigits: 5});
+const bounds = axes.map(axis => {
+  const values = cases.map(point => point[axis]);
+  const min = Math.min(...values), max = Math.max(...values);
+  return min === max ? [min - .5, max + .5] : [min, max];
+});
+const gaps = [...new Set(cases.map(point => point.gap))].sort((a, b) => a - b);
+const loadings = [...new Set(cases.map(point => point.loading))].sort((a, b) => a - b);
+const panels = document.getElementById("panels");
+const tip = document.getElementById("tip");
+const scenes = [];
+let yaw = -.58, elevation = .43, drag;
+
+function element(parent, tag, attributes, text) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  if (text !== undefined) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+
+function project([x, y, z]) {
+  x -= .5; y -= .5; z -= .5;
+  const horizontal = x * Math.cos(yaw) - y * Math.sin(yaw);
+  const back = x * Math.sin(yaw) + y * Math.cos(yaw);
+  return [164 + 142 * horizontal,
+          118 - 142 * (z * Math.cos(elevation) - back * Math.sin(elevation)),
+          back * Math.cos(elevation) + z * Math.sin(elevation)];
+}
+
+function line(svg, start, end, color) {
+  const [x1, y1] = project(start), [x2, y2] = project(end);
+  element(svg, "line", {x1, y1, x2, y2, stroke: color});
+}
+
+function color(rate, rateMax) {
+  const t = rateMax ? rate / rateMax : 0;
+  const i = palette.findIndex(([stop], index) => index && stop >= t);
+  const [lo, left] = palette[i - 1], [hi, right] = palette[i];
+  const channels = [1, 3, 5].map(offset => {
+    const a = parseInt(left.slice(offset, offset + 2), 16);
+    const b = parseInt(right.slice(offset, offset + 2), 16);
+    return Math.round(a + (b - a) * (t - lo) / (hi - lo));
+  });
+  return `rgb(${channels.join(",")})`;
+}
+
+function draw({svg, points, rateMax}) {
+  svg.replaceChildren();
+  for (let axis = 0; axis < 3; axis++) {
+    const others = [0, 1, 2].filter(index => index !== axis);
+    for (const a of [0, 1]) for (const b of [0, 1]) {
+      const start = [0, 0, 0];
+      start[others[0]] = a; start[others[1]] = b;
+      const end = start.slice();
+      end[axis] = 1;
+      line(svg, start, end, a || b ? "#dce4eb" : "#6e8799");
+    }
+    for (const fraction of [0, .5, 1]) {
+      const point = [0, 0, 0];
+      point[axis] = fraction;
+      const [x, y] = project(point);
+      const [lo, hi] = bounds[axis];
+      if (axis && fraction === 0) continue;
+      const dx = axis === 2 ? -8 : axis === 0 ? 5 : -4;
+      const dy = axis === 2 ? 3 : axis === 0 ? -7 : 15;
+      element(svg, "text", {x: x + dx, y: y + dy, "text-anchor": axis === 2 ? "end" : "middle"},
+              format.format(lo + fraction * (hi - lo)));
+    }
+    const center = [0, 0, 0];
+    center[axis] = .52;
+    const [x, y] = project(center);
+    const offsets = [[19, -24], [17, 31], [-31, -1]];
+    const labelX = x + offsets[axis][0], labelY = y + offsets[axis][1];
+    const label = element(svg, "text", {x: labelX, y: labelY,
+                          "text-anchor": "middle", class: "axis-label"}, axisNames[axis]);
+    if (axis === 2) label.setAttribute("transform", `rotate(-90 ${labelX} ${labelY})`);
+  }
+  const projected = points.map(point => ({
+    point, xyz: project(axes.map((axis, i) => (point[axis] - bounds[i][0]) / (bounds[i][1] - bounds[i][0])))
+  }));
+  projected.sort((a, b) => b.xyz[2] - a.xyz[2]);
+  for (const {point, xyz: [cx, cy]} of projected) {
+    const dot = element(svg, "circle", {cx, cy, r: 6, fill: color(point.rate, rateMax), stroke: "#284051",
+                                       "stroke-width": 1, tabindex: 0});
+    const label = `Depth ${point.x} cm · Width ${point.y} cm · Height ${point.z} cm
+`
+      + `${rateFormat.format(point.rate)} fissions/s · SE ${rateFormat.format(point.error)} fissions/s`;
+    dot.setAttribute("aria-label", label);
+    function show(x, y) {
+      tip.textContent = label;
+      tip.style.display = "block";
+      tip.style.left = Math.max(4, Math.min(x + 12, innerWidth - tip.offsetWidth - 4)) + "px";
+      tip.style.top = Math.max(4, y - tip.offsetHeight - 10) + "px";
+    }
+    dot.addEventListener("pointermove", event => { if (!drag) show(event.clientX, event.clientY); });
+    dot.addEventListener("pointerleave", hideTip);
+    dot.addEventListener("focus", () => {
+      const rect = dot.getBoundingClientRect();
+      show(rect.right, rect.top);
+    });
+    dot.addEventListener("blur", hideTip);
+  }
+}
+
+function hideTip() { tip.style.display = "none"; }
+function redraw() { scenes.forEach(draw); }
+
+function appendText(parent, tag, text = "") {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+
+function addScale(rateMax) {
+  const legend = appendText(panels, "div");
+  legend.className = "legend";
+  appendText(legend, "strong", "U-238 fissions/s");
+  const scale = appendText(legend, "div");
+  scale.className = "scale";
+  const stops = palette.map(([stop, hex]) => hex + " " + stop * 100 + "%");
+  scale.style.background = "linear-gradient(to right, " + stops.join(", ") + ")";
+  const ticks = appendText(legend, "div");
+  ticks.className = "ticks";
+  for (const fraction of (rateMax ? [0, .25, .5, .75, 1] : [0])) {
+    appendText(ticks, "span", rateFormat.format(fraction * rateMax));
+  }
+}
+
+function addRanking(loadingLabel, points) {
+  const geometries = new Map();
+  for (const point of points) {
+    const key = [point.x, point.y, point.z].join(",");
+    const geometry = geometries.get(key);
+    if (!geometry || point.rate > geometry.rate) {
+      geometries.set(key, {rate: point.rate, best: [point]});
+    } else if (point.rate === geometry.rate) {
+      geometry.best.push(point);
+    }
+  }
+  const results = [...geometries.values()].sort((a, b) => b.rate - a.rate);
+  const section = appendText(document.getElementById("rankings"), "section");
+  section.className = "ranking";
+  appendText(section, "h3", loadingLabel);
+  const table = appendText(section, "table");
+  table.setAttribute("aria-label", "Geometry ranking at " + loadingLabel);
+  const head = appendText(appendText(table, "thead"), "tr");
+  for (const title of ["Rank", "Depth × width × height (cm)", "Best standoff (cm)",
+                       "U-238 fissions/s", "Standard error (fissions/s)"]) {
+    appendText(head, "th", title).scope = "col";
+  }
+  const body = appendText(table, "tbody");
+  let rank = 0;
+  results.forEach(({rate, best}, index) => {
+    if (!index || rate !== results[index - 1].rate) rank = index + 1;
+    const row = appendText(body, "tr");
+    const {x, y, z} = best[0];
+    const dimensions = [x, y, z].map(value => format.format(value)).join(" × ");
+    best.sort((a, b) => a.gap - b.gap);
+    const standoffs = [...new Set(best.map(point => point.gap))].join(", ");
+    const errors = [...new Set(best.map(point => rateFormat.format(point.error)))].join(", ");
+    for (const value of [rank, dimensions, standoffs, rateFormat.format(rate), errors]) {
+      appendText(row, "td", value);
+    }
+  });
+}
+
+panels.style.gridTemplateColumns = `repeat(${gaps.length}, minmax(290px, 1fr))`;
+for (const loading of loadings) {
+  const loadingLabel = `${format.format(loading)} kg U-238/m³ PTFE`;
+  const points = cases.filter(point => point.loading === loading);
+  const rateMax = Math.max(...points.map(point => point.rate));
+  appendText(panels, "h2", loadingLabel);
+  for (const gap of gaps) {
+    const card = document.createElement("section");
+    card.className = "card";
+    const heading = document.createElement("h3");
+    heading.textContent = `${gap} cm standoff`;
+    card.append(heading);
+    panels.append(card);
+    const svg = element(card, "svg", {viewBox: "0 0 328 240", role: "group",
+      "aria-label": `${gap} cm standoff, ${loading} kg U-238/m³ PTFE`});
+    scenes.push({svg, rateMax, points: points.filter(point => point.gap === gap)});
+    svg.addEventListener("pointerdown", event => {
+      hideTip();
+      drag = {x: event.clientX, y: event.clientY};
+      svg.setPointerCapture(event.pointerId);
+    });
+    svg.addEventListener("pointermove", event => {
+      if (!drag || !svg.hasPointerCapture(event.pointerId)) return;
+      yaw += (event.clientX - drag.x) * .012;
+      elevation = Math.max(-1.2, Math.min(1.2, elevation + (event.clientY - drag.y) * .012));
+      drag = {x: event.clientX, y: event.clientY};
+      redraw();
+    });
+    svg.addEventListener("lostpointercapture", () => { drag = undefined; });
+  }
+  addScale(rateMax);
+  addRanking(loadingLabel, points);
+}
+document.getElementById("reset").addEventListener("click", () => {
+  yaw = -.58; elevation = .43; hideTip(); redraw();
+});
+redraw();
+</script>
+</html>
