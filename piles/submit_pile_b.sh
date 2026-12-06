@@ -6,8 +6,8 @@ log_dir="$repo_dir/piles/slurm"
 mkdir -p -- "$log_dir"
 
 standoffs=(2 6 10 14)
-widths=(16 20 24)
-heights=(10 12 14)
+widths=(16 20 22 24 26 28) # (16 20 24)
+heights=(10 12 14 16)
 loadings=(1 1000)
 ptfe_liters=20
 neutrons=100000
