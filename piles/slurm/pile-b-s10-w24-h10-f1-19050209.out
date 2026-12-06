@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/scratch/gpfs/RJG/pp0191/princeton-piles/piles/pile_b.py", line 281, in <module>
+    main()
+    ~~~~^^
+  File "/scratch/gpfs/RJG/pp0191/princeton-piles/piles/pile_b.py", line 237, in main
+    run_case(case)
+    ~~~~~~~~^^^^^^
+  File "/scratch/gpfs/RJG/pp0191/princeton-piles/piles/pile_b.py", line 243, in run_case
+    model, summary = PileB().build(args)
+                     ~~~~~~~~~~~~~^^^^^^
+  File "/scratch/gpfs/RJG/pp0191/princeton-piles/piles/pile_b.py", line 60, in build
+    self.materials.cross_sections = set_xs_path()
+                                    ~~~~~~~~~~~^^
+  File "/scratch/gpfs/RJG/pp0191/princeton-piles/piles/python/utilities.py", line 220, in set_xs_path
+    print(f"{C.GREEN}'OPENMC_CROSS_SECTIONS' found!{C.X}")
+             ^^^^^^^
+AttributeError: type object 'C' has no attribute 'GREEN'
+[2026-12-05T20:50:38.500] error: *** JOB 19050209 ON della-h14n17 CANCELLED AT 2026-12-05T20:50:38 DUE to SIGNAL Terminated ***
