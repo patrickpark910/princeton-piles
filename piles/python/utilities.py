@@ -204,7 +204,7 @@ def set_xs_path():
     Temporary solution for finding xs files between WSL and Ubuntu on Computing Cluster without editing PATH --ppark 2025-06-28
     """
     xs_path_wsl = '/home/patri/openmc/data/endf-b8.1-hdf5/cross_sections.xml'
-    xs_path = None # os.environ.get("OPENMC_CROSS_SECTIONS")
+    xs_path = os.environ.get("OPENMC_CROSS_SECTIONS") or None
     
     if xs_path is None:
         # print(f"{C.Y}Warning.{C.X} 'OPENMC_CROSS_SECTIONS' is NOT set in PATH.")
