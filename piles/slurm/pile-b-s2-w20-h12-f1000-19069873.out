@@ -1,0 +1,6 @@
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b_teflon_294K_U238_1000.000kgm3_s02cm_20x12x153.4cm_1e5x100
+Pile depth: 153.4 cm
+Achieved loading: 999.67572 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b_teflon_294K_U238_1000.000kgm3_s02cm_20x12x153.4cm_1e5x100/reaction_rates.csv

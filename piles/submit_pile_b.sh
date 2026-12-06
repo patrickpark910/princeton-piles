@@ -5,8 +5,8 @@ repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 log_dir="$repo_dir/piles/slurm"
 mkdir -p -- "$log_dir"
 
-standoffs=(2 4 6 8)
-widths=(20 24 26 28 30 32 36 40) 
+standoffs=(6) # 2 4
+widths=(20 24 26 28 30 32 36 40)
 heights=(10 12 14 16 18 20 24 28)
 loadings=(1 1000)
 ptfe_liters=20
@@ -25,9 +25,9 @@ for standoff in "${standoffs[@]}"; do
 #!/bin/bash
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=8
+#SBATCH --cpus-per-task=32
 #SBATCH --mem=2G
-#SBATCH --time=00:12:00
+#SBATCH --time=00:02:00
 #SBATCH --mail-type=time_limit,fail
 #SBATCH --mail-user=pp0191@princeton.edu
 
