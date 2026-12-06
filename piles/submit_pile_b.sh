@@ -2,6 +2,9 @@
 set -euo pipefail
 
 repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+log_dir="$repo_dir/piles/slurm"
+mkdir -p -- "$log_dir"
+
 standoffs=(2 6 10 14)
 widths=(16 20 24)
 heights=(10 12 14)
@@ -16,6 +19,7 @@ for standoff in "${standoffs[@]}"; do
             for loading in "${loadings[@]}"; do
                 job_name="pile-b-s${standoff}-w${width}-h${height}-f${loading}"
                 sbatch --job-name="$job_name" --chdir="$repo_dir" \
+                    --output="$log_dir/%x-%j.out" \
                     /dev/stdin "$standoff" "$width" "$height" "$loading" \
                     "$ptfe_liters" "$neutrons" "$cycles" <<'SBATCH'
 #!/bin/bash
