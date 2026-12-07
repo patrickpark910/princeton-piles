@@ -73,7 +73,7 @@ HTML = """<!doctype html>
 <p>Each point is one pile geometry. Drag to rotate all panels together. Hover for the rate and standard error.</p>
 <button id="reset" type="button">Reset view</button>
 <div class="scroll"><div id="panels"></div></div>
-<p>Each loading has its own colour scale. Zero indicates a zero tally estimate in the saved run.</p>
+<p>Each loading has its own colour scale, from its lowest to highest rate. Zero indicates a zero tally estimate in the saved run.</p>
 <section id="rankings">
   <h2>Geometry rankings by loading</h2>
   <p>Each geometry is ranked by its highest U-238 fission estimate across the four standoffs.
@@ -122,8 +122,8 @@ function line(svg, start, end, color) {
   element(svg, "line", {x1, y1, x2, y2, stroke: color});
 }
 
-function color(rate, rateMax) {
-  const t = rateMax ? rate / rateMax : 0;
+function color(rate, rateMin, rateMax) {
+  const t = rateMax > rateMin ? (rate - rateMin) / (rateMax - rateMin) : 0;
   const i = palette.findIndex(([stop], index) => index && stop >= t);
   const [lo, left] = palette[i - 1], [hi, right] = palette[i];
   const channels = [1, 3, 5].map(offset => {
@@ -134,7 +134,7 @@ function color(rate, rateMax) {
   return `rgb(${channels.join(",")})`;
 }
 
-function draw({svg, points, rateMax}) {
+function draw({svg, points, rateMin, rateMax}) {
   svg.replaceChildren();
   for (let axis = 0; axis < 3; axis++) {
     const others = [0, 1, 2].filter(index => index !== axis);
@@ -170,7 +170,7 @@ function draw({svg, points, rateMax}) {
   }));
   projected.sort((a, b) => b.xyz[2] - a.xyz[2]);
   for (const {point, xyz: [cx, cy]} of projected) {
-    const dot = element(svg, "circle", {cx, cy, r: 6, fill: color(point.rate, rateMax), stroke: "#284051",
+    const dot = element(svg, "circle", {cx, cy, r: 6, fill: color(point.rate, rateMin, rateMax), stroke: "#284051",
                                        "stroke-width": 1, tabindex: 0});
     const label = `Depth ${point.x} cm · Width ${point.y} cm · Height ${point.z} cm\n`
       + `${rateFormat.format(point.rate)} fissions/s · SE ${rateFormat.format(point.error)} fissions/s`;
@@ -201,18 +201,18 @@ function appendText(parent, tag, text = "") {
   return node;
 }
 
-function addScale(rateMax) {
+function addScale(rateMin, rateMax) {
   const legend = appendText(panels, "div");
   legend.className = "legend";
   appendText(legend, "strong", "U-238 fissions/s");
   const scale = appendText(legend, "div");
   scale.className = "scale";
   const stops = palette.map(([stop, hex]) => hex + " " + stop * 100 + "%");
-  scale.style.background = "linear-gradient(to right, " + stops.join(", ") + ")";
+  scale.style.background = rateMax === rateMin ? palette[0][1] : "linear-gradient(to right, " + stops.join(", ") + ")";
   const ticks = appendText(legend, "div");
   ticks.className = "ticks";
-  for (const fraction of (rateMax ? [0, .25, .5, .75, 1] : [0])) {
-    appendText(ticks, "span", rateFormat.format(fraction * rateMax));
+  for (const fraction of (rateMax > rateMin ? [0, .25, .5, .75, 1] : [0])) {
+    appendText(ticks, "span", rateFormat.format(rateMin + fraction * (rateMax - rateMin)));
   }
 }
 
@@ -234,8 +234,8 @@ function addRanking(loadingLabel, points) {
   const table = appendText(section, "table");
   table.setAttribute("aria-label", "Geometry ranking at " + loadingLabel);
   const head = appendText(appendText(table, "thead"), "tr");
-  for (const title of ["Rank", "Depth × width × height (cm)", "Best standoff (cm)",
-                       "U-238 fissions/s", "Standard error (fissions/s)"]) {
+  for (const title of ["Rank", "Depth × width × height (cm)", "Face area (cm²)", "Best standoff (cm)",
+                       "U-238 fissions/s", "Standard error (fissions/s)", "Uncertainty (%)"]) {
     appendText(head, "th", title).scope = "col";
   }
   const body = appendText(table, "tbody");
@@ -248,7 +248,11 @@ function addRanking(loadingLabel, points) {
     best.sort((a, b) => a.gap - b.gap);
     const standoffs = [...new Set(best.map(point => point.gap))].join(", ");
     const errors = [...new Set(best.map(point => rateFormat.format(point.error)))].join(", ");
-    for (const value of [rank, dimensions, standoffs, rateFormat.format(rate), errors]) {
+    const faceArea = format.format(y * z);
+    const uncertainty = rate > 0
+      ? [...new Set(best.map(point => format.format(100 * point.error / rate)))].join(", ")
+      : "—";
+    for (const value of [rank, dimensions, faceArea, standoffs, rateFormat.format(rate), errors, uncertainty]) {
       appendText(row, "td", value);
     }
   });
@@ -258,6 +262,7 @@ panels.style.gridTemplateColumns = `repeat(${gaps.length}, minmax(290px, 1fr))`;
 for (const loading of loadings) {
   const loadingLabel = `${format.format(loading)} kg U-238/m³ PTFE`;
   const points = cases.filter(point => point.loading === loading);
+  const rateMin = Math.min(...points.map(point => point.rate));
   const rateMax = Math.max(...points.map(point => point.rate));
   appendText(panels, "h2", loadingLabel);
   for (const gap of gaps) {
@@ -269,7 +274,7 @@ for (const loading of loadings) {
     panels.append(card);
     const svg = element(card, "svg", {viewBox: "0 0 328 240", role: "group",
       "aria-label": `${gap} cm standoff, ${loading} kg U-238/m³ PTFE`});
-    scenes.push({svg, rateMax, points: points.filter(point => point.gap === gap)});
+    scenes.push({svg, rateMin, rateMax, points: points.filter(point => point.gap === gap)});
     svg.addEventListener("pointerdown", event => {
       hideTip();
       drag = {x: event.clientX, y: event.clientY};
@@ -284,7 +289,7 @@ for (const loading of loadings) {
     });
     svg.addEventListener("lostpointercapture", () => { drag = undefined; });
   }
-  addScale(rateMax);
+  addScale(rateMin, rateMax);
   addRanking(loadingLabel, points);
 }
 document.getElementById("reset").addEventListener("click", () => {
