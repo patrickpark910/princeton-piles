@@ -5,7 +5,7 @@ repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 log_dir="$repo_dir/piles/slurm"
 mkdir -p -- "$log_dir"
 
-widths=(20 24 26 28 30 32 36 40)
+widths=(20 24 26 28 30 32 34 36 40 42 44)
 if (( $# > 0 )); then
     widths=("$@")
 fi
@@ -40,7 +40,7 @@ export OMP_NUM_THREADS="$SLURM_CPUS_PER_TASK"
 
 width="$1"
 standoffs=(2 4 6 8)
-heights=(10 12 14 16 18 20 24 28)
+heights=(10 12 14 16 18 20 24 26 28 30 32 34)
 loadings=(1 1000)
 ptfe_liters=20
 neutrons=100000
