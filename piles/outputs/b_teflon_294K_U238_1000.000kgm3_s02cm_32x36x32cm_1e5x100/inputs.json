@@ -1,0 +1,21 @@
+{
+  "standoff_cm": 2.0,
+  "loading_kg_m3": 1000.0,
+  "width_cm": 32.0,
+  "height_cm": 36.0,
+  "ptfe_liters": 20.0,
+  "neutrons": 100000,
+  "cycles": 100,
+  "pile_volume_liters": 36.864,
+  "actual_ptfe_liters": 20.05448762655646,
+  "breeder": "teflon",
+  "temperature_K": 294,
+  "source_to_face_cm": 62.96,
+  "depth_cm": 32.0,
+  "triso_count": 52275683,
+  "target_u238_kg": 20.0,
+  "achieved_u238_kg": 19.999999842139776,
+  "achieved_loading_kg_m3": 997.2830128881213,
+  "loading_basis": "kg U-238 per m\u00b3 of PTFE",
+  "source_neutrons_per_s": 500000000
+}

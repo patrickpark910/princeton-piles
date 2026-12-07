@@ -5,7 +5,7 @@ repo_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 log_dir="$repo_dir/piles/slurm"
 mkdir -p -- "$log_dir"
 
-widths=(20 24 26 28 30 32 34 36 40 42 44)
+widths=(20 22 24 26 28 30 32 34 36 38 40 42 44 46)
 if (( $# > 0 )); then
     widths=("$@")
 fi
@@ -20,7 +20,7 @@ for width in "${widths[@]}"; do
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=2G
-#SBATCH --time=02:01:00
+#SBATCH --time=02:30:00
 #SBATCH --mail-type=TIME_LIMIT,FAIL
 #SBATCH --mail-user=pp0191@princeton.edu
 
@@ -39,8 +39,8 @@ fi
 export OMP_NUM_THREADS="$SLURM_CPUS_PER_TASK"
 
 width="$1"
-standoffs=(2 4 6 8)
-heights=(10 12 14 16 18 20 24 26 28 30 32 34)
+standoffs=(2 4 6 8 10 12)
+heights=(10 12 14 16 18 20 22 24 26 28 30 32 34 36)
 loadings=(1 1000)
 ptfe_liters=20
 neutrons=100000
