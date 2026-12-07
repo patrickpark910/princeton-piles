@@ -15,12 +15,12 @@ from python.settings import Settings
 from python.utilities import *
 
 
-STANDOFFS = [2, 4, 6, 8, 10, 12, 14]
-WIDTHS    = [20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44]
-HEIGHTS   = [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34]
+STANDOFFS = [2, 4, 6, 8, 10, 12]
+WIDTHS    = [20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46]
+HEIGHTS   = [10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36]
 LOADINGS  = [1, 1000]
 VOLUMES_L = [20]
-N_PARTICLES = 1e5
+N_PARTICLES = 1e5   
 N_CYCLES    = 100
 
 
