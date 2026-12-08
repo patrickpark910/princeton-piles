@@ -58,14 +58,16 @@ HTML = """<!doctype html>
   .legend { grid-column: 1 / -1; width: min(100%, 640px); margin-bottom: 14px; }
   .scale { height: 14px; border-radius: 3px; margin: 6px 0 3px; }
   .ticks { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
-  #rankings { margin-top: 28px; }
-  #rankings > h2 { font-size: 21px; }
+  #rankings, #shared-face-ranking { margin-top: 28px; }
+  #rankings > h2, #shared-face-ranking > h2 { font-size: 21px; }
   .ranking { margin: 20px 0; overflow-x: auto; }
   .ranking h3 { text-align: left; margin: 0 0 8px; }
   table { width: 100%; max-width: 860px; border-collapse: collapse; background: white;
     font-variant-numeric: tabular-nums; }
   th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid #d8e1e9; }
   th { background: #e9eff4; }
+  #shared-face-table { max-width: 1100px; }
+  #shared-face-table tbody td { white-space: nowrap; }
   #tip { display: none; position: fixed; z-index: 1; pointer-events: none; white-space: pre-line;
     background: #172b38; color: white; padding: 8px 11px; border-radius: 5px; font-size: 13px; }
 </style>
@@ -76,8 +78,44 @@ HTML = """<!doctype html>
 <p>Each loading has its own colour scale, from its lowest to highest rate. Zero indicates a zero tally estimate in the saved run.</p>
 <section id="rankings">
   <h2>Geometry rankings by loading</h2>
-  <p>Each geometry is ranked by its highest U-238 fission estimate across the four standoffs.
+  <p>Each geometry is ranked by its highest U-238 fission estimate across the available standoffs.
      Standard errors are shown for those estimates.</p>
+</section>
+<section id="shared-face-ranking">
+  <h2 id="shared-face-title">Shared face ranking at 2 cm standoff</h2>
+  <p>The ranking matches the same width and height at both loadings. For each loading, it divides the face’s
+     highest simulated rate by the best rate at that loading and standoff.</p>
+  <p><strong>Score (%) = 100 × min(rate at 1 / best at 1, rate at 1,000 / best at 1,000).</strong>
+     The highest score gives the smallest maximum percentage loss across the two loadings.</p>
+  <p id="shared-face-references"></p>
+  <p>Rates are U-238 fissions/s ± one standard error. Close scores can fall within simulation uncertainty.
+     Depths come from the saved simulations and depend on the modeled PTFE volume.</p>
+  <div class="ranking">
+    <table id="shared-face-table" aria-labelledby="shared-face-title" hidden>
+      <colgroup span="2"></colgroup>
+      <colgroup span="3"></colgroup>
+      <colgroup span="3"></colgroup>
+      <colgroup span="1"></colgroup>
+      <thead>
+        <tr>
+          <th scope="col" rowspan="2">Rank</th>
+          <th scope="col" rowspan="2">Face width × height (cm)</th>
+          <th scope="colgroup" colspan="3">1 kg U-238/m³ PTFE</th>
+          <th scope="colgroup" colspan="3">1,000 kg U-238/m³ PTFE</th>
+          <th scope="col" rowspan="2">Score</th>
+        </tr>
+        <tr>
+          <th scope="col">Depth (cm)</th>
+          <th scope="col">Rate ± SE</th>
+          <th scope="col">Retained rate</th>
+          <th scope="col">Depth (cm)</th>
+          <th scope="col">Rate ± SE</th>
+          <th scope="col">Retained rate</th>
+        </tr>
+      </thead>
+      <tbody id="shared-face-rows"></tbody>
+    </table>
+  </div>
 </section>
 <div id="tip" role="tooltip"></div>
 <script>
@@ -258,6 +296,62 @@ function addRanking(loadingLabel, points) {
   });
 }
 
+function addSharedFaceRanking() {
+  const [lowLoading, highLoading] = [1, 1000].map(loading => {
+    const bestByFace = new Map();
+    for (const point of cases) {
+      if (point.gap !== 2 || point.loading !== loading) continue;
+      const face = [point.y, point.z].join(",");
+      const best = bestByFace.get(face);
+      if (!best || point.rate > best.rate) bestByFace.set(face, point);
+    }
+    return bestByFace;
+  });
+  const lowMax = Math.max(0, ...Array.from(lowLoading.values(), point => point.rate));
+  const highMax = Math.max(0, ...Array.from(highLoading.values(), point => point.rate));
+  const references = document.getElementById("shared-face-references");
+  if (lowMax === 0 || highMax === 0) {
+    references.textContent = "Both loadings need a positive reference rate at 2 cm to calculate a score.";
+    return;
+  }
+
+  const results = [];
+  for (const [face, low] of lowLoading) {
+    const high = highLoading.get(face);
+    if (!high) continue;
+    const lowFraction = low.rate / lowMax;
+    const highFraction = high.rate / highMax;
+    results.push({low, high, lowFraction, highFraction, score: Math.min(lowFraction, highFraction)});
+  }
+  if (!results.length) {
+    references.textContent = "A ranking requires a width and height tested at both loadings at 2 cm.";
+    return;
+  }
+  results.sort((a, b) => b.score - a.score || a.low.y - b.low.y || a.low.z - b.low.z);
+
+  const referenceFormat = new Intl.NumberFormat("en", {maximumFractionDigits: 4});
+  const percentFormat = new Intl.NumberFormat("en", {
+    style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2
+  });
+  references.textContent = `The best rates at 2 cm are ${referenceFormat.format(lowMax)} fissions/s at 1 kg/m³ `
+    + `and ${referenceFormat.format(highMax)} fissions/s at 1,000 kg/m³.`;
+  const body = document.getElementById("shared-face-rows");
+  let rank = 0;
+  results.forEach(({low, high, lowFraction, highFraction, score}, index) => {
+    if (!index || score !== results[index - 1].score) rank = index + 1;
+    const row = appendText(body, "tr");
+    appendText(row, "td", rank);
+    appendText(row, "th", `${format.format(low.y)} × ${format.format(low.z)}`).scope = "row";
+    for (const [point, fraction] of [[low, lowFraction], [high, highFraction]]) {
+      appendText(row, "td", format.format(point.x));
+      appendText(row, "td", `${rateFormat.format(point.rate)} ± ${rateFormat.format(point.error)}`);
+      appendText(row, "td", percentFormat.format(fraction));
+    }
+    appendText(row, "td", percentFormat.format(score));
+  });
+  document.getElementById("shared-face-table").hidden = false;
+}
+
 panels.style.gridTemplateColumns = `repeat(${gaps.length}, minmax(290px, 1fr))`;
 for (const loading of loadings) {
   const loadingLabel = `${format.format(loading)} kg U-238/m³ PTFE`;
@@ -292,6 +386,7 @@ for (const loading of loadings) {
   addScale(rateMin, rateMax);
   addRanking(loadingLabel, points);
 }
+addSharedFaceRanking();
 document.getElementById("reset").addEventListener("click", () => {
   yaw = -.58; elevation = .43; hideTip(); redraw();
 });
