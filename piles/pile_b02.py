@@ -1,4 +1,4 @@
-"""Sweep Pile B face dimensions with nine depleted-uranium cubes in PTFE."""
+"""Sweep Pile B face dimensions with depleted-uranium cubes in PTFE."""
 
 import argparse
 import csv
@@ -30,8 +30,11 @@ U235_WEIGHT_FRACTION = 0.002
 U238_WEIGHT_FRACTION = 1.0 - U235_WEIGHT_FRACTION
 FISSION_TALLY = "U-238 fission"
 
-# Fully occupied rectangular grids with nine sites, ordered for reproducible ties.
-GRID_SHAPES = sorted(set(permutations((1, 3, 3))) | set(permutations((1, 1, 9))))
+# Fully occupied rectangular grids, ordered for reproducible ties.
+GRID_SHAPES = {
+    8: sorted(set(permutations((1, 1, 8))) | set(permutations((1, 2, 4))) | {(2, 2, 2)}),
+    9: sorted(set(permutations((1, 3, 3))) | set(permutations((1, 1, 9)))),
+}
 
 
 class PileB02(Material, Geometry, Settings):
@@ -52,14 +55,14 @@ class PileB02(Material, Geometry, Settings):
         self.materials = openmc.Materials([self.m_breeder, self.m_du])
         self._build_excalibur_materials()
 
-    def build(self, standoff_cm, width_cm, height_cm, neutrons, cycles):
+    def build(self, standoff_cm, width_cm, height_cm, neutrons, cycles, du_count=DU_COUNT):
         self.n_particles = neutrons
         self.n_cycles = cycles
         self.target_dist = 60.96 + standoff_cm
         self.build_materials()
         self.materials.cross_sections = set_xs_path()
 
-        du_volume_cm3 = DU_COUNT * DU_EDGE_CM**3
+        du_volume_cm3 = du_count * DU_EDGE_CM**3
         u238_kg = du_volume_cm3 * self.m_du.get_mass_density("U238") / 1000
         ptfe_mass_kg = PTFE_LITERS * PTFE_DENSITY_G_CM3
         loading = u238_kg / (PTFE_LITERS / 1000)
@@ -78,7 +81,7 @@ class PileB02(Material, Geometry, Settings):
         if np.any(lower < room_lower + 10) or np.any(upper > room_upper - 10):
             raise ValueError("The pile does not fit inside the concrete enclosure.")
 
-        shape, centers = cube_layout(lower, upper)
+        shape, centers = cube_layout(lower, upper, du_count)
         half_edge = DU_EDGE_CM / 2
         cubes = []
         for i, (x, y, z) in enumerate(centers, start=1):
@@ -111,7 +114,7 @@ class PileB02(Material, Geometry, Settings):
             "cross_sections": str(self.materials.cross_sections),
             "temperature_K": self.temp_k,
             "source_neutrons_per_s": DT_SOURCE_RATE,
-            "cube_count": DU_COUNT,
+            "cube_count": du_count,
             "cube_edge_cm": DU_EDGE_CM,
             "du_density_g_cm3": DU_DENSITY_G_CM3,
             "u235_wt_percent": 100 * U235_WEIGHT_FRACTION,
@@ -129,16 +132,16 @@ class PileB02(Material, Geometry, Settings):
         return openmc.Model(geometry, self.materials, self.settings, openmc.Tallies([fission])), summary
 
 
-def cube_layout(lower, upper):
+def cube_layout(lower, upper, du_count=DU_COUNT):
     """Center a fully occupied grid with the smallest ratio of axis pitches."""
     lengths = upper - lower
     candidates = []
-    for shape in GRID_SHAPES:
+    for shape in GRID_SHAPES[du_count]:
         pitch = lengths / shape
         if np.all(pitch >= DU_EDGE_CM):
             candidates.append((pitch.max() / pitch.min(), shape))
     if not candidates:
-        raise ValueError("The pile dimensions cannot fit a rectangular grid of nine DU cubes.")
+        raise ValueError(f"The pile dimensions cannot fit a rectangular grid of {du_count} DU cubes.")
     _, shape = min(candidates)
     centers = [list(map(float, point)) for point in lattice_coords(lower, shape, lengths / shape)]
     return shape, centers
@@ -162,8 +165,8 @@ def write_rates(statepoint, output):
     return rate, rate_error
 
 
-def run_case(standoff_cm, width_cm, height_cm, neutrons, cycles, output_dir):
-    model, summary = PileB02().build(standoff_cm, width_cm, height_cm, neutrons, cycles)
+def run_case(standoff_cm, width_cm, height_cm, neutrons, cycles, output_dir, du_count=DU_COUNT):
+    model, summary = PileB02().build(standoff_cm, width_cm, height_cm, neutrons, cycles, du_count)
     particles = model.settings.particles
     particle_label = f"{particles:.0e}".replace("e+0", "e").replace("e+", "e")
     if int(float(particle_label)) != particles:
@@ -225,6 +228,8 @@ def main():
     parser.add_argument("-h", "--height-cm", type=float, nargs="+", default=HEIGHTS)
     parser.add_argument("-np", "--neutrons", type=positive_int, default=N_PARTICLES)
     parser.add_argument("-nc", "--cycles", type=positive_int, default=N_CYCLES)
+    parser.add_argument("--du-count", type=int, choices=sorted(GRID_SHAPES), default=DU_COUNT,
+                        help="Number of 2-inch DU cubes (default: %(default)s).")
     parser.add_argument("--output-dir", type=Path, default=DIR_OPENMC)
     args = parser.parse_args()
 
@@ -238,16 +243,16 @@ def main():
     cases = []
     for standoff, width, height in product(*(dict.fromkeys(values) for values in sweeps)):
         try:
-            cases.append(run_case(standoff, width, height, args.neutrons, args.cycles, output_dir))
+            cases.append(run_case(standoff, width, height, args.neutrons, args.cycles, output_dir, args.du_count))
         except ValueError as exc:
             parser.error(f"standoff {standoff:g}, width {width:g}, height {height:g} cm. {exc}")
 
     cases.sort(key=lambda case: -case["u238_fissions_per_s"])
-    ranking_name = "b02_ranking.csv"
+    ranking_prefix = "b02" if args.du_count == DU_COUNT else f"b02_du{args.du_count}"
     if len(set(args.width_cm)) == 1:
         width = str(args.width_cm[0]).removesuffix(".0")
-        ranking_name = f"b02_w{width}_ranking.csv"
-    ranking = output_dir / ranking_name
+        ranking_prefix += f"_w{width}"
+    ranking = output_dir / f"{ranking_prefix}_ranking.csv"
     with ranking.open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=["rank", *cases[0]])
         writer.writeheader()
