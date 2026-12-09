@@ -1,0 +1,250 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model>
+  <materials>
+    <cross_sections>/scratch/gpfs/RJG/data/endf-b8.1-hdf5/cross_sections.xml</cross_sections>
+    <material id="386" name="Teflon (PTFE)" temperature="294">
+      <density value="2.2" units="g/cm3"/>
+      <nuclide name="C12" ao="0.32964066666666664"/>
+      <nuclide name="C13" ao="0.003692666666666666"/>
+      <nuclide name="F19" ao="0.6666666666666666"/>
+    </material>
+    <material id="387" name="Depleted uranium metal" depletable="true" temperature="294">
+      <density value="19.05" units="g/cm3"/>
+      <nuclide name="U235" wo="0.002"/>
+      <nuclide name="U238" wo="0.998"/>
+    </material>
+    <material id="388" name="Air" temperature="294">
+      <density value="5.0269e-05" units="atom/b-cm"/>
+      <nuclide name="H1" ao="2.5956e-07"/>
+      <nuclide name="C12" ao="7.3991144040000005e-09"/>
+      <nuclide name="C13" ao="8.2885596e-11"/>
+      <nuclide name="N14" ao="3.9127e-05"/>
+      <nuclide name="O16" ao="1.0642e-05"/>
+      <nuclide name="Ar36" ao="7.749528000000001e-10"/>
+      <nuclide name="Ar38" ao="1.4611670000000002e-10"/>
+      <nuclide name="Ar40" ao="2.313789305e-07"/>
+    </material>
+    <material id="389" name="Carbon Steel" temperature="294">
+      <density value="7.85" units="g/cm3"/>
+      <nuclide name="C12" wo="0.02568817797222785"/>
+      <nuclide name="C13" wo="0.0003118220277721503"/>
+      <nuclide name="Si28" wo="0.3674940691313471"/>
+      <nuclide name="Si29" wo="0.019327001171145584"/>
+      <nuclide name="Si30" wo="0.01317892969750737"/>
+      <nuclide name="P31" wo="0.04"/>
+      <nuclide name="S32" wo="0.04738430540413793"/>
+      <nuclide name="S33" wo="0.0003849409688770177"/>
+      <nuclide name="S34" wo="0.0022225762004380117"/>
+      <nuclide name="S36" wo="8.177426547043517e-06"/>
+      <nuclide name="Fe54" wo="5.605136025832275"/>
+      <nuclide name="Fe56" wo="91.2435138335008"/>
+      <nuclide name="Fe57" wo="2.1449003744007262"/>
+      <nuclide name="Fe58" wo="0.2904497662662175"/>
+      <nuclide name="Cu63" wo="0.13695839041047803"/>
+      <nuclide name="Cu65" wo="0.063041609589522"/>
+    </material>
+    <material id="390" name="Borated Polyethylene" temperature="294">
+      <density value="1.08" units="g/cm3"/>
+      <nuclide name="C12" wo="0.805679073886729"/>
+      <nuclide name="C13" wo="0.009779926113271152"/>
+      <nuclide name="B10" wo="0.00995"/>
+      <nuclide name="B11" wo="0.04005"/>
+      <nuclide name="H1" wo="0.134541"/>
+      <sab name="c_H_in_CH2"/>
+    </material>
+    <material id="391" name="SS304" temperature="294">
+      <density value="8.0" units="g/cm3"/>
+      <nuclide name="C12" ao="0.00015822752"/>
+      <nuclide name="C13" ao="1.77248e-06"/>
+      <nuclide name="Si28" ao="0.000791"/>
+      <nuclide name="Si29" ao="4e-05"/>
+      <nuclide name="Si30" ao="2.7e-05"/>
+      <nuclide name="P31" ao="3.6e-05"/>
+      <nuclide name="S32" ao="2.2e-05"/>
+      <nuclide name="S34" ao="1e-06"/>
+      <nuclide name="Cr50" ao="0.000765"/>
+      <nuclide name="Cr52" ao="0.014751"/>
+      <nuclide name="Cr53" ao="0.001673"/>
+      <nuclide name="Cr54" ao="0.000416"/>
+      <nuclide name="Mn55" ao="0.000877"/>
+      <nuclide name="Fe54" ao="0.003538"/>
+      <nuclide name="Fe56" ao="0.055546"/>
+      <nuclide name="Fe57" ao="0.001283"/>
+      <nuclide name="Fe58" ao="0.000171"/>
+      <nuclide name="Ni58" ao="0.005169"/>
+      <nuclide name="Ni60" ao="0.001991"/>
+      <nuclide name="Ni61" ao="8.6e-05"/>
+      <nuclide name="Ni62" ao="0.000276"/>
+      <nuclide name="Ni64" ao="7e-05"/>
+    </material>
+    <material id="392" name="Concrete" temperature="294">
+      <density value="2.3" units="g/cm3"/>
+      <nuclide name="H1" ao="0.013742"/>
+      <nuclide name="O16" ao="0.046056"/>
+      <nuclide name="Na23" ao="0.001747"/>
+      <nuclide name="Al27" ao="0.001745"/>
+      <nuclide name="Si28" ao="0.015327"/>
+      <nuclide name="Si29" ao="0.000779"/>
+      <nuclide name="Si30" ao="0.000514"/>
+      <nuclide name="Ca40" ao="0.001474"/>
+      <nuclide name="Ca42" ao="1e-05"/>
+      <nuclide name="Ca43" ao="2e-06"/>
+      <nuclide name="Ca44" ao="3.2e-05"/>
+      <nuclide name="Ca48" ao="3e-06"/>
+      <nuclide name="Fe54" ao="2.2e-05"/>
+      <nuclide name="Fe56" ao="0.000339"/>
+      <nuclide name="Fe57" ao="8e-06"/>
+      <nuclide name="Fe58" ao="1e-06"/>
+      <sab name="c_H_in_H2O"/>
+    </material>
+  </materials>
+  <geometry>
+    <cell id="991" name="Pile B02" fill="111" region="-5117 5116 -5119 5118 -5121 5120" universe="112"/>
+    <cell id="992" name="Generator channel (void)" material="void" region="-5131 5132 -5133 (-5134 | 5135 | -5136 | 5137)" universe="112"/>
+    <cell id="993" name="Generator housing (SS304)" material="391" region="5134 -5135 5136 -5137" universe="112"/>
+    <cell id="994" name="Collimator slit (air)" material="388" region="-5138 5139 5140 -5141 5142 -5126 (5131 | -5132 | 5133)" universe="112"/>
+    <cell id="995" name="Carbon steel" material="389" region="-5122 5123 -5124 (5138 | -5139 | -5140 | 5141 | -5142 | 5126) (5131 | -5132 | 5133)" universe="112"/>
+    <cell id="996" name="Borated polyethylene" material="390" region="5125 -5126 5127 -5128 5129 -5130 (5122 | -5123 | 5124) (5138 | -5139 | -5140 | 5141 | -5142 | 5126) (5131 | -5132 | 5133)" universe="112"/>
+    <cell id="997" name="Concrete enclosure (10 cm)" material="392" region="-5144 5143 -5146 5145 -5148 5147 (-5149 | 5150 | -5151 | 5152 | -5153 | 5154)" universe="112"/>
+    <cell id="998" name="Enclosure air" material="388" region="5149 -5150 5151 -5152 5153 -5154 (-5125 | 5126 | -5127 | 5128 | -5129 | 5130) (5131 | -5132 | 5133) (5117 | -5116 | 5119 | -5118 | 5121 | -5120)" universe="112"/>
+    <cell id="999" name="DU cube 1" material="387" region="-5156 5155 -5158 5157 -5160 5159" universe="111"/>
+    <cell id="1000" name="DU cube 2" material="387" region="-5162 5161 -5164 5163 -5166 5165" universe="111"/>
+    <cell id="1001" name="DU cube 3" material="387" region="-5168 5167 -5170 5169 -5172 5171" universe="111"/>
+    <cell id="1002" name="DU cube 4" material="387" region="-5174 5173 -5176 5175 -5178 5177" universe="111"/>
+    <cell id="1003" name="DU cube 5" material="387" region="-5180 5179 -5182 5181 -5184 5183" universe="111"/>
+    <cell id="1004" name="DU cube 6" material="387" region="-5186 5185 -5188 5187 -5190 5189" universe="111"/>
+    <cell id="1005" name="DU cube 7" material="387" region="-5192 5191 -5194 5193 -5196 5195" universe="111"/>
+    <cell id="1006" name="DU cube 8" material="387" region="-5198 5197 -5200 5199 -5202 5201" universe="111"/>
+    <cell id="1007" name="DU cube 9" material="387" region="-5204 5203 -5206 5205 -5208 5207" universe="111"/>
+    <cell id="1008" name="PTFE matrix" material="386" region="-5117 5116 -5119 5118 -5121 5120 (5156 | -5155 | 5158 | -5157 | 5160 | -5159) (5162 | -5161 | 5164 | -5163 | 5166 | -5165) (5168 | -5167 | 5170 | -5169 | 5172 | -5171) (5174 | -5173 | 5176 | -5175 | 5178 | -5177) (5180 | -5179 | 5182 | -5181 | 5184 | -5183) (5186 | -5185 | 5188 | -5187 | 5190 | -5189) (5192 | -5191 | 5194 | -5193 | 5196 | -5195) (5198 | -5197 | 5200 | -5199 | 5202 | -5201) (5204 | -5203 | 5206 | -5205 | 5208 | -5207)" universe="111"/>
+    <surface id="5116" type="x-plane" coeffs="0"/>
+    <surface id="5117" type="x-plane" coeffs="14.007849608465609"/>
+    <surface id="5118" type="y-plane" coeffs="-21.0"/>
+    <surface id="5119" type="y-plane" coeffs="21.0"/>
+    <surface id="5120" type="z-plane" coeffs="-18.0"/>
+    <surface id="5121" type="z-plane" coeffs="18.0"/>
+    <surface id="5122" name="CS outer R" type="z-cylinder" coeffs="-68.96000000000001 0.0 40.0"/>
+    <surface id="5123" type="z-plane" coeffs="-30.0"/>
+    <surface id="5124" type="z-plane" coeffs="30.0"/>
+    <surface id="5125" type="x-plane" coeffs="-129.92000000000002"/>
+    <surface id="5126" type="x-plane" coeffs="-8.000000000000007"/>
+    <surface id="5127" type="y-plane" coeffs="-60.96"/>
+    <surface id="5128" type="y-plane" coeffs="60.96"/>
+    <surface id="5129" type="z-plane" coeffs="-40.64"/>
+    <surface id="5130" type="z-plane" coeffs="40.64"/>
+    <surface id="5131" type="quadric" coeffs="0.9698463103929525 0.9999999999999994 0.03015368960704695 0.0 -0.0 0.34202014332567493 133.7612031293961 -0.0 23.585709083738557 4586.076283901581"/>
+    <surface id="5132" type="plane" coeffs="-0.17364817766693033 0.0 0.984807753012208 -0.6862216680884821"/>
+    <surface id="5133" type="plane" coeffs="-0.17364817766693033 0.0 0.984807753012208 67.31377833191152"/>
+    <surface id="5134" type="quadric" coeffs="0.9698463103929525 0.9999999999999994 0.03015368960704695 0.0 -0.0 0.34202014332567493 133.7612031293961 -0.0 23.585709083738557 4588.379122901581"/>
+    <surface id="5135" type="quadric" coeffs="0.9698463103929525 0.9999999999999994 0.03015368960704695 0.0 -0.0 0.34202014332567493 133.7612031293961 -0.0 23.585709083738557 4586.27988390158"/>
+    <surface id="5136" type="plane" coeffs="-0.17364817766693033 0.0 0.984807753012208 1.2137783319115183"/>
+    <surface id="5137" type="plane" coeffs="-0.17364817766693033 0.0 0.984807753012208 63.70377833191152"/>
+    <surface id="5138" name="Slit right" type="plane" coeffs="-0.15391472105982903 1.0 0.0 10.613959164285811"/>
+    <surface id="5139" name="Slit left" type="plane" coeffs="0.15391472105982903 1.0 0.0 -10.613959164285811"/>
+    <surface id="5140" type="z-plane" coeffs="-2.54"/>
+    <surface id="5141" type="z-plane" coeffs="2.54"/>
+    <surface id="5142" type="x-plane" coeffs="-68.96000000000001"/>
+    <surface id="5143" type="x-plane" boundary="vacuum" coeffs="-170.4"/>
+    <surface id="5144" type="x-plane" boundary="vacuum" coeffs="377.91999999999996"/>
+    <surface id="5145" type="y-plane" boundary="vacuum" coeffs="-133.19"/>
+    <surface id="5146" type="y-plane" boundary="vacuum" coeffs="199.23"/>
+    <surface id="5147" type="z-plane" boundary="vacuum" coeffs="-93.82"/>
+    <surface id="5148" type="z-plane" boundary="vacuum" coeffs="260.5074"/>
+    <surface id="5149" type="x-plane" coeffs="-160.4"/>
+    <surface id="5150" type="x-plane" coeffs="367.91999999999996"/>
+    <surface id="5151" type="y-plane" coeffs="-123.19"/>
+    <surface id="5152" type="y-plane" coeffs="189.23"/>
+    <surface id="5153" type="z-plane" coeffs="-83.82"/>
+    <surface id="5154" type="z-plane" coeffs="250.5074"/>
+    <surface id="5155" type="x-plane" coeffs="4.463924804232804"/>
+    <surface id="5156" type="x-plane" coeffs="9.543924804232805"/>
+    <surface id="5157" type="y-plane" coeffs="-16.54"/>
+    <surface id="5158" type="y-plane" coeffs="-11.46"/>
+    <surface id="5159" type="z-plane" coeffs="-14.54"/>
+    <surface id="5160" type="z-plane" coeffs="-9.46"/>
+    <surface id="5161" type="x-plane" coeffs="4.463924804232804"/>
+    <surface id="5162" type="x-plane" coeffs="9.543924804232805"/>
+    <surface id="5163" type="y-plane" coeffs="-16.54"/>
+    <surface id="5164" type="y-plane" coeffs="-11.46"/>
+    <surface id="5165" type="z-plane" coeffs="-2.54"/>
+    <surface id="5166" type="z-plane" coeffs="2.54"/>
+    <surface id="5167" type="x-plane" coeffs="4.463924804232804"/>
+    <surface id="5168" type="x-plane" coeffs="9.543924804232805"/>
+    <surface id="5169" type="y-plane" coeffs="-16.54"/>
+    <surface id="5170" type="y-plane" coeffs="-11.46"/>
+    <surface id="5171" type="z-plane" coeffs="9.46"/>
+    <surface id="5172" type="z-plane" coeffs="14.54"/>
+    <surface id="5173" type="x-plane" coeffs="4.463924804232804"/>
+    <surface id="5174" type="x-plane" coeffs="9.543924804232805"/>
+    <surface id="5175" type="y-plane" coeffs="-2.54"/>
+    <surface id="5176" type="y-plane" coeffs="2.54"/>
+    <surface id="5177" type="z-plane" coeffs="-14.54"/>
+    <surface id="5178" type="z-plane" coeffs="-9.46"/>
+    <surface id="5179" type="x-plane" coeffs="4.463924804232804"/>
+    <surface id="5180" type="x-plane" coeffs="9.543924804232805"/>
+    <surface id="5181" type="y-plane" coeffs="-2.54"/>
+    <surface id="5182" type="y-plane" coeffs="2.54"/>
+    <surface id="5183" type="z-plane" coeffs="-2.54"/>
+    <surface id="5184" type="z-plane" coeffs="2.54"/>
+    <surface id="5185" type="x-plane" coeffs="4.463924804232804"/>
+    <surface id="5186" type="x-plane" coeffs="9.543924804232805"/>
+    <surface id="5187" type="y-plane" coeffs="-2.54"/>
+    <surface id="5188" type="y-plane" coeffs="2.54"/>
+    <surface id="5189" type="z-plane" coeffs="9.46"/>
+    <surface id="5190" type="z-plane" coeffs="14.54"/>
+    <surface id="5191" type="x-plane" coeffs="4.463924804232804"/>
+    <surface id="5192" type="x-plane" coeffs="9.543924804232805"/>
+    <surface id="5193" type="y-plane" coeffs="11.46"/>
+    <surface id="5194" type="y-plane" coeffs="16.54"/>
+    <surface id="5195" type="z-plane" coeffs="-14.54"/>
+    <surface id="5196" type="z-plane" coeffs="-9.46"/>
+    <surface id="5197" type="x-plane" coeffs="4.463924804232804"/>
+    <surface id="5198" type="x-plane" coeffs="9.543924804232805"/>
+    <surface id="5199" type="y-plane" coeffs="11.46"/>
+    <surface id="5200" type="y-plane" coeffs="16.54"/>
+    <surface id="5201" type="z-plane" coeffs="-2.54"/>
+    <surface id="5202" type="z-plane" coeffs="2.54"/>
+    <surface id="5203" type="x-plane" coeffs="4.463924804232804"/>
+    <surface id="5204" type="x-plane" coeffs="9.543924804232805"/>
+    <surface id="5205" type="y-plane" coeffs="11.46"/>
+    <surface id="5206" type="y-plane" coeffs="16.54"/>
+    <surface id="5207" type="z-plane" coeffs="9.46"/>
+    <surface id="5208" type="z-plane" coeffs="14.54"/>
+  </geometry>
+  <settings>
+    <run_mode>fixed source</run_mode>
+    <particles>100000</particles>
+    <batches>100</batches>
+    <source type="independent" strength="1.0" particle="neutron">
+      <space type="point">
+        <parameters>-68.96000000000001 0.0 0.0</parameters>
+      </space>
+      <angle type="isotropic"/>
+      <energy type="discrete">
+        <parameters>14070000.0 1.0</parameters>
+      </energy>
+    </source>
+    <output>
+      <summary>false</summary>
+      <tallies>false</tallies>
+    </output>
+    <state_point>
+      <batches>5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100</batches>
+    </state_point>
+    <temperature_default>294</temperature_default>
+    <material_cell_offsets>false</material_cell_offsets>
+  </settings>
+  <tallies>
+    <filter id="111" type="material">
+      <bins>387</bins>
+    </filter>
+    <filter id="112" type="particle">
+      <bins>neutron</bins>
+    </filter>
+    <tally id="56" name="U-238 fission">
+      <filters>111 112</filters>
+      <nuclides>U238</nuclides>
+      <scores>fission</scores>
+    </tally>
+  </tallies>
+</model>

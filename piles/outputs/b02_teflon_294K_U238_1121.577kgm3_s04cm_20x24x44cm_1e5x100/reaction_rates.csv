@@ -1,0 +1,2 @@
+material,nuclide,score,mean_per_source_neutron,std_err_per_source_neutron,reactions_per_s,std_err_reactions_per_s
+DU,U238,fission,0.00015547587971485847,2.3982600344625004e-06,77737.93985742923,1199.1300172312501

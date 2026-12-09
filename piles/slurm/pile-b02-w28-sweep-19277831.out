@@ -1,0 +1,506 @@
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x10x76cm_1e5x100
+Pile depth: 75.642388 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x10x76cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x12x63cm_1e5x100
+Pile depth: 63.035323 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x12x63cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x14x54cm_1e5x100
+Pile depth: 54.030277 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x14x54cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x16x47cm_1e5x100
+Pile depth: 47.276492 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x16x47cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x18x42cm_1e5x100
+Pile depth: 42.023549 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x18x42cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x20x38cm_1e5x100
+Pile depth: 37.821194 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x20x38cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x22x34cm_1e5x100
+Pile depth: 34.382904 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x22x34cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x24x32cm_1e5x100
+Pile depth: 31.517662 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x24x32cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x26x29cm_1e5x100
+Pile depth: 29.093226 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x26x29cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x28x27cm_1e5x100
+Pile depth: 27.015139 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x28x27cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x30x25cm_1e5x100
+Pile depth: 25.214129 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x30x25cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x32x24cm_1e5x100
+Pile depth: 23.638246 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x32x24cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x34x22cm_1e5x100
+Pile depth: 22.247761 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x34x22cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x36x21cm_1e5x100
+Pile depth: 21.011774 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s02cm_28x36x21cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x10x76cm_1e5x100
+Pile depth: 75.642388 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x10x76cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x12x63cm_1e5x100
+Pile depth: 63.035323 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x12x63cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x14x54cm_1e5x100
+Pile depth: 54.030277 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x14x54cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x16x47cm_1e5x100
+Pile depth: 47.276492 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x16x47cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x18x42cm_1e5x100
+Pile depth: 42.023549 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x18x42cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x20x38cm_1e5x100
+Pile depth: 37.821194 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x20x38cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x22x34cm_1e5x100
+Pile depth: 34.382904 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x22x34cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x24x32cm_1e5x100
+Pile depth: 31.517662 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x24x32cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x26x29cm_1e5x100
+Pile depth: 29.093226 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x26x29cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x28x27cm_1e5x100
+Pile depth: 27.015139 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x28x27cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x30x25cm_1e5x100
+Pile depth: 25.214129 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x30x25cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x32x24cm_1e5x100
+Pile depth: 23.638246 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x32x24cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x34x22cm_1e5x100
+Pile depth: 22.247761 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x34x22cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x36x21cm_1e5x100
+Pile depth: 21.011774 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s04cm_28x36x21cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x10x76cm_1e5x100
+Pile depth: 75.642388 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x10x76cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x12x63cm_1e5x100
+Pile depth: 63.035323 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x12x63cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x14x54cm_1e5x100
+Pile depth: 54.030277 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x14x54cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x16x47cm_1e5x100
+Pile depth: 47.276492 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x16x47cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x18x42cm_1e5x100
+Pile depth: 42.023549 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x18x42cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x20x38cm_1e5x100
+Pile depth: 37.821194 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x20x38cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x22x34cm_1e5x100
+Pile depth: 34.382904 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x22x34cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x24x32cm_1e5x100
+Pile depth: 31.517662 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x24x32cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x26x29cm_1e5x100
+Pile depth: 29.093226 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x26x29cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x28x27cm_1e5x100
+Pile depth: 27.015139 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x28x27cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x30x25cm_1e5x100
+Pile depth: 25.214129 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x30x25cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x32x24cm_1e5x100
+Pile depth: 23.638246 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x32x24cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x34x22cm_1e5x100
+Pile depth: 22.247761 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x34x22cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x36x21cm_1e5x100
+Pile depth: 21.011774 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s06cm_28x36x21cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x10x76cm_1e5x100
+Pile depth: 75.642388 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x10x76cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x12x63cm_1e5x100
+Pile depth: 63.035323 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x12x63cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x14x54cm_1e5x100
+Pile depth: 54.030277 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x14x54cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x16x47cm_1e5x100
+Pile depth: 47.276492 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x16x47cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x18x42cm_1e5x100
+Pile depth: 42.023549 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x18x42cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x20x38cm_1e5x100
+Pile depth: 37.821194 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x20x38cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x22x34cm_1e5x100
+Pile depth: 34.382904 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x22x34cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x24x32cm_1e5x100
+Pile depth: 31.517662 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x24x32cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x26x29cm_1e5x100
+Pile depth: 29.093226 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x26x29cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x28x27cm_1e5x100
+Pile depth: 27.015139 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x28x27cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x30x25cm_1e5x100
+Pile depth: 25.214129 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x30x25cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x32x24cm_1e5x100
+Pile depth: 23.638246 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x32x24cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x34x22cm_1e5x100
+Pile depth: 22.247761 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x34x22cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x36x21cm_1e5x100
+Pile depth: 21.011774 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s08cm_28x36x21cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x10x76cm_1e5x100
+Pile depth: 75.642388 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x10x76cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x12x63cm_1e5x100
+Pile depth: 63.035323 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x12x63cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x14x54cm_1e5x100
+Pile depth: 54.030277 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x14x54cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x16x47cm_1e5x100
+Pile depth: 47.276492 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x16x47cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x18x42cm_1e5x100
+Pile depth: 42.023549 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x18x42cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x20x38cm_1e5x100
+Pile depth: 37.821194 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x20x38cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x22x34cm_1e5x100
+Pile depth: 34.382904 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x22x34cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x24x32cm_1e5x100
+Pile depth: 31.517662 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x24x32cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x26x29cm_1e5x100
+Pile depth: 29.093226 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x26x29cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x28x27cm_1e5x100
+Pile depth: 27.015139 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x28x27cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x30x25cm_1e5x100
+Pile depth: 25.214129 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x30x25cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x32x24cm_1e5x100
+Pile depth: 23.638246 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x32x24cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x34x22cm_1e5x100
+Pile depth: 22.247761 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x34x22cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x36x21cm_1e5x100
+Pile depth: 21.011774 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s10cm_28x36x21cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x10x76cm_1e5x100
+Pile depth: 75.642388 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x10x76cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x12x63cm_1e5x100
+Pile depth: 63.035323 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x12x63cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x14x54cm_1e5x100
+Pile depth: 54.030277 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x14x54cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x16x47cm_1e5x100
+Pile depth: 47.276492 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x16x47cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x18x42cm_1e5x100
+Pile depth: 42.023549 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x18x42cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x20x38cm_1e5x100
+Pile depth: 37.821194 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x20x38cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x22x34cm_1e5x100
+Pile depth: 34.382904 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x22x34cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x24x32cm_1e5x100
+Pile depth: 31.517662 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x24x32cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x26x29cm_1e5x100
+Pile depth: 29.093226 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x26x29cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x28x27cm_1e5x100
+Pile depth: 27.015139 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x28x27cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x30x25cm_1e5x100
+Pile depth: 25.214129 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x30x25cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x32x24cm_1e5x100
+Pile depth: 23.638246 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x32x24cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x34x22cm_1e5x100
+Pile depth: 22.247761 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x34x22cm_1e5x100/reaction_rates.csv
+[92m'OPENMC_CROSS_SECTIONS' found![0m
+Run directory: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x36x21cm_1e5x100
+Pile depth: 21.011774 cm
+Achieved loading: 1121.5772 kg U-238/m³ PTFE
+Reusing statepoint.100.h5. Skipping OpenMC.
+Reaction rates: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_teflon_294K_U238_1121.577kgm3_s12cm_28x36x21cm_1e5x100/reaction_rates.csv
+Highest estimated rate: 28 × 26 cm face, 2 cm standoff, 223782 ± 2039.1 U-238 fissions/s (standard error)
+Ranking: /scratch/gpfs/RJG/pp0191/princeton-piles/piles/outputs/b02_w28_ranking.csv

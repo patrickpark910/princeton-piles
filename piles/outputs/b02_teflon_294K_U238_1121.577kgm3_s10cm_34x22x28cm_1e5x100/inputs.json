@@ -1,0 +1,76 @@
+{
+  "standoff_cm": 10,
+  "source_to_face_cm": 70.96000000000001,
+  "width_cm": 34.0,
+  "height_cm": 22,
+  "depth_cm": 28.315332363636365,
+  "neutrons": 100000,
+  "cycles": 100,
+  "cross_sections": "/scratch/gpfs/RJG/data/endf-b8.1-hdf5/cross_sections.xml",
+  "temperature_K": 294,
+  "source_neutrons_per_s": 500000000,
+  "cube_count": 9,
+  "cube_edge_cm": 5.08,
+  "du_density_g_cm3": 19.05,
+  "u235_wt_percent": 0.2,
+  "cube_grid_shape_xyz": [
+    3,
+    3,
+    1
+  ],
+  "cube_centers_xyz_cm": [
+    [
+      4.719222060606061,
+      -11.333333333333332,
+      0.0
+    ],
+    [
+      4.719222060606061,
+      0.0,
+      0.0
+    ],
+    [
+      4.719222060606061,
+      11.333333333333336,
+      0.0
+    ],
+    [
+      14.157666181818183,
+      -11.333333333333332,
+      0.0
+    ],
+    [
+      14.157666181818183,
+      0.0,
+      0.0
+    ],
+    [
+      14.157666181818183,
+      11.333333333333336,
+      0.0
+    ],
+    [
+      23.596110303030304,
+      -11.333333333333332,
+      0.0
+    ],
+    [
+      23.596110303030304,
+      0.0,
+      0.0
+    ],
+    [
+      23.596110303030304,
+      11.333333333333336,
+      0.0
+    ]
+  ],
+  "u238_kg": 22.431543988435205,
+  "pile_volume_liters": 21.179868608,
+  "ptfe_liters": 20.0,
+  "ptfe_density_g_cm3": 2.2,
+  "ptfe_mass_kg": 44.0,
+  "loading_kg_u238_per_m3_ptfe": 1121.5771994217603,
+  "flibe_reference_density_g_cm3": 1.97,
+  "loading_kg_u238_per_m3_flibe_equivalent": 1004.3214013003943
+}
