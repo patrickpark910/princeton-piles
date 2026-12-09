@@ -11,7 +11,10 @@ FIGURE = ROOT / "figures" / "pile_b_u238_fission.html"
 
 def read_cases():
     cases = []
-    for rates in sorted((ROOT / "outputs").glob("b_*/reaction_rates.csv")):
+    outputs = ROOT / "outputs"
+    triso = sorted(outputs.glob("b_*/reaction_rates.csv"))
+    du = sorted(outputs.glob("b02_*/reaction_rates.csv"))
+    for rates in triso + du:
         inputs = json.loads(rates.with_name("inputs.json").read_text())
         with rates.open(newline="") as stream:
             fission = [
@@ -20,15 +23,20 @@ def read_cases():
             ]
         if len(fission) != 1:
             raise ValueError(f"Expected one U-238 fission row in {rates}")
-        cases.append({
+        is_du = fission[0]["material"] == "DU"
+        loading_key = "loading_kg_u238_per_m3_ptfe" if is_du else "loading_kg_m3"
+        case = {
             "x": inputs["depth_cm"],
             "y": inputs["width_cm"],
             "z": inputs["height_cm"],
-            "loading": inputs["loading_kg_m3"],
+            "loading": inputs[loading_key],
             "gap": inputs["standoff_cm"],
             "rate": float(fission[0]["reactions_per_s"]),
             "error": float(fission[0]["std_err_reactions_per_s"]),
-        })
+        }
+        if is_du:
+            case["material"] = "DU"
+        cases.append(case)
     if not cases:
         raise ValueError(f"No Pile B reaction-rate CSVs found in {ROOT / 'outputs'}")
     return cases
@@ -75,47 +83,34 @@ HTML = """<!doctype html>
 <p>Each point is one pile geometry. Drag to rotate all panels together. Hover for the rate and standard error.</p>
 <button id="reset" type="button">Reset view</button>
 <div class="scroll"><div id="panels"></div></div>
-<p>Each loading has its own colour scale, from its lowest to highest rate. Zero indicates a zero tally estimate in the saved run.</p>
-<section id="rankings">
-  <h2>Geometry rankings by loading</h2>
-  <p>Each geometry is ranked by its highest U-238 fission estimate across the available standoffs.
-     Standard errors are shown for those estimates.</p>
-</section>
+<p>Each case has its own colour scale, from its lowest to highest rate. Zero indicates a zero tally estimate in the saved run.</p>
+<p id="du-loading"></p>
 <section id="shared-face-ranking">
   <h2 id="shared-face-title">Shared face ranking at 2 cm standoff</h2>
-  <p>The ranking matches the same width and height at both loadings. For each loading, it divides the face’s
-     highest simulated rate by the best rate at that loading and standoff.</p>
-  <p><strong>Score (%) = 100 × min(rate at 1 / best at 1, rate at 1,000 / best at 1,000).</strong>
-     The highest score gives the smallest maximum percentage loss across the two loadings.</p>
+  <p>The ranking matches faces with the same width and height across all cases.
+     For each case, the retained rate is the face’s highest simulated rate divided by the best rate at 2 cm.</p>
+  <p><strong>Score (%) = 100 × the smallest retained fraction across the cases.</strong>
+     The highest score gives the smallest maximum percentage loss.</p>
   <p id="shared-face-references"></p>
   <p>Rates are U-238 fissions/s ± one standard error. Close scores can fall within simulation uncertainty.
      Depths come from the saved simulations and depend on the modeled PTFE volume.</p>
   <div class="ranking">
     <table id="shared-face-table" aria-labelledby="shared-face-title" hidden>
-      <colgroup span="2"></colgroup>
-      <colgroup span="3"></colgroup>
-      <colgroup span="3"></colgroup>
-      <colgroup span="1"></colgroup>
       <thead>
-        <tr>
+        <tr id="shared-face-groups">
           <th scope="col" rowspan="2">Rank</th>
           <th scope="col" rowspan="2">Face width × height (cm)</th>
-          <th scope="colgroup" colspan="3">1 kg U-238/m³ PTFE</th>
-          <th scope="colgroup" colspan="3">1,000 kg U-238/m³ PTFE</th>
-          <th scope="col" rowspan="2">Score</th>
         </tr>
-        <tr>
-          <th scope="col">Depth (cm)</th>
-          <th scope="col">Rate ± SE</th>
-          <th scope="col">Retained rate</th>
-          <th scope="col">Depth (cm)</th>
-          <th scope="col">Rate ± SE</th>
-          <th scope="col">Retained rate</th>
-        </tr>
+        <tr id="shared-face-columns"></tr>
       </thead>
       <tbody id="shared-face-rows"></tbody>
     </table>
   </div>
+</section>
+<section id="rankings">
+  <h2>Geometry rankings by loading</h2>
+  <p>Each geometry is ranked by its highest U-238 fission estimate across the available standoffs.
+     Standard errors are shown for those estimates.</p>
 </section>
 <div id="tip" role="tooltip"></div>
 <script>
@@ -132,7 +127,17 @@ const bounds = axes.map(axis => {
   return min === max ? [min - .5, max + .5] : [min, max];
 });
 const gaps = [...new Set(cases.map(point => point.gap))].sort((a, b) => a - b);
-const loadings = [...new Set(cases.map(point => point.loading))].sort((a, b) => a - b);
+const groups = [
+  {label: "1 kg U-238/m³ PTFE (TRISO)", points: cases.filter(point => !point.material && point.loading === 1)},
+  {label: "1,000 kg U-238/m³ PTFE (TRISO)", points: cases.filter(point => !point.material && point.loading === 1000)},
+  {label: "1,000 kg U-238/m³ PTFE (DU)", points: cases.filter(point => point.material === "DU")},
+].filter(({points}) => points.length);
+const duLoadings = [...new Set(cases.filter(point => point.material === "DU").map(point => point.loading))];
+if (duLoadings.length) {
+  const achieved = new Intl.NumberFormat("en", {maximumFractionDigits: 3});
+  document.getElementById("du-loading").textContent =
+    `The 1,000 kg (DU) label is nominal. Saved DU runs used ${duLoadings.map(value => achieved.format(value)).join(", ")} kg U-238/m³ PTFE.`;
+}
 const panels = document.getElementById("panels");
 const tip = document.getElementById("tip");
 const scenes = [];
@@ -297,78 +302,103 @@ function addRanking(loadingLabel, points) {
 }
 
 function addSharedFaceRanking() {
-  const [lowLoading, highLoading] = [1, 1000].map(loading => {
+  const comparisons = groups.map(({label, points}) => {
     const bestByFace = new Map();
-    for (const point of cases) {
-      if (point.gap !== 2 || point.loading !== loading) continue;
+    for (const point of points) {
+      if (point.gap !== 2) continue;
       const face = [point.y, point.z].join(",");
       const best = bestByFace.get(face);
       if (!best || point.rate > best.rate) bestByFace.set(face, point);
     }
-    return bestByFace;
+    const maxRate = Math.max(0, ...Array.from(bestByFace.values(), point => point.rate));
+    return {label, bestByFace, maxRate};
   });
-  const lowMax = Math.max(0, ...Array.from(lowLoading.values(), point => point.rate));
-  const highMax = Math.max(0, ...Array.from(highLoading.values(), point => point.rate));
   const references = document.getElementById("shared-face-references");
-  if (lowMax === 0 || highMax === 0) {
-    references.textContent = "Both loadings need a positive reference rate at 2 cm to calculate a score.";
+  if (comparisons.length < 2 || comparisons.some(({maxRate}) => maxRate === 0)) {
+    references.textContent = "A ranking requires at least two cases, each with a positive reference rate at 2 cm.";
     return;
   }
 
   const results = [];
-  for (const [face, low] of lowLoading) {
-    const high = highLoading.get(face);
-    if (!high) continue;
-    const lowFraction = low.rate / lowMax;
-    const highFraction = high.rate / highMax;
-    results.push({low, high, lowFraction, highFraction, score: Math.min(lowFraction, highFraction)});
+  for (const face of comparisons[0].bestByFace.keys()) {
+    if (!comparisons.every(({bestByFace}) => bestByFace.has(face))) continue;
+    const entries = comparisons.map(({bestByFace, maxRate}) => {
+      const point = bestByFace.get(face);
+      return {point, fraction: point.rate / maxRate};
+    });
+    const {y, z} = entries[0].point;
+    results.push({y, z, entries, score: Math.min(...entries.map(({fraction}) => fraction))});
   }
   if (!results.length) {
-    references.textContent = "A ranking requires a width and height tested at both loadings at 2 cm.";
+    references.textContent = "A ranking requires a width and height tested in every case at 2 cm.";
     return;
   }
-  results.sort((a, b) => b.score - a.score || a.low.y - b.low.y || a.low.z - b.low.z);
+  results.sort((a, b) => b.score - a.score || a.y - b.y || a.z - b.z);
 
   const referenceFormat = new Intl.NumberFormat("en", {maximumFractionDigits: 4});
   const percentFormat = new Intl.NumberFormat("en", {
     style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2
   });
-  references.textContent = `The best rates at 2 cm are ${referenceFormat.format(lowMax)} fissions/s at 1 kg/m³ `
-    + `and ${referenceFormat.format(highMax)} fissions/s at 1,000 kg/m³.`;
+  references.textContent = "The best rates at 2 cm are " + comparisons.map(({label, maxRate}) =>
+    `${referenceFormat.format(maxRate)} fissions/s for ${label}`).join(", ") + ".";
+  const table = document.getElementById("shared-face-table");
+  const head = table.querySelector("thead");
+  const groupRow = document.getElementById("shared-face-groups");
+  const columnRow = document.getElementById("shared-face-columns");
+  function addColumnGroup(span) {
+    const colgroup = document.createElement("colgroup");
+    colgroup.span = span;
+    table.insertBefore(colgroup, head);
+  }
+  addColumnGroup(2);
+  for (const {label} of comparisons) {
+    addColumnGroup(3);
+    const heading = appendText(groupRow, "th", label);
+    heading.scope = "colgroup";
+    heading.colSpan = 3;
+    for (const title of ["Depth (cm)", "Rate ± SE", "Retained rate"]) {
+      appendText(columnRow, "th", title).scope = "col";
+    }
+  }
+  addColumnGroup(1);
+  const scoreHeading = appendText(groupRow, "th", "Score");
+  scoreHeading.scope = "col";
+  scoreHeading.rowSpan = 2;
   const body = document.getElementById("shared-face-rows");
   let rank = 0;
-  results.forEach(({low, high, lowFraction, highFraction, score}, index) => {
+  results.forEach(({y, z, entries, score}, index) => {
     if (!index || score !== results[index - 1].score) rank = index + 1;
     const row = appendText(body, "tr");
     appendText(row, "td", rank);
-    appendText(row, "th", `${format.format(low.y)} × ${format.format(low.z)}`).scope = "row";
-    for (const [point, fraction] of [[low, lowFraction], [high, highFraction]]) {
+    appendText(row, "th", `${format.format(y)} × ${format.format(z)}`).scope = "row";
+    for (const {point, fraction} of entries) {
       appendText(row, "td", format.format(point.x));
       appendText(row, "td", `${rateFormat.format(point.rate)} ± ${rateFormat.format(point.error)}`);
       appendText(row, "td", percentFormat.format(fraction));
     }
     appendText(row, "td", percentFormat.format(score));
   });
-  document.getElementById("shared-face-table").hidden = false;
+  table.hidden = false;
 }
 
 panels.style.gridTemplateColumns = `repeat(${gaps.length}, minmax(290px, 1fr))`;
-for (const loading of loadings) {
-  const loadingLabel = `${format.format(loading)} kg U-238/m³ PTFE`;
-  const points = cases.filter(point => point.loading === loading);
+for (const {label: loadingLabel, points} of groups) {
   const rateMin = Math.min(...points.map(point => point.rate));
   const rateMax = Math.max(...points.map(point => point.rate));
   appendText(panels, "h2", loadingLabel);
-  for (const gap of gaps) {
+  for (const [column, gap] of gaps.entries()) {
+    const atGap = points.filter(point => point.gap === gap);
+    if (!atGap.length) continue;
     const card = document.createElement("section");
     card.className = "card";
+    card.style.gridColumn = column + 1;
     const heading = document.createElement("h3");
     heading.textContent = `${gap} cm standoff`;
     card.append(heading);
     panels.append(card);
     const svg = element(card, "svg", {viewBox: "0 0 328 240", role: "group",
-      "aria-label": `${gap} cm standoff, ${loading} kg U-238/m³ PTFE`});
-    scenes.push({svg, rateMin, rateMax, points: points.filter(point => point.gap === gap)});
+      "aria-label": `${gap} cm standoff, ${loadingLabel}`});
+    scenes.push({svg, rateMin, rateMax, points: atGap});
     svg.addEventListener("pointerdown", event => {
       hideTip();
       drag = {x: event.clientX, y: event.clientY};
