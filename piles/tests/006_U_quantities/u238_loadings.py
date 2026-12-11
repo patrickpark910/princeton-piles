@@ -1,3 +1,4 @@
+from decimal import Decimal
 from html import escape
 from math import pi
 from pathlib import Path
@@ -40,6 +41,7 @@ def loading_rows(ptfe_kg, flibe_liters):
                 u238_g / PTFE_LITERS,
                 u238_g / flibe_liters,
                 u238_g / 1000,
+                f"{ptfe_kg:g} ({PTFE_LITERS:g})",
                 triso_count,
                 nu_count,
                 du_count,
@@ -47,9 +49,7 @@ def loading_rows(ptfe_kg, flibe_liters):
                 nu_count * nu_cube_cm3 / 1000,
                 du_count * du_cube_cm3 / 1000,
             )
-            cells = [f"{value:,.5g}" for value in values]
-            cells.insert(3, f"{ptfe_kg:g} ({PTFE_LITERS:g})")
-            rows.append(cells)
+            rows.append(values)
         row_groups.append(rows)
     return row_groups
 
@@ -97,12 +97,59 @@ def render_table(column_groups, row_groups):
 """
 
 
+def latex_quantity(value, *, whole_number=False):
+    if value > 99_999:
+        coefficient, exponent = f"{value:.1e}".split("e")
+        return f"{coefficient}e{int(exponent)}"
+    if whole_number:
+        return f"{value:,.0f}"
+    return f"{Decimal(f'{value:#.3g}'):,f}"
+
+
+def render_latex(column_groups, row_groups):
+    headers = [header for _, columns in column_groups for header in columns]
+    group_labels = [
+        rf"\multicolumn{{{len(columns)}}}{{{alignment}}}{{{label}}}"
+        for (label, columns), alignment in zip(column_groups, ("c", "c|", "c|", "c"))
+    ]
+    latex_headers = [header.replace("³", r"\textsuperscript{3}") for header in headers]
+    row_end = r" \\"
+    lines = [
+        "% Requires booktabs.",
+        r"\begingroup",
+        r"\small",
+        r"\setlength{\tabcolsep}{3pt}",
+        r"\renewcommand{\arraystretch}{1.15}",
+        r"\setlength{\aboverulesep}{0pt}",
+        r"\setlength{\belowrulesep}{0pt}",
+        r"\begin{tabular}{@{}*{4}{r}|*{3}{r}|*{3}{r}@{}}",
+        r"\toprule",
+        " & ".join(group_labels) + row_end,
+        r"\cline{1-2}\cline{5-7}\cline{8-10}",
+        " & ".join(latex_headers) + row_end,
+    ]
+    for group in row_groups:
+        lines.append(r"\hline")
+        for ptfe_loading, flibe_loading, u238_kg, ptfe, triso_count, *quantities in group:
+            cells = [
+                f"{ptfe_loading:,.1f}".removesuffix(".0"),
+                f"{flibe_loading:,.1f}".removesuffix(".0"),
+                f"{u238_kg:.3g}",
+                ptfe,
+                latex_quantity(triso_count, whole_number=True),
+                *(latex_quantity(value) for value in quantities),
+            ]
+            lines.append(" & ".join(cells) + row_end)
+    lines.extend([r"\bottomrule", r"\end{tabular}", r"\endgroup"])
+    return "\n".join(lines) + "\n"
+
+
 def main():
     ptfe_kg = PTFE_LITERS * PTFE_DENSITY_KG_L
     flibe_liters = ptfe_kg / FLIBE_DENSITY_KG_L
     material_columns = ("TRISO", f"{NU_EDGE_CM:g}-cm NU", f'{DU_EDGE_CM / 2.54:g}" DU')
     column_groups = (
-        ("U-238 Loading", ("kg/m³(PTFE)", "kg/m³(FLiBe)")),
+        ("U-238 loading", ("kg/m³(PTFE)", "kg/m³(FLiBe)")),
         ("", ("U-238 [kg]", "PTFE [kg (L)]")),
         ("Number", material_columns),
         ("Volume [L]", material_columns),
@@ -116,7 +163,12 @@ def main():
         "Volumes use those counts and include the coatings on TRISO particles."
     )
     print(title, end="\n\n")
-    table = render_table(column_groups, loading_rows(ptfe_kg, flibe_liters))
+    row_groups = loading_rows(ptfe_kg, flibe_liters)
+    display_groups = [
+        [[cell if isinstance(cell, str) else f"{cell:,.5g}" for cell in row] for row in group]
+        for group in row_groups
+    ]
+    table = render_table(column_groups, display_groups)
     print(f"\n{note}")
     HTML_PATH.write_text(
         f"""<!doctype html>
@@ -134,6 +186,10 @@ def main():
 {table}<p>{escape(note)}</p>
 </html>
 """,
+        encoding="utf-8",
+    )
+    HTML_PATH.with_suffix(".tex").write_text(
+        render_latex(column_groups, row_groups),
         encoding="utf-8",
     )
 

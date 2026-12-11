@@ -36,6 +36,7 @@ def read_cases():
         }
         if is_du:
             case["material"] = "DU"
+            case["cube_grid_shape_xyz"] = inputs["cube_grid_shape_xyz"]
         cases.append(case)
     if not cases:
         raise ValueError(f"No Pile B reaction-rate CSVs found in {ROOT / 'outputs'}")
@@ -119,6 +120,7 @@ const palette = [[0, "#201552"], [.25, "#702177"], [.5, "#bc3754"],
                  [.75, "#f98024"], [1, "#fcf9a4"]];
 const axes = ["x", "y", "z"];
 const axisNames = ["X depth (cm)", "Y width (cm)", "Z height (cm)"];
+const duLayoutTitle = "DU cube layout (Y × Z × X)";
 const format = new Intl.NumberFormat("en", {maximumFractionDigits: 2});
 const rateFormat = new Intl.NumberFormat("en", {maximumSignificantDigits: 5});
 const bounds = axes.map(axis => {
@@ -130,13 +132,14 @@ const gaps = [...new Set(cases.map(point => point.gap))].sort((a, b) => a - b);
 const groups = [
   {label: "1 kg U-238/m³ PTFE (TRISO)", points: cases.filter(point => !point.material && point.loading === 1)},
   {label: "1,000 kg U-238/m³ PTFE (TRISO)", points: cases.filter(point => !point.material && point.loading === 1000)},
-  {label: "1,000 kg U-238/m³ PTFE (DU)", points: cases.filter(point => point.material === "DU")},
+  {label: "1,000 kg U-238/m³ PTFE (DU)", material: "DU", points: cases.filter(point => point.material === "DU")},
 ].filter(({points}) => points.length);
 const duLoadings = [...new Set(cases.filter(point => point.material === "DU").map(point => point.loading))];
 if (duLoadings.length) {
   const achieved = new Intl.NumberFormat("en", {maximumFractionDigits: 3});
   document.getElementById("du-loading").textContent =
-    `The 1,000 kg (DU) label is nominal. Saved DU runs used ${duLoadings.map(value => achieved.format(value)).join(", ")} kg U-238/m³ PTFE.`;
+    `The 1,000 kg (DU) label is nominal. Saved DU runs used ${duLoadings.map(value => achieved.format(value)).join(", ")} kg U-238/m³ PTFE. `
+    + "DU layouts give cube counts along face width (Y), face height (Z), and pile depth (X).";
 }
 const panels = document.getElementById("panels");
 const tip = document.getElementById("tip");
@@ -259,7 +262,13 @@ function addScale(rateMin, rateMax) {
   }
 }
 
-function addRanking(loadingLabel, points) {
+function formatDuLayout(point) {
+  const [depth, width, height] = point.cube_grid_shape_xyz;
+  return `${width} × ${height} × ${depth}`;
+}
+
+function addRanking({label: loadingLabel, points, material}) {
+  const showLayout = material === "DU";
   const geometries = new Map();
   for (const point of points) {
     const key = [point.x, point.y, point.z].join(",");
@@ -277,7 +286,8 @@ function addRanking(loadingLabel, points) {
   const table = appendText(section, "table");
   table.setAttribute("aria-label", "Geometry ranking at " + loadingLabel);
   const head = appendText(appendText(table, "thead"), "tr");
-  for (const title of ["Rank", "Depth × width × height (cm)", "Face area (cm²)", "Best standoff (cm)",
+  for (const title of ["Rank", "Depth × width × height (cm)", ...(showLayout ? [duLayoutTitle] : []),
+                       "Face area (cm²)", "Best standoff (cm)",
                        "U-238 fissions/s", "Standard error (fissions/s)", "Uncertainty (%)"]) {
     appendText(head, "th", title).scope = "col";
   }
@@ -295,14 +305,20 @@ function addRanking(loadingLabel, points) {
     const uncertainty = rate > 0
       ? [...new Set(best.map(point => format.format(100 * point.error / rate)))].join(", ")
       : "—";
-    for (const value of [rank, dimensions, faceArea, standoffs, rateFormat.format(rate), errors, uncertainty]) {
+    appendText(row, "td", rank);
+    appendText(row, "td", dimensions);
+    if (showLayout) {
+      const layouts = new Set(best.map(formatDuLayout));
+      appendText(row, "td", [...layouts].join(", "));
+    }
+    for (const value of [faceArea, standoffs, rateFormat.format(rate), errors, uncertainty]) {
       appendText(row, "td", value);
     }
   });
 }
 
 function addSharedFaceRanking() {
-  const comparisons = groups.map(({label, points}) => {
+  const comparisons = groups.map(({label, points, material}) => {
     const bestByFace = new Map();
     for (const point of points) {
       if (point.gap !== 2) continue;
@@ -311,7 +327,7 @@ function addSharedFaceRanking() {
       if (!best || point.rate > best.rate) bestByFace.set(face, point);
     }
     const maxRate = Math.max(0, ...Array.from(bestByFace.values(), point => point.rate));
-    return {label, bestByFace, maxRate};
+    return {label, bestByFace, maxRate, material};
   });
   const references = document.getElementById("shared-face-references");
   if (comparisons.length < 2 || comparisons.some(({maxRate}) => maxRate === 0)) {
@@ -351,12 +367,13 @@ function addSharedFaceRanking() {
     table.insertBefore(colgroup, head);
   }
   addColumnGroup(2);
-  for (const {label} of comparisons) {
-    addColumnGroup(3);
+  for (const {label, material} of comparisons) {
+    const titles = ["Depth (cm)", ...(material === "DU" ? [duLayoutTitle] : []), "Rate ± SE", "Retained rate"];
+    addColumnGroup(titles.length);
     const heading = appendText(groupRow, "th", label);
     heading.scope = "colgroup";
-    heading.colSpan = 3;
-    for (const title of ["Depth (cm)", "Rate ± SE", "Retained rate"]) {
+    heading.colSpan = titles.length;
+    for (const title of titles) {
       appendText(columnRow, "th", title).scope = "col";
     }
   }
@@ -373,6 +390,7 @@ function addSharedFaceRanking() {
     appendText(row, "th", `${format.format(y)} × ${format.format(z)}`).scope = "row";
     for (const {point, fraction} of entries) {
       appendText(row, "td", format.format(point.x));
+      if (point.material === "DU") appendText(row, "td", formatDuLayout(point));
       appendText(row, "td", `${rateFormat.format(point.rate)} ± ${rateFormat.format(point.error)}`);
       appendText(row, "td", percentFormat.format(fraction));
     }
@@ -382,7 +400,8 @@ function addSharedFaceRanking() {
 }
 
 panels.style.gridTemplateColumns = `repeat(${gaps.length}, minmax(290px, 1fr))`;
-for (const {label: loadingLabel, points} of groups) {
+for (const group of groups) {
+  const {label: loadingLabel, points} = group;
   const rateMin = Math.min(...points.map(point => point.rate));
   const rateMax = Math.max(...points.map(point => point.rate));
   appendText(panels, "h2", loadingLabel);
@@ -414,7 +433,7 @@ for (const {label: loadingLabel, points} of groups) {
     svg.addEventListener("lostpointercapture", () => { drag = undefined; });
   }
   addScale(rateMin, rateMax);
-  addRanking(loadingLabel, points);
+  addRanking(group);
 }
 addSharedFaceRanking();
 document.getElementById("reset").addEventListener("click", () => {
