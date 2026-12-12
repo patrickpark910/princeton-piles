@@ -1,5 +1,6 @@
 from decimal import Decimal
 from html import escape
+from itertools import product
 from math import pi
 from pathlib import Path
 
@@ -7,6 +8,7 @@ from pathlib import Path
 PTFE_LITERS = 20
 PTFE_DENSITY_KG_L = 2.20
 FLIBE_DENSITY_KG_L = 1.97
+PTFE_TO_FLIBE = FLIBE_DENSITY_KG_L / PTFE_DENSITY_KG_L * 100.02 / 98.88
 TARGET_KG_M3 = (1, 10, 100, 1000)
 
 # Coated-particle radius and U-238 mass from the pile model.
@@ -20,6 +22,28 @@ DU_EDGE_CM = 2 * 2.54                # 2" = 5.08 cm
 DU_U238_MASS_FRACTION = 1 - 0.002    # 0.2 wt% U-235
 
 HTML_PATH = Path(__file__).with_suffix(".html")
+
+
+def pile_rows(heights, widths, lengths, cubes):
+    for count in cubes:
+        du_cm3 = count * DU_EDGE_CM**3
+        du_kg = du_cm3 * URANIUM_METAL_G_CM3 / 1000
+        u238_kg = du_kg * DU_U238_MASS_FRACTION
+        rows = []
+        for height, width, length in product(heights, widths, lengths):
+            pile_cm3 = height * width * length
+            ptfe_cm3 = pile_cm3 - du_cm3
+            if ptfe_cm3 <= 0:
+                raise ValueError(f"No PTFE volume left for {count} cubes in {pile_cm3} cm³")
+            ptfe_kg = ptfe_cm3 / 1000 * PTFE_DENSITY_KG_L
+            ptfe_loading = u238_kg * 1e6 / ptfe_cm3
+            rows.append([
+                f"{height:g}", f"{width:g}", f"{length:g}", str(count),
+                f"{du_kg:.4f}", f"{u238_kg:.4f}", f"{ptfe_kg:.4f}",
+                f"{u238_kg * 1e6 / pile_cm3:.2f}", f"{ptfe_loading:.2f}",
+                f"{ptfe_loading * PTFE_TO_FLIBE:.2f}",
+            ])
+        yield rows
 
 
 def loading_rows(ptfe_kg, flibe_liters):
@@ -170,11 +194,34 @@ def main():
     ]
     table = render_table(column_groups, display_groups)
     print(f"\n{note}")
+
+    heights = [28, 29, 30]
+    widths = [24, 25, 26]
+    lengths = [29, 30, 31]
+    cubes = [9]
+    pile_title = "Fertile loading with DU cubes"
+    pile_note = (
+        f'Each {DU_EDGE_CM / 2.54:g}-inch DU cube contains 0.2 wt% U-235 and 99.8 wt% U-238. '
+        f'DU density is {URANIUM_METAL_G_CM3:g} g/cm³. PTFE ({PTFE_DENSITY_KG_L:.2f} kg/L) '
+        'fills the pile volume left after subtracting the cubes. '
+        'Pile and PTFE loadings use total pile volume and remaining PTFE volume, respectively. '
+        f'FLiBe loading equals PTFE loading × ({FLIBE_DENSITY_KG_L:.2f}/{PTFE_DENSITY_KG_L:.2f} × 100.02/98.88).'
+    )
+    pile_columns = (
+        ("Pile dimensions [cm]", ("Height", "Width", "Length")),
+        ("DU", ("Cubes",)),
+        ("Mass [kg]", ("DU", "U-238", "PTFE")),
+        ("U-238 loading", ("kg/m³(pile)", "kg/m³(PTFE)", "kg/m³(FLiBe)")),
+    )
+    print(pile_title, end="\n\n")
+    pile_table = render_table(pile_columns, list(pile_rows(heights, widths, lengths, cubes)))
+    print(f"\n{pile_note}\n")
+
     HTML_PATH.write_text(
         f"""<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<title>{escape(title)}</title>
+<title>U-238 loadings</title>
 <style>
   body {{ font: 15px system-ui, sans-serif; }}
   table {{ border-collapse: collapse; }}
@@ -184,6 +231,8 @@ def main():
 </style>
 <h1>{escape(title)}</h1>
 {table}<p>{escape(note)}</p>
+<h2>{escape(pile_title)}</h2>
+{pile_table}<p>{escape(pile_note)}</p>
 </html>
 """,
         encoding="utf-8",
