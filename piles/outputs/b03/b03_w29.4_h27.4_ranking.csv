@@ -1,0 +1,2 @@
+rank,width_cm,height_cm,depth_cm,standoff_cm,u238_fissions_per_s,u238_fissions_per_s_std_error,case
+1,29.4,27.4,28.4,2,109208.91692144459,1282.1847924549666,b03_ptfe_294K_U238_1025.665kgm3_s02cm_29.4x27.4x28.4cm_du9_b2x1x1.5cm_1e5x100
