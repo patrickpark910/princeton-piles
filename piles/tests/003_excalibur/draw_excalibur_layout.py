@@ -31,7 +31,7 @@ PNG_DPI = 300
 # Landscape A4 in PDF points. The drawing coordinates increase down and right.
 PAGE_WIDTH = 842
 PAGE_HEIGHT = 595
-FONT_PATH = Path(__file__).resolve().parents[1] / "figures" / "fonts" / "arial.ttf"
+FONT_PATH = Path(__file__).resolve().parents[2] / "figures" / "fonts" / "arial.ttf"
 INK = "#192b3b"
 MUTED = "#536678"
 GUIDE = "#8999a8"
@@ -42,7 +42,7 @@ PILE = ("#e3eef7", "#c7def0", "#afcde5")
 TUBE_COLOR = "#126678"
 APERTURE_COLOR = "#a45115"
 
-# Internal geometry from 003_excalibur/excalibur.py.
+# Internal geometry from excalibur.py.
 GEN_TILT_DEG = 10.0
 GEN_TARGET_Z = 12.561
 SLIT_ANGLE_DEG = 17.5
