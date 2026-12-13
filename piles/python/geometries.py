@@ -86,8 +86,8 @@ class Geometry:
             self._build_excalibur_geometry()
         self.geometry = openmc.Geometry(openmc.Universe(cells=[*self.cells, *self.environment_cells.values()]))
 
-    def _build_excalibur_geometry(self):
-        """Add Excalibur and local concrete, translated along X toward the pile."""
+    def _build_excalibur_geometry(self, *, air_only=False):
+        """Add Excalibur and its enclosure, translated along X toward the pile."""
         distance = self.target_dist
         planes = {}
 
@@ -108,8 +108,11 @@ class Geometry:
 
         cs_cyl = openmc.ZCylinder(x0=-distance, r=40.0, name="CS outer R")
         cs_cylinder = -cs_cyl & +plane("z", -30.0) & -plane("z", 30.0)
-        bp_box = box(-60.96, 60.96, -60.96, 60.96, -40.64, 40.64)
-        mouth = plane("x", 60.96)
+        shield_half_span = 60.96
+        shield_half_height = 40.64
+        bp_box = box(-shield_half_span, shield_half_span, -shield_half_span, shield_half_span,
+                     -shield_half_height, shield_half_height)
+        mouth = plane("x", shield_half_span)
         self.excalibur_mouth = mouth
 
         # Generator channel and SS304 housing. The tube retains its 10-degree tilt.
@@ -124,7 +127,9 @@ class Geometry:
         def tube_plane(zp):
             return tilted_plane(ax, 0.0, az, -target_z + zp)
 
-        channel = -tube_cyl(5.10) & +tube_plane(-0.1) & -tube_plane(67.9)
+        channel_radius = 5.10
+        channel_bottom, channel_top = -0.1, 67.9
+        channel = -tube_cyl(channel_radius) & +tube_plane(channel_bottom) & -tube_plane(channel_top)
         housing = (+tube_cyl(4.869) & -tube_cyl(5.080)
                    & +tube_plane(1.8) & -tube_plane(64.29))
         cells = self.environment_cells
@@ -151,11 +156,24 @@ class Geometry:
             cells["bpoly"] = openmc.Cell(name="Borated polyethylene", fill=self.m_bpoly,
                                          region=bp_box & ~cs_cylinder & ~wedge & ~channel)
 
-        self.room_boundary = openmc.model.RectangularParallelepiped(
-            -101.44 - distance, 446.88 - distance, -133.19, 199.23, -93.82, 260.5074,
-            boundary_type="vacuum")
-        inner = box(-91.44, 436.88, -123.19, 189.23, -83.82, 250.5074)
-        cells["concrete"] = openmc.Cell(name="Concrete enclosure (10 cm)", fill=self.m_concrete,
-                                         region=-self.room_boundary & ~inner)
+        if air_only:
+            # The tilted generator channel extends above the polyethylene shield.
+            channel_vertical_radius = channel_radius * abs(ax)
+            channel_z_min = (channel_bottom - target_z) * az - channel_vertical_radius
+            channel_z_max = (channel_top - target_z) * az + channel_vertical_radius
+            self.room_boundary = openmc.model.RectangularParallelepiped(
+                -shield_half_span - distance - 5.0, shield_half_span - distance + 120.0,
+                -shield_half_span - 5.0, shield_half_span + 5.0,
+                min(-shield_half_height, channel_z_min) - 5.0,
+                max(shield_half_height, channel_z_max) + 5.0,
+                boundary_type="vacuum")
+            inner = -self.room_boundary
+        else:
+            self.room_boundary = openmc.model.RectangularParallelepiped(
+                -101.44 - distance, 446.88 - distance, -133.19, 199.23, -93.82, 260.5074,
+                boundary_type="vacuum")
+            inner = box(-91.44, 436.88, -123.19, 189.23, -83.82, 250.5074)
+            cells["concrete"] = openmc.Cell(name="Concrete enclosure (10 cm)", fill=self.m_concrete,
+                                             region=-self.room_boundary & ~inner)
         cells["air"] = openmc.Cell(name="Enclosure air", fill=self.m_air,
                                     region=inner & ~bp_box & ~channel & ~self.pile_cell.region)

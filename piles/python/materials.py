@@ -135,7 +135,7 @@ class Material:
             self._build_excalibur_materials()
 
 
-    def _build_excalibur_materials(self):
+    def _build_excalibur_materials(self, *, include_concrete=True):
         """Use the facility materials from tests/003_excalibur/excalibur.py."""
         self.m_air = openmc.Material(name="Air", temperature=294)
         self.m_air.set_density("atom/b-cm", 5.0269e-05)
@@ -168,6 +168,10 @@ class Material:
                 ("Fe57", 0.001283), ("Fe58", 0.000171), ("Ni58", 0.005169), ("Ni60", 0.001991), ("Ni61", 0.000086), ("Ni62", 0.000276), ("Ni64", 0.000070)]:
             self.m_ss304.add_nuclide(nuclide, fraction)
 
+        self.materials.extend([self.m_air, self.m_steel, self.m_bpoly, self.m_ss304])
+        if not include_concrete:
+            return
+
         self.m_concrete = openmc.Material(name="Concrete", temperature=294)
         self.m_concrete.set_density("g/cm3", 2.30)
 
@@ -177,4 +181,4 @@ class Material:
             self.m_concrete.add_nuclide(nuclide, fraction)
 
         self.m_concrete.add_s_alpha_beta("c_H_in_H2O")
-        self.materials.extend([self.m_air, self.m_steel, self.m_bpoly, self.m_ss304, self.m_concrete])
+        self.materials.append(self.m_concrete)

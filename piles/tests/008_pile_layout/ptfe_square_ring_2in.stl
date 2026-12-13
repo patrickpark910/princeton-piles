@@ -1,0 +1,226 @@
+solid ptfe_square_ring_2in
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 0.000000 0.000000 0.000000
+      vertex 50.800000 0.000000 0.000000
+      vertex 50.800000 0.000000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 0.000000 0.000000 0.000000
+      vertex 50.800000 0.000000 50.800000
+      vertex 0.000000 0.000000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 49.800000 1.000000 0.000000
+      vertex 1.000000 1.000000 0.000000
+      vertex 1.000000 1.000000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 -0.000000
+    outer loop
+      vertex 49.800000 1.000000 0.000000
+      vertex 1.000000 1.000000 50.800000
+      vertex 49.800000 1.000000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 0.000000 0.000000 50.800000
+      vertex 50.800000 0.000000 50.800000
+      vertex 49.800000 1.000000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 0.000000 0.000000 50.800000
+      vertex 49.800000 1.000000 50.800000
+      vertex 1.000000 1.000000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 50.800000 0.000000 0.000000
+      vertex 0.000000 0.000000 0.000000
+      vertex 1.000000 1.000000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 50.800000 0.000000 0.000000
+      vertex 1.000000 1.000000 0.000000
+      vertex 49.800000 1.000000 0.000000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 50.800000 0.000000 0.000000
+      vertex 50.800000 50.800000 0.000000
+      vertex 50.800000 50.800000 50.800000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 50.800000 0.000000 0.000000
+      vertex 50.800000 50.800000 50.800000
+      vertex 50.800000 0.000000 50.800000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 49.800000 49.800000 0.000000
+      vertex 49.800000 1.000000 0.000000
+      vertex 49.800000 1.000000 50.800000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 49.800000 49.800000 0.000000
+      vertex 49.800000 1.000000 50.800000
+      vertex 49.800000 49.800000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 -0.000000 1.000000
+    outer loop
+      vertex 50.800000 0.000000 50.800000
+      vertex 50.800000 50.800000 50.800000
+      vertex 49.800000 49.800000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 50.800000 0.000000 50.800000
+      vertex 49.800000 49.800000 50.800000
+      vertex 49.800000 1.000000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 -0.000000 -1.000000
+    outer loop
+      vertex 50.800000 50.800000 0.000000
+      vertex 50.800000 0.000000 0.000000
+      vertex 49.800000 1.000000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 50.800000 50.800000 0.000000
+      vertex 49.800000 1.000000 0.000000
+      vertex 49.800000 49.800000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 0.000000
+    outer loop
+      vertex 50.800000 50.800000 0.000000
+      vertex 0.000000 50.800000 0.000000
+      vertex 0.000000 50.800000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 1.000000 -0.000000
+    outer loop
+      vertex 50.800000 50.800000 0.000000
+      vertex 0.000000 50.800000 50.800000
+      vertex 50.800000 50.800000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 1.000000 49.800000 0.000000
+      vertex 49.800000 49.800000 0.000000
+      vertex 49.800000 49.800000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 -1.000000 0.000000
+    outer loop
+      vertex 1.000000 49.800000 0.000000
+      vertex 49.800000 49.800000 50.800000
+      vertex 1.000000 49.800000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 50.800000 50.800000 50.800000
+      vertex 0.000000 50.800000 50.800000
+      vertex 1.000000 49.800000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 50.800000 50.800000 50.800000
+      vertex 1.000000 49.800000 50.800000
+      vertex 49.800000 49.800000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 0.000000 50.800000 0.000000
+      vertex 50.800000 50.800000 0.000000
+      vertex 49.800000 49.800000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 0.000000 50.800000 0.000000
+      vertex 49.800000 49.800000 0.000000
+      vertex 1.000000 49.800000 0.000000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 0.000000 50.800000 0.000000
+      vertex 0.000000 0.000000 0.000000
+      vertex 0.000000 0.000000 50.800000
+    endloop
+  endfacet
+  facet normal -1.000000 0.000000 0.000000
+    outer loop
+      vertex 0.000000 50.800000 0.000000
+      vertex 0.000000 0.000000 50.800000
+      vertex 0.000000 50.800000 50.800000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 1.000000 1.000000 0.000000
+      vertex 1.000000 49.800000 0.000000
+      vertex 1.000000 49.800000 50.800000
+    endloop
+  endfacet
+  facet normal 1.000000 0.000000 0.000000
+    outer loop
+      vertex 1.000000 1.000000 0.000000
+      vertex 1.000000 49.800000 50.800000
+      vertex 1.000000 1.000000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 0.000000 50.800000 50.800000
+      vertex 0.000000 0.000000 50.800000
+      vertex 1.000000 1.000000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 1.000000
+    outer loop
+      vertex 0.000000 50.800000 50.800000
+      vertex 1.000000 1.000000 50.800000
+      vertex 1.000000 49.800000 50.800000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 0.000000 0.000000 0.000000
+      vertex 0.000000 50.800000 0.000000
+      vertex 1.000000 49.800000 0.000000
+    endloop
+  endfacet
+  facet normal 0.000000 0.000000 -1.000000
+    outer loop
+      vertex 0.000000 0.000000 0.000000
+      vertex 1.000000 49.800000 0.000000
+      vertex 1.000000 1.000000 0.000000
+    endloop
+  endfacet
+endsolid ptfe_square_ring_2in

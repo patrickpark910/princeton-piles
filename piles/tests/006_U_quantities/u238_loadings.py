@@ -38,7 +38,7 @@ def pile_rows(heights, widths, lengths, cubes):
             ptfe_kg = ptfe_cm3 / 1000 * PTFE_DENSITY_KG_L
             ptfe_loading = u238_kg * 1e6 / ptfe_cm3
             rows.append([
-                f"{height:g}", f"{width:g}", f"{length:g}", str(count),
+                f"{width:g}", f"{height:g}", f"{length:g}", str(count),
                 f"{du_kg:.4f}", f"{u238_kg:.4f}", f"{ptfe_kg:.4f}",
                 f"{u238_kg * 1e6 / pile_cm3:.2f}", f"{ptfe_loading:.2f}",
                 f"{ptfe_loading * PTFE_TO_FLIBE:.2f}",
@@ -195,8 +195,8 @@ def main():
     table = render_table(column_groups, display_groups)
     print(f"\n{note}")
 
-    heights = [28, 29, 30]
-    widths = [24, 25, 26]
+    widths = [28, 29, 30]
+    heights = [24, 25, 26]
     lengths = [29, 30, 31]
     cubes = [9]
     pile_title = "Fertile loading with DU cubes"
@@ -208,7 +208,7 @@ def main():
         f'FLiBe loading equals PTFE loading × ({FLIBE_DENSITY_KG_L:.2f}/{PTFE_DENSITY_KG_L:.2f} × 100.02/98.88).'
     )
     pile_columns = (
-        ("Pile dimensions [cm]", ("Height", "Width", "Length")),
+        ("Pile dimensions [cm]", ("Width", "Height", "Length")),
         ("DU", ("Cubes",)),
         ("Mass [kg]", ("DU", "U-238", "PTFE")),
         ("U-238 loading", ("kg/m³(pile)", "kg/m³(PTFE)", "kg/m³(FLiBe)")),
