@@ -1,0 +1,84 @@
+{
+  "standoff_cm": 2,
+  "source_to_face_cm": 62.96,
+  "air_enclosure_lower_xyz_cm": [
+    -128.92000000000002,
+    -65.96000000000001,
+    -45.64
+  ],
+  "air_enclosure_upper_xyz_cm": [
+    118.0,
+    65.96000000000001,
+    60.38388195004393
+  ],
+  "width_cm": 25.4,
+  "height_cm": 25.4,
+  "depth_cm": 25.4,
+  "neutrons": 100000,
+  "cycles": 100,
+  "cross_sections": "/home/patri/openmc/data/endf-b8.1-hdf5/cross_sections.xml",
+  "temperature_K": 294,
+  "source_neutrons_per_s": 500000000,
+  "cube_count": 8,
+  "cube_edge_cm": 5.08,
+  "du_density_g_cm3": 18.9,
+  "u235_wt_percent": 0.2,
+  "cube_grid_shape_xyz": [
+    5,
+    5,
+    5
+  ],
+  "cube_centers_xyz_cm": [
+    [
+      7.62,
+      5.080000000000002,
+      -5.079999999999999
+    ],
+    [
+      17.78,
+      5.080000000000002,
+      -5.079999999999999
+    ],
+    [
+      7.62,
+      -5.079999999999999,
+      -5.079999999999999
+    ],
+    [
+      17.78,
+      -5.079999999999999,
+      -5.079999999999999
+    ],
+    [
+      7.62,
+      5.080000000000002,
+      5.080000000000002
+    ],
+    [
+      17.78,
+      5.080000000000002,
+      5.080000000000002
+    ],
+    [
+      7.62,
+      -5.079999999999999,
+      5.080000000000002
+    ],
+    [
+      17.78,
+      -5.079999999999999,
+      5.080000000000002
+    ]
+  ],
+  "border_width_cm": 0.0,
+  "border_height_cm": 0.0,
+  "border_depth_cm": 0.0,
+  "u238_kg": 19.782149029171197,
+  "pile_volume_liters": 16.387064,
+  "ptfe_liters": 15.338291903999998,
+  "ptfe_density_g_cm3": 2.2,
+  "ptfe_mass_kg": 33.7442421888,
+  "loading_kg_u238_per_m3_ptfe": 1289.7230769230769,
+  "flibe_reference_density_g_cm3": 1.95,
+  "loading_kg_u238_per_m3_flibe_equivalent": 1143.1636363636362
+}

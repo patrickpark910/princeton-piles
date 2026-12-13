@@ -50,16 +50,22 @@ def main():
                 print(f"Skipping {case_dir.name}: {exc}", file=sys.stderr)
     cases.sort(key=lambda case: (-case[1], case[0]))
 
+    best_rate_by_count = {}
+    for _, rate, _, _, _, _, count in cases:
+        best_rate_by_count[count] = max(rate, best_rate_by_count.get(count, 0.0))
+
     rows = []
     for rank, (name, rate, error, dimensions, borders, standoff, count) in enumerate(cases, start=1):
+        best_rate = best_rate_by_count[count]
+        percent_of_best = f"{rate / best_rate:.2%}" if best_rate > 0 else "—"
         href = f"../outputs/b03/{quote(name, safe='')}/reaction_rates.csv"
         rows.append(
-            f"      <tr><td>{rank}</td><td>{rate:,.8g}</td><td>{error:,.8g}</td>"
+            f"      <tr><td>{rank}</td><td>{rate:,.8g}</td><td>{percent_of_best}</td><td>{error:,.8g}</td>"
             f"<td>{borders}</td><td>{dimensions}</td><td>{count}</td><td>{standoff}</td>"
             f'<td><a href="{href}">{escape(name)}</a></td></tr>'
         )
     if not rows:
-        rows.append('      <tr><td colspan="8">No completed B03 cases found.</td></tr>')
+        rows.append('      <tr><td colspan="9">No completed B03 cases found.</td></tr>')
     table_rows = "\n".join(rows)
 
     REPORT.parent.mkdir(parents=True, exist_ok=True)
@@ -80,11 +86,13 @@ def main():
 </style>
 <h1>B03 U-238 fission ranking</h1>
 <p>{len(cases)} completed cases ranked by estimated U-238 fissions per second.
+   The percentage compares each rate with the highest rate for the same DU cube count.
    Borders are thicknesses per face. Borders and pile dimensions are shown as width × height × depth.</p>
 <div class="results">
   <table>
     <thead>
       <tr><th scope="col">Rank</th><th scope="col">U-238 fissions/s</th>
+          <th scope="col">% of best for DU count</th>
           <th scope="col">Standard error (fissions/s)</th><th scope="col">PTFE borders (cm)</th>
           <th scope="col">Pile dimensions (cm)</th><th scope="col">DU cubes</th>
           <th scope="col">Standoff (cm)</th><th scope="col">Case</th></tr>

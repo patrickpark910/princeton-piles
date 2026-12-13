@@ -27,9 +27,9 @@ export OMP_NUM_THREADS="$SLURM_CPUS_PER_TASK"
 
 du_count="$1"
 # All border values are in cm per face.
-widths=(1.0 1.5 2.0)
-heights=(1.0 1.5 2.0)
-depths=(1.0 1.5 2.0)
+widths=(0.0 1.0 1.5 2.0)
+heights=(0.0 1.0 1.5 2.0)
+depths=(0.0 1.0 1.5 2.0)
 for width in "${widths[@]}"; do
     for height in "${heights[@]}"; do
         for depth in "${depths[@]}"; do

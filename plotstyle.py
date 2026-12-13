@@ -26,7 +26,7 @@ class C:
 #     prop = fm.FontProperties(fname=font_path)
 #     plt.rcParams['font.family'] = prop.get_name()
 # except:
-font_path = Path(__file__).parent / "piles"/ "figures" / "arial.ttf"
+font_path = Path(__file__).resolve().parent / "piles" / "figures" / "fonts" / "arial.ttf"
 fm.fontManager.addfont(font_path)
 prop = fm.FontProperties(fname=font_path)
 plt.rcParams['font.family'] = prop.get_name()

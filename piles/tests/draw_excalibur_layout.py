@@ -29,7 +29,7 @@ PNG_DPI = 300
 # Landscape A4 in PDF points. The drawing coordinates increase down and right.
 PAGE_WIDTH = 842
 PAGE_HEIGHT = 595
-FONT_PATH = Path(__file__).with_name("figures") / "arial.ttf"
+FONT_PATH = Path(__file__).resolve().parents[1] / "figures" / "fonts" / "arial.ttf"
 INK = "#192b3b"
 MUTED = "#536678"
 GUIDE = "#8999a8"

@@ -348,8 +348,8 @@ def main():
                         help="PTFE thickness at each end along the beam (default: %(default)s cm).")
     parser.add_argument("-np", "--neutrons", type=positive_int, default=N_PARTICLES)
     parser.add_argument("-nc", "--cycles", type=positive_int, default=N_CYCLES)
-    parser.add_argument("--du-count", type=int, choices=range(1, 10), default=DU_COUNT,
-                        help="Number of 2-inch DU cubes (default: %(default)s).")
+    parser.add_argument("--du-count", type=int, nargs="+", choices=range(1, 10), default=(DU_COUNT,),
+                        help=f"One or more counts of 2-inch DU cubes (default: {DU_COUNT}).")
     parser.add_argument("--plot-only", action="store_true",
                         help="Generate both geometry slices for each case and skip neutron transport.")
     parser.add_argument("--output-dir", type=Path, default=DIR_OPENMC / "b03",
@@ -365,15 +365,19 @@ def main():
             parser.error(f"--{name}-cm values must be finite and at least {minimum:g} cm")
 
     output_dir = args.output_dir.resolve()
+    du_counts = tuple(dict.fromkeys(args.du_count))
     cases = []
-    for standoff, width, height in product(*(dict.fromkeys(values) for values in sweeps)):
+    geometry_sweeps = (dict.fromkeys(values) for values in sweeps)
+    for du_count, standoff, width, height in product(du_counts, *geometry_sweeps):
         try:
             result = run_case(
                 standoff, width, height, args.neutrons, args.cycles, output_dir,
-                args.du_count, args.border_depth_cm, plot_only=args.plot_only,
+                du_count, args.border_depth_cm, plot_only=args.plot_only,
             )
         except ValueError as exc:
-            parser.error(f"standoff {standoff:g}, width {width:g}, height {height:g} cm. {exc}")
+            parser.error(
+                f"{du_count} DU cubes, standoff {standoff:g}, width {width:g}, height {height:g} cm. {exc}"
+            )
         if result is not None:
             cases.append(result)
 
@@ -381,7 +385,9 @@ def main():
         return
 
     cases.sort(key=lambda case: -case["u238_fissions_per_s"])
-    ranking_prefix = "b03" if args.du_count == DU_COUNT else f"b03_du{args.du_count}"
+    ranking_prefix = "b03"
+    if du_counts != (DU_COUNT,):
+        ranking_prefix += "_du" + "-".join(str(count) for count in sorted(du_counts))
     if len(set(widths)) == 1:
         width = str(widths[0]).removesuffix(".0")
         ranking_prefix += f"_w{width}"
