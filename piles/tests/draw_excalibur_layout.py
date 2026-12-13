@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Edit the dimensions below, then run this script with Python and Pillow.
+"""Draw the Excalibur layout, or pass --apertures for the collimator comparison.
 
-Writes excalibur_pile_layout.png and excalibur_pile_layout.pdf in the working
-directory. Pillow renders the PNG. The PDF stores the same paths and text as
-vector graphics. The drawing uses the modeled shielding envelope.
+Writes PNG and PDF files in the working directory, using the stem
+excalibur_pile_layout or excalibur_apertures. The PDF stores paths and text
+as vector graphics. Both drawings use the modeled shielding envelope.
 """
 
+import argparse
 import math
 from pathlib import Path
 
@@ -24,6 +25,7 @@ PILE_WIDTH = 36.0
 PILE_HEIGHT = 30.0
 
 OUTPUT_STEM = Path("excalibur_pile_layout")
+APERTURE_STEM = Path("excalibur_apertures")
 PNG_DPI = 300
 
 # Landscape A4 in PDF points. The drawing coordinates increase down and right.
@@ -37,6 +39,13 @@ RULE = "#ccd6df"
 WHITE = "#ffffff"
 SHIELD = ("#f2f5f8", "#dee6ed", "#d2dde7")
 PILE = ("#e3eef7", "#c7def0", "#afcde5")
+TUBE_COLOR = "#126678"
+APERTURE_COLOR = "#a45115"
+
+# Internal geometry from 003_excalibur/excalibur.py.
+GEN_TILT_DEG = 10.0
+GEN_TARGET_Z = 12.561
+SLIT_ANGLE_DEG = 17.5
 
 
 def pdf_color(color):
@@ -46,7 +55,7 @@ def pdf_color(color):
 
 def write_vector_pdf(path, operators):
     """Write one page with a standard Helvetica font and a vector content stream."""
-    stream = "\n".join(operators).encode("ascii") + b"\n"
+    stream = "\n".join(operators).encode("cp1252") + b"\n"
     objects = [
         b"<< /Type /Catalog /Pages 2 0 R >>",
         b"<< /Type /Pages /Count 1 /Kids [3 0 R] >>",
@@ -73,9 +82,10 @@ def write_vector_pdf(path, operators):
 class Sheet:
     """Draw each primitive in Pillow and in PDF page coordinates."""
 
-    def __init__(self):
+    def __init__(self, *, transparent=False):
         self.pixel_scale = PNG_DPI / 72
-        self.image = Image.new("RGB", self.pixel((PAGE_WIDTH, PAGE_HEIGHT)), WHITE)
+        size = self.pixel((PAGE_WIDTH, PAGE_HEIGHT))
+        self.image = Image.new("RGBA", size) if transparent else Image.new("RGB", size, WHITE)
         self.draw = ImageDraw.Draw(self.image)
         self.fonts = {}
         self.operators = ["1 j"]
@@ -92,6 +102,10 @@ class Sheet:
                        width=max(1, round(width * self.pixel_scale)))
         self.operators.append(f"{pdf_color(color)} RG {width} w "
                               f"{self.pdf_point(start)} m {self.pdf_point(end)} l S")
+
+    def line_strip(self, points, color=INK, width=0.65):
+        for start, end in zip(points, points[1:]):
+            self.line(start, end, color, width)
 
     def polygon(self, points, fill, outline=None):
         pixels = [self.pixel(point) for point in points]
@@ -300,5 +314,128 @@ def make_drawing():
     return sheet
 
 
+def make_aperture_drawing():
+    sheet = Sheet(transparent=True)
+    sheet.text(28, 43, "Excalibur collimator apertures", size=25)
+    sheet.text(28, 63, "Dimetric view through the shielding envelope", size=10, color=MUTED)
+    sheet.line((28, 76), (814, 76), RULE)
+
+    azimuth = math.radians(58)
+    # Equal viewing-direction components along X and Z give equal foreshortening.
+    elevation = math.atan(math.sin(azimuth))
+
+    def project(point):
+        x, y, z = point
+        u = math.cos(azimuth) * x - math.sin(azimuth) * y
+        v = math.sin(elevation) * (math.sin(azimuth) * x + math.cos(azimuth) * y)
+        return u, v - math.cos(elevation) * z
+
+    front = EXCALIBUR_LENGTH / 2
+    left, right = -EXCALIBUR_WIDTH / 2, EXCALIBUR_WIDTH / 2
+    bottom, top = -EXCALIBUR_HEIGHT / 2, EXCALIBUR_HEIGHT / 2
+    footprint = ((-front, left), (front, left), (front, right), (-front, right))
+    floor = [(x, y, bottom) for x, y in footprint]
+    roof = [(x, y, top) for x, y in footprint]
+    projected_width = EXCALIBUR_LENGTH * math.cos(azimuth) + EXCALIBUR_WIDTH * math.sin(azimuth)
+    scale = 270 / projected_width
+    half_width = front * math.tan(math.radians(SLIT_ANGLE_DEG / 2))
+
+    for center_x, mode, height in ((222, "coll1", MOUTH_HEIGHT), (620, "coll2", 18.76)):
+        def page_point(point):
+            u, v = project(point)
+            return center_x + u * scale, 241 + v * scale
+
+        sheet.text(center_x - 135, 111, mode, size=16)
+        for level in (floor, roof):
+            corners = [page_point(point) for point in level]
+            sheet.line_strip(corners + corners[:1], GUIDE, 0.8)
+        for low, high in zip(floor, roof):
+            sheet.line(page_point(low), page_point(high), GUIDE, 0.8)
+
+        half_height = height / 2
+        for z in (-half_height, half_height):
+            triangle = [(0, 0, z), (front, -half_width, z), (front, half_width, z)]
+            sheet.line_strip([page_point(point) for point in triangle + triangle[:1]],
+                             APERTURE_COLOR, 1.0)
+        for x, y in ((0, 0), (front, -half_width), (front, half_width)):
+            sheet.line(page_point((x, y, -half_height)), page_point((x, y, half_height)),
+                       APERTURE_COLOR, 1.0)
+        centerline(sheet, page_point((0, 0, 0)), page_point((front, 0, 0)))
+        draw_generator_tube(sheet, page_point)
+
+        tx, ty = page_point((0, 0, 0))
+        sheet.polygon([(tx - 2.5, ty), (tx, ty - 2.5), (tx + 2.5, ty), (tx, ty + 2.5)], INK)
+        sheet.line((tx - 4, ty), (tx - 27, ty - 9), INK, 0.55)
+        sheet.text(tx - 30, ty - 7, "DT target", size=9, align="right")
+        mouth = page_point((front, 0, -half_height))
+        sheet.line(mouth, (mouth[0], 387), APERTURE_COLOR, 0.8)
+        sheet.text(mouth[0], 402, f"{2 * half_width:.2f} × {height:.2f} cm",
+                   size=12, align="center", color=APERTURE_COLOR)
+
+    sheet.line((28, 424), (814, 424), RULE)
+    draw_angle_details(sheet)
+    return sheet
+
+
+def draw_generator_tube(sheet, project):
+    tilt = math.radians(GEN_TILT_DEG)
+    sine, cosine = math.sin(tilt), math.cos(tilt)
+    # SS304 housing outside radius and cap positions along the tube axis.
+    radius = 5.080
+    ends = (1.8 - GEN_TARGET_Z, 64.29 - GEN_TARGET_Z)
+    rings = []
+    for offset in ends:
+        ring = []
+        for step in range(49):
+            angle = step * math.tau / 48
+            radial = radius * math.cos(angle)
+            ring.append(project((-offset * sine + radial * cosine,
+                                 radius * math.sin(angle), offset * cosine + radial * sine)))
+        rings.append(ring)
+    lower, upper = rings
+    start = project((-ends[0] * sine, 0, ends[0] * cosine))
+    end = project((-ends[1] * sine, 0, ends[1] * cosine))
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    offsets = [dx * (y - start[1]) - dy * (x - start[0]) for x, y in lower]
+    for index in (offsets.index(min(offsets)), offsets.index(max(offsets))):
+        sheet.line(lower[index], upper[index], TUBE_COLOR, 1.25)
+    for ring in rings:
+        sheet.line_strip(ring, TUBE_COLOR, 1.05)
+    centerline(sheet, start, end)
+
+
+def draw_angle_details(sheet):
+    sheet.text(28, 451, "DT generator tube · X–Z elevation", size=12, color=TUBE_COLOR)
+    gx, gy = 104, 556
+    tilt = math.radians(GEN_TILT_DEG)
+    centerline(sheet, (gx, gy), (gx, gy - 82))
+    sheet.line((gx, gy), (gx - 82 * math.sin(tilt), gy - 82 * math.cos(tilt)),
+               TUBE_COLOR, 1.4)
+    sheet.line_strip([(gx - 65 * math.sin(tilt * i / 12),
+                       gy - 65 * math.cos(tilt * i / 12)) for i in range(13)], TUBE_COLOR)
+    sheet.text(gx + 7, 482, "+Z", size=9, color=MUTED)
+    sheet.text(145, 510, f"{GEN_TILT_DEG:g}° from vertical toward -X", size=11, color=TUBE_COLOR)
+
+    sheet.text(445, 451, "Aperture opening · X–Y plan", size=12, color=APERTURE_COLOR)
+    ax, ay = 466, 517
+    half_angle = math.radians(SLIT_ANGLE_DEG / 2)
+    centerline(sheet, (ax, ay), (ax + 174, ay))
+    for sign in (-1, 1):
+        sheet.line((ax, ay), (ax + 159, ay + sign * 159 * math.tan(half_angle)),
+                   APERTURE_COLOR, 1.2)
+    sheet.line_strip([(ax + 125 * math.cos(half_angle * i / 12),
+                       ay + 125 * math.sin(half_angle * i / 12)) for i in range(-12, 13)],
+                     APERTURE_COLOR)
+    sheet.text(ax + 178, ay + 3, "+X", size=9, color=MUTED)
+    sheet.text(683, 511, f"{SLIT_ANGLE_DEG:g}° included angle", size=11, color=APERTURE_COLOR)
+    sheet.text(683, 528, f"±{SLIT_ANGLE_DEG / 2:g}° from beam axis", size=9, color=MUTED)
+
+
 if __name__ == "__main__":
-    make_drawing().save(OUTPUT_STEM)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--apertures", action="store_true", help="Draw the two aperture variants")
+    args = parser.parse_args()
+    if args.apertures:
+        make_aperture_drawing().save(APERTURE_STEM)
+    else:
+        make_drawing().save(OUTPUT_STEM)
