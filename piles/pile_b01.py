@@ -91,7 +91,7 @@ class PileB(Material, Geometry, Settings):
         room_lower, room_upper = (-self.room_boundary).bounding_box
         
         if np.any(lower < room_lower + 10) or np.any(upper > room_upper - 10):
-            raise ValueError("Fatal. The pile does not fit inside the concrete enclosure.")
+            raise ValueError("Fatal. The pile does not fit inside the air enclosure.")
         
         self.pile_cell.fill = self.build_lattice(lower, upper, pile_volume, count)
 

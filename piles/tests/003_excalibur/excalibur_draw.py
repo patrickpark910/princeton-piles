@@ -20,9 +20,9 @@ EXCALIBUR_HEIGHT = 81.28
 MOUTH_WIDTH = 18.77
 MOUTH_HEIGHT = 5.08
 STANDOFF = 6.0
-PILE_DEPTH = 18.5
-PILE_WIDTH = 36.0
-PILE_HEIGHT = 30.0
+PILE_DEPTH = 28.4
+PILE_WIDTH = 28.4
+PILE_HEIGHT = 28.4
 
 OUTPUT_STEM = Path("excalibur_pile_layout")
 APERTURE_STEM = Path("excalibur_apertures")
@@ -37,15 +37,25 @@ MUTED = "#536678"
 GUIDE = "#8999a8"
 RULE = "#ccd6df"
 WHITE = "#ffffff"
-SHIELD = ("#f2f5f8", "#dee6ed", "#d2dde7")
-PILE = ("#e3eef7", "#c7def0", "#afcde5")
+SHIELD = ("#e2d2f5", "#d1b7ee", "#c4a5e6")
+SHIELD_EDGE = "#a48ebd"
+STEEL = ("#c9cbd0", "#e5e6e9")
+STEEL_EDGE = "#838891"
+GENERATOR = ("#9dd4f3", "#c7e9fa")
+GENERATOR_EDGE = "#4985a5"
+PILE = ("#e9f0ee", "#d4e1dc", "#bfcfc8")
 TUBE_COLOR = "#126678"
 APERTURE_COLOR = "#a45115"
+APERTURE_FILL = "#f4cd9f"
 
 # Internal geometry from excalibur.py.
 GEN_TILT_DEG = 10.0
 GEN_TARGET_Z = 12.561
 SLIT_ANGLE_DEG = 17.5
+STEEL_RADIUS = 40.0
+STEEL_HALF_HEIGHT = 30.0
+GENERATOR_RADIUS = 5.080
+GENERATOR_ENDS = (1.8 - GEN_TARGET_Z, 64.29 - GEN_TARGET_Z)
 
 
 def pdf_color(color):
@@ -53,14 +63,17 @@ def pdf_color(color):
     return " ".join(f"{channel / 255:.5f}" for channel in rgb)
 
 
-def write_vector_pdf(path, operators):
+def write_vector_pdf(path, operators, opacities):
     """Write one page with a standard Helvetica font and a vector content stream."""
     stream = "\n".join(operators).encode("cp1252") + b"\n"
+    graphics_states = " ".join(f"/A{value} << /Type /ExtGState /ca {value / 100:.2f} >>"
+                               for value in sorted(opacities))
     objects = [
         b"<< /Type /Catalog /Pages 2 0 R >>",
         b"<< /Type /Pages /Count 1 /Kids [3 0 R] >>",
         (f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {PAGE_WIDTH} {PAGE_HEIGHT}] "
-         "/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>").encode("ascii"),
+         f"/Resources << /Font << /F1 4 0 R >> /ExtGState << {graphics_states} >> >> "
+         "/Contents 5 0 R >>").encode("ascii"),
         b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
         f"<< /Length {len(stream)} >>\nstream\n".encode("ascii") + stream + b"endstream",
     ]
@@ -82,13 +95,14 @@ def write_vector_pdf(path, operators):
 class Sheet:
     """Draw each primitive in Pillow and in PDF page coordinates."""
 
-    def __init__(self, *, transparent=False):
+    def __init__(self):
         self.pixel_scale = PNG_DPI / 72
         size = self.pixel((PAGE_WIDTH, PAGE_HEIGHT))
-        self.image = Image.new("RGBA", size) if transparent else Image.new("RGB", size, WHITE)
+        self.image = Image.new("RGB", size, WHITE)
         self.draw = ImageDraw.Draw(self.image)
         self.fonts = {}
-        self.operators = ["1 j"]
+        self.opacities = set()
+        self.operators = [f"1 j 1 1 1 rg 0 0 {PAGE_WIDTH} {PAGE_HEIGHT} re f"]
 
     def pixel(self, point):
         return tuple(round(coord * self.pixel_scale) for coord in point)
@@ -107,18 +121,53 @@ class Sheet:
         for start, end in zip(points, points[1:]):
             self.line(start, end, color, width)
 
-    def polygon(self, points, fill, outline=None):
-        pixels = [self.pixel(point) for point in points]
-        self.draw.polygon(pixels, fill=fill)
-        path = f"{self.pdf_point(points[0])} m "
-        path += " ".join(f"{self.pdf_point(point)} l" for point in points[1:])
-        if outline:
-            width = 1.0
-            self.draw.line(pixels + [pixels[0]], fill=outline,
-                           width=round(width * self.pixel_scale), joint="curve")
-            self.operators.append(f"{pdf_color(fill)} rg {pdf_color(outline)} RG {width} w {path} h B")
+    def pdf_polygon(self, points):
+        return f"{self.pdf_point(points[0])} m " + " ".join(
+            f"{self.pdf_point(point)} l" for point in points[1:]) + " h"
+
+    def polygon(self, points, fill, outline=None, *, opacity=100, hole=(), cutout=(), width=1.0):
+        rings = (points, hole) if hole else (points,)
+        pixel_rings = [[self.pixel(point) for point in ring] for ring in rings]
+        stroke_width = max(1, round(width * self.pixel_scale))
+        if hole or cutout or opacity < 100:
+            xs, ys = zip(*pixel_rings[0])
+            x0, y0 = min(xs) - stroke_width, min(ys) - stroke_width
+            x1, y1 = max(xs) + stroke_width + 1, max(ys) + stroke_width + 1
+            size = (x1 - x0, y1 - y0)
+            bounds = (x0, y0, x1, y1)
+            mask = Image.new("L", size)
+            mask_draw = ImageDraw.Draw(mask)
+            local_rings = [[(x - x0, y - y0) for x, y in ring] for ring in pixel_rings]
+            for ring, value in zip(local_rings, (round(255 * opacity / 100), 0)):
+                mask_draw.polygon(ring, fill=value)
+            if cutout:
+                local_cutout = [(x - x0, y - y0) for x, y in map(self.pixel, cutout)]
+                mask_draw.polygon(local_cutout, fill=0)
+            self.image.paste(fill, bounds, mask)
         else:
-            self.operators.append(f"{pdf_color(fill)} rg {path} h f")
+            self.draw.polygon(pixel_rings[0], fill=fill)
+
+        path = " ".join(self.pdf_polygon(ring) for ring in rings)
+        state = (f"0 0 {PAGE_WIDTH} {PAGE_HEIGHT} re {self.pdf_polygon(cutout)} W* n "
+                 if cutout else "")
+        if opacity < 100:
+            self.opacities.add(opacity)
+            state += f"/A{opacity} gs "
+        if outline:
+            if cutout:
+                stroke = Image.new("L", size)
+                stroke_draw = ImageDraw.Draw(stroke)
+                for ring in local_rings:
+                    stroke_draw.line(ring + ring[:1], fill=255, width=stroke_width, joint="curve")
+                stroke_draw.polygon(local_cutout, fill=0)
+                self.image.paste(outline, bounds, stroke)
+            else:
+                for ring in pixel_rings:
+                    self.draw.line(ring + ring[:1], fill=outline, width=stroke_width, joint="curve")
+            operation = f"{pdf_color(outline)} RG {width} w {path} B*"
+        else:
+            operation = f"{path} f*"
+        self.operators.append(f"q {state}{pdf_color(fill)} rg {operation} Q")
 
     def text(self, x, baseline, words, size=10, align="left", color=INK, knockout=False):
         if size not in self.fonts:
@@ -136,7 +185,7 @@ class Sheet:
 
     def save(self, stem):
         self.image.save(stem.with_suffix(".png"), dpi=(PNG_DPI, PNG_DPI))
-        write_vector_pdf(stem.with_suffix(".pdf"), self.operators)
+        write_vector_pdf(stem.with_suffix(".pdf"), self.operators, self.opacities)
 
 
 def validate_dimensions():
@@ -242,6 +291,20 @@ def mouth_detail(sheet):
     vertical_dimension(sheet, top, bottom, right + 16, right, f"{MOUTH_HEIGHT:g}")
 
 
+def box_faces(x0, x1, y0, y1, z0, z1):
+    floor = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)]
+    roof = [(x, y, z1) for x, y, _ in floor]
+    sides = [[floor[i - 1], floor[i], roof[i], roof[i - 1]] for i in range(4)]
+    return (floor, sides[0], sides[1]), (roof, sides[3], sides[2])
+
+
+def shield_faces():
+    half_length = EXCALIBUR_LENGTH / 2
+    half_width = EXCALIBUR_WIDTH / 2
+    half_height = EXCALIBUR_HEIGHT / 2
+    return box_faces(-half_length, half_length, -half_width, half_width, -half_height, half_height)
+
+
 def angled_view(sheet):
     azimuth, elevation = math.radians(12), math.radians(27)
     cos_azimuth, sin_azimuth = math.cos(azimuth), math.sin(azimuth)
@@ -253,18 +316,10 @@ def angled_view(sheet):
         toward_viewer = sin_azimuth * x + cos_azimuth * y
         return across, sin_elevation * toward_viewer - cos_elevation * z
 
-    def visible_faces(x0, x1, width, height):
-        y0, y1 = -width / 2, width / 2
-        z0, z1 = -height / 2, height / 2
-        return (
-            [(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)],
-            [(x0, y1, z1), (x1, y1, z1), (x1, y1, z0), (x0, y1, z0)],
-            [(x1, y0, z1), (x1, y1, z1), (x1, y1, z0), (x1, y0, z0)],
-        )
-
-    # The mouth is x=0. The viewer is above the layout on its +X, +Y side.
-    shield = visible_faces(-EXCALIBUR_LENGTH, 0, EXCALIBUR_WIDTH, EXCALIBUR_HEIGHT)
-    pile = visible_faces(STANDOFF, STANDOFF + PILE_DEPTH, PILE_WIDTH, PILE_HEIGHT)
+    front = EXCALIBUR_LENGTH / 2
+    _, shield = shield_faces()
+    _, pile = box_faces(front + STANDOFF, front + STANDOFF + PILE_DEPTH,
+                        -PILE_WIDTH / 2, PILE_WIDTH / 2, -PILE_HEIGHT / 2, PILE_HEIGHT / 2)
     projected = [project(point) for face in shield + pile for point in face]
     us, vs = zip(*projected)
     u_mid, v_mid = (min(us) + max(us)) / 2, (min(vs) + max(vs)) / 2
@@ -274,14 +329,19 @@ def angled_view(sheet):
         u, v = project(point)
         return 249 + (u - u_mid) * scale, 451 + (v - v_mid) * scale
 
-    for face, fill in zip(shield, SHIELD):
-        sheet.polygon([page_point(point) for point in face], fill, INK)
-    half_width, half_height = MOUTH_WIDTH / 2, MOUTH_HEIGHT / 2
-    mouth = [(0, -half_width, half_height), (0, half_width, half_height),
-             (0, half_width, -half_height), (0, -half_width, -half_height)]
-    sheet.polygon([page_point(point) for point in mouth], MUTED, INK)
+    draw_shield_assembly(sheet, page_point, MOUTH_HEIGHT)
     for face, fill in zip(pile, PILE):
-        sheet.polygon([page_point(point) for point in face], fill, INK)
+        sheet.polygon([page_point(point) for point in face], fill, MUTED, width=0.65)
+
+
+def material_key(sheet, x, y):
+    for offset, label, fill, edge in ((0, "Borated polyethylene", SHIELD[1], SHIELD_EDGE),
+                                      (122, "Steel", STEEL[0], STEEL_EDGE),
+                                      (173, "DT generator", GENERATOR[0], GENERATOR_EDGE)):
+        left = x + offset
+        sheet.polygon([(left, y - 7), (left + 9, y - 7), (left + 9, y), (left, y)],
+                      fill, edge, width=0.55)
+        sheet.text(left + 14, y, label, size=9)
 
 
 def make_drawing():
@@ -306,6 +366,7 @@ def make_drawing():
     sheet.text(28, 335, "Angled view", size=13)
     sheet.text(28, 349, "Axonometric", size=9, color=MUTED)
     angled_view(sheet)
+    material_key(sheet, 28, 553)
     sheet.text(486, 335, "Mouth detail", size=13)
     sheet.text(486, 349, "Y-Z at the mouth plane", size=9, color=MUTED)
     mouth_detail(sheet)
@@ -315,9 +376,11 @@ def make_drawing():
 
 
 def make_aperture_drawing():
-    sheet = Sheet(transparent=True)
+    validate_dimensions()
+    sheet = Sheet()
     sheet.text(28, 43, "Excalibur collimator apertures", size=25)
     sheet.text(28, 63, "Dimetric view through the shielding envelope", size=10, color=MUTED)
+    material_key(sheet, 568, 63)
     sheet.line((28, 76), (814, 76), RULE)
 
     azimuth = math.radians(58)
@@ -331,43 +394,24 @@ def make_aperture_drawing():
         return u, v - math.cos(elevation) * z
 
     front = EXCALIBUR_LENGTH / 2
-    left, right = -EXCALIBUR_WIDTH / 2, EXCALIBUR_WIDTH / 2
-    bottom, top = -EXCALIBUR_HEIGHT / 2, EXCALIBUR_HEIGHT / 2
-    footprint = ((-front, left), (front, left), (front, right), (-front, right))
-    floor = [(x, y, bottom) for x, y in footprint]
-    roof = [(x, y, top) for x, y in footprint]
     projected_width = EXCALIBUR_LENGTH * math.cos(azimuth) + EXCALIBUR_WIDTH * math.sin(azimuth)
     scale = 270 / projected_width
     half_width = front * math.tan(math.radians(SLIT_ANGLE_DEG / 2))
 
-    for center_x, mode, height in ((222, "coll1", MOUTH_HEIGHT), (620, "coll2", 18.76)):
+    slit_top_z = MOUTH_HEIGHT / 2
+    for center_x, mode, height in ((222, "coll1", MOUTH_HEIGHT), (620, "coll2", 8.00)):
         def page_point(point):
             u, v = project(point)
             return center_x + u * scale, 241 + v * scale
 
         sheet.text(center_x - 135, 111, mode, size=16)
-        for level in (floor, roof):
-            corners = [page_point(point) for point in level]
-            sheet.line_strip(corners + corners[:1], GUIDE, 0.8)
-        for low, high in zip(floor, roof):
-            sheet.line(page_point(low), page_point(high), GUIDE, 0.8)
-
-        half_height = height / 2
-        for z in (-half_height, half_height):
-            triangle = [(0, 0, z), (front, -half_width, z), (front, half_width, z)]
-            sheet.line_strip([page_point(point) for point in triangle + triangle[:1]],
-                             APERTURE_COLOR, 1.0)
-        for x, y in ((0, 0), (front, -half_width), (front, half_width)):
-            sheet.line(page_point((x, y, -half_height)), page_point((x, y, half_height)),
-                       APERTURE_COLOR, 1.0)
-        centerline(sheet, page_point((0, 0, 0)), page_point((front, 0, 0)))
-        draw_generator_tube(sheet, page_point)
-
+        draw_shield_assembly(sheet, page_point, height, show_tube_cutaway=True)
+        slit_bottom_z = slit_top_z - height
         tx, ty = page_point((0, 0, 0))
-        sheet.polygon([(tx - 2.5, ty), (tx, ty - 2.5), (tx + 2.5, ty), (tx, ty + 2.5)], INK)
-        sheet.line((tx - 4, ty), (tx - 27, ty - 9), INK, 0.55)
+        sheet.polygon([(tx - 1.6, ty), (tx, ty - 1.6), (tx + 1.6, ty), (tx, ty + 1.6)], INK)
+        sheet.line((tx - 2.5, ty - 0.8), (tx - 27, ty - 9), INK, 0.55)
         sheet.text(tx - 30, ty - 7, "DT target", size=9, align="right")
-        mouth = page_point((front, 0, -half_height))
+        mouth = page_point((front, 0, slit_bottom_z))
         sheet.line(mouth, (mouth[0], 387), APERTURE_COLOR, 0.8)
         sheet.text(mouth[0], 402, f"{2 * half_width:.2f} × {height:.2f} cm",
                    size=12, align="center", color=APERTURE_COLOR)
@@ -377,31 +421,78 @@ def make_aperture_drawing():
     return sheet
 
 
-def draw_generator_tube(sheet, project):
+def draw_cylinder(sheet, project, lower, upper, colors, edge, opacity, *, cap=True, cutout=()):
+    lower, upper = [project(point) for point in lower], [project(point) for point in upper]
+    dx, dy = upper[0][0] - lower[0][0], upper[0][1] - lower[0][1]
+    offsets = [dx * y - dy * x for x, y in upper]
+    first, last = sorted((offsets.index(min(offsets)), offsets.index(max(offsets))))
+    arcs = (list(range(first, last + 1)),
+            list(range(first, -1, -1)) + list(range(len(upper) - 1, last - 1, -1)))
+    # The arc toward the projected lower end borders the visible cylinder wall.
+    def depth(arc):
+        return sum(dx * upper[i][0] + dy * upper[i][1] for i in arc) / len(arc)
+
+    near, far = sorted(arcs, key=depth)
+    upper_edge = near if cap else far
+    wall = [lower[i] for i in near] + [upper[i] for i in reversed(upper_edge)]
+    sheet.polygon(wall, colors[0], edge, opacity=opacity, cutout=cutout, width=0.65)
+    if cap:
+        sheet.polygon(upper, colors[1], edge, opacity=opacity, width=0.65)
+
+
+def draw_shield_assembly(sheet, project, slit_height, *, show_tube_cutaway=False):
+    """Render the material envelopes and the aperture as a translucent assembly."""
+    rear_faces, front_faces = shield_faces()
+    for face in rear_faces:
+        sheet.polygon([project(point) for point in face], SHIELD[0], SHIELD_EDGE,
+                      opacity=13, width=0.55)
+
+    angles = [step * math.tau / 64 for step in range(64)]
+    steel_rim = [(STEEL_RADIUS * math.cos(angle), STEEL_RADIUS * math.sin(angle)) for angle in angles]
+    steel_bottom = [(x, y, -STEEL_HALF_HEIGHT) for x, y in steel_rim]
+    steel_top = [(x, y, STEEL_HALF_HEIGHT) for x, y in steel_rim]
+    draw_cylinder(sheet, project, steel_bottom, steel_top, STEEL, STEEL_EDGE, 77)
+
+    front = EXCALIBUR_LENGTH / 2
+    half_width = front * math.tan(math.radians(SLIT_ANGLE_DEG / 2))
+    top_z = MOUTH_HEIGHT / 2
+    bottom_z = top_z - slit_height
+    slit_floor, slit_roof = ([(0, 0, z), (front, -half_width, z), (front, half_width, z)]
+                            for z in (bottom_z, top_z))
+    mouth = [slit_floor[1], slit_floor[2], slit_roof[2], slit_roof[1]]
+    slit_side = [slit_floor[0], slit_floor[2], slit_roof[2], slit_roof[0]]
+    for face in (slit_roof, slit_side, mouth):
+        sheet.polygon([project(point) for point in face], APERTURE_FILL, APERTURE_COLOR,
+                      opacity=43, width=0.6)
+
     tilt = math.radians(GEN_TILT_DEG)
     sine, cosine = math.sin(tilt), math.cos(tilt)
-    # SS304 housing outside radius and cap positions along the tube axis.
-    radius = 5.080
-    ends = (1.8 - GEN_TARGET_Z, 64.29 - GEN_TARGET_Z)
-    rings = []
-    for offset in ends:
+    generator_rim = [(GENERATOR_RADIUS * math.cos(angle), GENERATOR_RADIUS * math.sin(angle))
+                     for angle in angles]
+    generator_rings = []
+    # Split the tilted housing where it crosses the roof so the exposed end
+    # can be drawn after the polyethylene.
+    for end in (GENERATOR_ENDS[0], None, GENERATOR_ENDS[1]):
         ring = []
-        for step in range(49):
-            angle = step * math.tau / 48
-            radial = radius * math.cos(angle)
-            ring.append(project((-offset * sine + radial * cosine,
-                                 radius * math.sin(angle), offset * cosine + radial * sine)))
-        rings.append(ring)
-    lower, upper = rings
-    start = project((-ends[0] * sine, 0, ends[0] * cosine))
-    end = project((-ends[1] * sine, 0, ends[1] * cosine))
-    dx, dy = end[0] - start[0], end[1] - start[1]
-    offsets = [dx * (y - start[1]) - dy * (x - start[0]) for x, y in lower]
-    for index in (offsets.index(min(offsets)), offsets.index(max(offsets))):
-        sheet.line(lower[index], upper[index], TUBE_COLOR, 1.25)
-    for ring in rings:
-        sheet.line_strip(ring, TUBE_COLOR, 1.05)
-    centerline(sheet, start, end)
+        for radial, y in generator_rim:
+            offset = (EXCALIBUR_HEIGHT / 2 - radial * sine) / cosine if end is None else end
+            ring.append((-offset * sine + radial * cosine, y, offset * cosine + radial * sine))
+        generator_rings.append(ring)
+    lower, at_roof, upper = generator_rings
+    tube_cutout = ()
+    if show_tube_cutaway:
+        # With the dimetric camera above the +X, +Y sides, these five points
+        # trace the silhouette of the roof, near wall and mouth of the opening.
+        tube_cutout = [project(point) for point in
+                       (slit_roof[0], slit_roof[1], *slit_floor[1:], slit_floor[0])]
+    draw_cylinder(sheet, project, lower, at_roof, GENERATOR, GENERATOR_EDGE, 88,
+                  cap=False, cutout=tube_cutout)
+
+    for face, fill in zip(front_faces[:2], SHIELD):
+        sheet.polygon([project(point) for point in face], fill, SHIELD_EDGE, opacity=31, width=0.7)
+    sheet.polygon([project(point) for point in front_faces[2]], SHIELD[2], SHIELD_EDGE,
+                  opacity=31, hole=[project(point) for point in mouth], width=0.7)
+    draw_cylinder(sheet, project, at_roof, upper, GENERATOR, GENERATOR_EDGE, 88)
 
 
 def draw_angle_details(sheet):

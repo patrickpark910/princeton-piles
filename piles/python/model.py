@@ -157,8 +157,7 @@ class Pile(Material, Geometry, Tally, Settings, Postprocess, ABC):
 
         if self.pile_code[0] == "b":
             colors.update({self.m_air: "lightyellow", self.m_steel: "slategray",
-                           self.m_bpoly: "mediumseagreen", self.m_ss304: "steelblue",
-                           self.m_concrete: "darkgray"})
+                           self.m_bpoly: "mediumseagreen", self.m_ss304: "steelblue"})
             for basis in ("xy", "xz"):
                 facility = openmc.SlicePlot()
                 facility.filename = f"excalibur_{basis}"

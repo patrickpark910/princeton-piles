@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excalibur and Pile B</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 100% system-ui, sans-serif;
+      color: #192b3b;
+      background: #fff;
+      --muted: #536678;
+      --rule: #dae2e9;
+      --accent: #4e427c;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1320px; margin: auto; padding: clamp(16px, 4vw, 52px); }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+    .view-controls { display: flex; flex-wrap: wrap; gap: 7px; }
+    h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 650; letter-spacing: -.045em; }
+    h2 { margin: 0; font-size: 1.05rem; font-weight: 650; }
+    button {
+      background: #fff; color: inherit; border: 1px solid var(--rule); border-radius: 6px;
+      padding: 8px 13px; min-height: 38px; font: inherit; font-size: .85rem; cursor: pointer;
+    }
+    button:hover { background: #f4f2f9; }
+    button[aria-pressed="true"] { background: #eee9f7; border-color: #a48ebd; color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(215px, 250px); gap: 26px; }
+    figure { margin: 0; min-width: 0; }
+    .viewport {
+      position: relative; border: 1px solid var(--rule); border-radius: 9px;
+      background: radial-gradient(circle, #e4e8ee 0.65px, #fff 0.85px) 0 0 / 18px 18px;
+    }
+    canvas {
+      display: block; width: 100%; height: clamp(365px, 55vw, 600px);
+      touch-action: none; cursor: grab; border-radius: inherit;
+    }
+    canvas:active { cursor: grabbing; }
+    .hint {
+      position: absolute; top: 14px; left: 15px; margin: 0; color: var(--muted);
+      font-size: .8rem; line-height: 1.4; pointer-events: none; background: #fff;
+    }
+    figcaption {
+      display: flex; flex-wrap: wrap; gap: 8px 19px; padding-top: 13px;
+      font-size: .8rem; color: var(--muted);
+    }
+    figcaption span { display: inline-flex; gap: 6px; align-items: center; }
+    figcaption i {
+      width: 11px; height: 11px; border-radius: 2px; border: 1px solid var(--edge);
+      background: var(--fill);
+    }
+    .legend-note { flex-basis: 100%; margin: 0; }
+    aside { border-left: 1px solid var(--rule); padding: 14px 0 0 22px; }
+    .field { margin-top: 22px; }
+    .field div { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; }
+    label { font-size: .9rem; }
+    h2 span { margin-left: 5px; font-size: .8rem; font-weight: 400; color: var(--muted); }
+    input[type="number"] {
+      width: 4.25rem; min-width: 0; padding: 5px 4px; background: #fff; color: inherit;
+      border: 1px solid var(--rule); border-radius: 4px; font: .82rem ui-monospace, monospace;
+    }
+    input[type="range"] { display: block; width: 100%; min-height: 28px; margin: 3px 0 0; accent-color: var(--accent); }
+    @media (max-width: 740px) {
+      .workspace { grid-template-columns: 1fr; gap: 21px; }
+      aside { border-left: 0; border-top: 1px solid var(--rule); padding: 16px 0 0; }
+      .fields {
+        display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto);
+        grid-auto-flow: column; gap: 0 20px;
+      }
+      .field { margin-top: 13px; }
+      canvas { height: clamp(305px, 64vw, 465px); }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Excalibur and Pile B</h1>
+    <div class="view-controls" role="group" aria-label="Model views">
+      <button type="button" id="side-view">Side view</button>
+      <button type="button" id="top-view">Top view</button>
+      <button type="button" id="reset-view">Reset view</button>
+      <button type="button" id="collimator" aria-label="Collimator coll1. Switch to coll2.">Collimator · coll1</button>
+      <button type="button" id="beam-envelope" aria-pressed="false">1 m beam envelope</button>
+    </div>
+  </header>
+  <div class="workspace">
+    <figure>
+      <div class="viewport">
+        <canvas id="view" tabindex="0" aria-label="Rotatable axonometric view of Excalibur and Pile B"
+                aria-describedby="view-help">A canvas-capable browser is required to display the layout.</canvas>
+        <p id="view-help" class="hint">Drag or use arrow keys to rotate. Scroll to zoom.</p>
+      </div>
+      <figcaption aria-label="Material legend">
+        <span style="--fill:#d1b7ee;--edge:#a48ebd"><i></i>Borated polyethylene</span>
+        <span style="--fill:#c9cbd0;--edge:#838891"><i></i>Steel</span>
+        <span style="--fill:#9dd4f3;--edge:#4985a5"><i></i>DT generator</span>
+        <span style="--fill:#f4cd9f;--edge:#a45115"><i></i>Aperture</span>
+        <span style="--fill:#d4e1dc;--edge:#708980"><i></i>Pile B</span>
+        <p class="legend-note">Beam envelope projected from the DT point source through the aperture mouth corners.</p>
+      </figcaption>
+    </figure>
+    <aside aria-labelledby="dimensions">
+      <h2 id="dimensions">Pile dimensions <span>cm</span></h2>
+      <div class="fields">
+        <div class="field">
+          <div>
+            <label for="standoff">Standoff</label>
+            <input id="standoff-value" aria-label="Exact standoff in centimeters"
+                   type="number" inputmode="decimal" min="0" max="100" step="any" value="2">
+          </div>
+          <input id="standoff" type="range" min="0" max="100" step="any" value="2">
+        </div>
+        <div class="field">
+          <div>
+            <label for="vertical-offset">Vertical offset</label>
+            <input id="vertical-offset-value" aria-label="Exact vertical offset in centimeters"
+                   type="number" inputmode="text" min="-25" max="25" step="any" value="0">
+          </div>
+          <input id="vertical-offset" type="range" min="-25" max="25" step="any" value="0">
+        </div>
+        <div class="field">
+          <div>
+            <label for="width">Width</label>
+            <input id="width-value" aria-label="Exact width in centimeters"
+                   type="number" inputmode="decimal" min="1" max="100" step="any" value="28.4">
+          </div>
+          <input id="width" type="range" min="1" max="100" step="any" value="28.4">
+        </div>
+        <div class="field">
+          <div>
+            <label for="height">Height</label>
+            <input id="height-value" aria-label="Exact height in centimeters"
+                   type="number" inputmode="decimal" min="1" max="100" step="any" value="28.4">
+          </div>
+          <input id="height" type="range" min="1" max="100" step="any" value="28.4">
+        </div>
+        <div class="field">
+          <div>
+            <label for="length">Length</label>
+            <input id="length-value" aria-label="Exact length in centimeters"
+                   type="number" inputmode="decimal" min="1" max="100" step="any" value="28.4">
+          </div>
+          <input id="length" type="range" min="1" max="100" step="any" value="28.4">
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+<script>
+  "use strict";
+
+  const canvas = document.getElementById("view");
+  const ctx = canvas.getContext("2d");
+  const sliders = [...document.querySelectorAll('input[type="range"]')];
+  const radians = degrees => degrees * Math.PI / 180;
+  const initialView = { azimuth: radians(12), elevation: radians(27), zoom: 1 };
+  const camera = { ...initialView };
+  const collimatorButton = document.getElementById("collimator");
+  const beamEnvelopeButton = document.getElementById("beam-envelope");
+  let collimator = "coll1";
+  let showBeamEnvelope = false;
+  let drag = null;
+  let frame = null;
+
+  // Dimensions in cm from excalibur_draw.py. The target is at the origin
+  // and the mouth faces +X. The pile remains centered in Y.
+  const halfLength = 121.92 / 2;
+  const halfWidth = 121.92 / 2;
+  const halfHeight = 81.28 / 2;
+  const beamEndX = halfLength + 100;
+  const beamEnvelopeColor = "#e59a50";
+  const slitHalfHeight = 5.08 / 2;
+  const slitHalfAngle = radians(17.5 / 2);
+  const slitHalfWidth = halfLength * Math.tan(slitHalfAngle);
+  const steelRadius = 40;
+  const angles = Array.from({ length: 64 }, (_, index) => index * Math.PI / 32);
+
+  function box(x0, x1, y0, y1, z0, z1) {
+    const corners = [
+      [x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0],
+      [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]
+    ];
+    return {
+      corners,
+      faces: [
+        { ids: [0, 1, 2, 3], axis: 2, sign: -1 },
+        { ids: [4, 5, 6, 7], axis: 2, sign: 1 },
+        { ids: [0, 4, 7, 3], axis: 0, sign: -1 },
+        { ids: [1, 2, 6, 5], axis: 0, sign: 1 },
+        { ids: [0, 1, 5, 4], axis: 1, sign: -1 },
+        { ids: [2, 3, 7, 6], axis: 1, sign: 1 }
+      ]
+    };
+  }
+
+  const shield = box(-halfLength, halfLength, -halfWidth, halfWidth, -halfHeight, halfHeight);
+  const slitFloor = [[0, 0, -slitHalfHeight], [halfLength, -slitHalfWidth, -slitHalfHeight],
+                     [halfLength, slitHalfWidth, -slitHalfHeight]];
+  const slitRoof = slitFloor.map(([x, y]) => [x, y, slitHalfHeight]);
+  const [slitBottom, lowLeft, lowRight] = slitFloor;
+  const [slitTop, highLeft, highRight] = slitRoof;
+
+  function aperture(mouthHeight) {
+    const mouthBottom = slitHalfHeight - mouthHeight;
+    if (mouthHeight === 5.08) {
+      const mouth = [lowLeft, lowRight, highRight, highLeft];
+      return {
+        mouth,
+        faces: [slitFloor, slitRoof, mouth, [slitBottom, lowLeft, highLeft, slitTop],
+                [slitBottom, lowRight, highRight, slitTop]]
+      };
+    }
+
+    // Coll2 deepens the opening beyond the steel cylinder, keeping the steel
+    // slit and the opening at the generator the same height as coll1.
+    const steelEdge = Array.from({ length: 17 }, (_, index) => {
+      const angle = slitHalfAngle * (index / 8 - 1);
+      return [steelRadius * Math.cos(angle), steelRadius * Math.sin(angle), -slitHalfHeight];
+    });
+    const lowerEdge = steelEdge.map(([x, y]) => [x, y, mouthBottom]);
+    const mouthLeft = [halfLength, -slitHalfWidth, mouthBottom];
+    const mouthRight = [halfLength, slitHalfWidth, mouthBottom];
+    const mouth = [mouthLeft, mouthRight, highRight, highLeft];
+    return {
+      mouth,
+      faces: [[slitBottom, ...steelEdge], [mouthLeft, mouthRight, ...lowerEdge.slice().reverse()],
+              [...steelEdge, ...lowerEdge.slice().reverse()], slitRoof, mouth,
+              [slitBottom, steelEdge[0], lowerEdge[0], mouthLeft, highLeft, slitTop],
+              [slitBottom, steelEdge.at(-1), lowerEdge.at(-1), mouthRight, highRight, slitTop]]
+    };
+  }
+
+  const apertures = { coll1: aperture(5.08), coll2: aperture(8) };
+  const steelBase = angles.map(angle => [steelRadius * Math.cos(angle), steelRadius * Math.sin(angle), -30]);
+  const steelTop = steelBase.map(([x, y]) => [x, y, 30]);
+  const tilt = radians(10);
+  const sinTilt = Math.sin(tilt);
+  const cosTilt = Math.cos(tilt);
+
+  function tubeRing(ringOffset) {
+    return angles.map(angle => {
+      const radial = 5.080 * Math.cos(angle);
+      // Without an axial offset, intersect the tilted tube with the shield roof.
+      const offset = ringOffset ?? (halfHeight - radial * sinTilt) / cosTilt;
+      return [-offset * sinTilt + radial * cosTilt, 5.080 * Math.sin(angle),
+              offset * cosTilt + radial * sinTilt];
+    });
+  }
+
+  const tubeBase = tubeRing(1.8 - 12.561);
+  const tubeRoof = tubeRing();
+  const tubeTop = tubeRing(64.29 - 12.561);
+
+  function dot(a, b) {
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  }
+
+  function trace(points) {
+    ctx.moveTo(...points[0]);
+    for (const point of points.slice(1)) ctx.lineTo(...point);
+    ctx.closePath();
+  }
+
+  function face(points, fill, edge, alpha, hole = null) {
+    ctx.beginPath();
+    trace(points);
+    if (hole) trace(hole);
+    ctx.fillStyle = fill;
+    ctx.globalAlpha = alpha;
+    ctx.fill("evenodd");
+    ctx.globalAlpha = 1;
+    ctx.strokeStyle = edge;
+    ctx.stroke();
+  }
+
+  function hull(points) {
+    const sorted = [...points].sort(([ax, ay], [bx, by]) => ax - bx || ay - by);
+    const cross = ([ax, ay], [bx, by], [cx, cy]) => (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+    function chain(sequence) {
+      const boundary = [];
+      for (const point of sequence) {
+        while (boundary.length > 1 && cross(boundary.at(-2), boundary.at(-1), point) <= 0) {
+          boundary.pop();
+        }
+        boundary.push(point);
+      }
+      return boundary.slice(0, -1);
+    }
+    return [...chain(sorted), ...chain(sorted.reverse())];
+  }
+
+  function tube(project, lower, upper, colors, edge, opacity, visibleCap) {
+    const bottom = lower.map(project);
+    const top = upper.map(project);
+    const silhouette = hull([...bottom, ...top]);
+    const xs = silhouette.map(([x]) => x);
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    const body = ctx.createLinearGradient(left, 0, right, 0);
+    body.addColorStop(0, colors[0]);
+    body.addColorStop(0.43, colors[1]);
+    body.addColorStop(1, colors[0]);
+    face(silhouette, body, edge, opacity);
+    if (visibleCap) face(visibleCap === "top" ? top : bottom, colors[1], edge, 0.73);
+  }
+
+  // Project the mouth corners outward along straight rays from the DT target.
+  function beamSection(mouth, x) {
+    return mouth.map(([, y, z]) => [x, y * x / halfLength, z * x / halfLength]);
+  }
+
+  function pileFootprint(section, dimensions) {
+    const [[x, left, bottom], , [, right, top]] = section;
+    const y0 = Math.max(left, -dimensions.width / 2);
+    const y1 = Math.min(right, dimensions.width / 2);
+    const offset = dimensions["vertical-offset"];
+    const z0 = Math.max(bottom, offset - dimensions.height / 2);
+    const z1 = Math.min(top, offset + dimensions.height / 2);
+    if (z1 <= z0) return [];
+    return [[x, y0, z0], [x, y1, z0], [x, y1, z1], [x, y0, z1]];
+  }
+
+  function drawBeamAngle(project, z, scale) {
+    // Draw the angle in X–Z at the far edge, looking back along the ray.
+    const angle = Math.atan2(z, beamEndX);
+    const length = Math.min(58 / scale, beamEndX - halfLength);
+    const point = project([beamEndX, 0, z]);
+    const upstream = (direction, distance) => project([
+      beamEndX - distance * Math.cos(direction), 0, z - distance * Math.sin(direction)
+    ]);
+    const normalEnd = upstream(0, length);
+    ctx.beginPath();
+    ctx.moveTo(...point);
+    ctx.lineTo(...normalEnd);
+    ctx.strokeStyle = beamEnvelopeColor;
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+
+    const rayEnd = upstream(angle, length);
+    if (Math.hypot(rayEnd[0] - normalEnd[0], rayEnd[1] - normalEnd[1]) > 0.75) {
+      ctx.beginPath();
+      const radius = length * 0.78;
+      ctx.moveTo(...upstream(0, radius));
+      for (let step = 1; step <= 8; step++) {
+        ctx.lineTo(...upstream(angle * step / 8, radius));
+      }
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    return { point, label: `${angle < 0 ? "−" : "+"}${(Math.abs(angle) * 180 / Math.PI).toFixed(2)}°` };
+  }
+
+  function drawBeamEnvelope(project, mouth, endSection, pileFaces, dimensions, viewWidth, scale) {
+    const source = project([0, 0, 0]);
+    const end = endSection.map(project);
+    ctx.save();
+    ctx.beginPath();
+    for (const corner of end) {
+      ctx.moveTo(...source);
+      ctx.lineTo(...corner);
+    }
+    trace(end);
+    for (const x of pileFaces) {
+      if (x > beamEndX) continue;
+      const footprint = pileFootprint(beamSection(mouth, x), dimensions);
+      if (footprint.length) trace(footprint.map(project));
+    }
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = "#fff5e8";
+    ctx.lineWidth = 3.2;
+    ctx.stroke();
+    ctx.strokeStyle = beamEnvelopeColor;
+    ctx.lineWidth = 1.7;
+    ctx.stroke();
+    ctx.fillStyle = "#a45115";
+    ctx.font = "600 11px system-ui";
+    ctx.textAlign = "center";
+    ctx.fillText("1 m", (end[0][0] + end[2][0]) / 2, Math.min(...end.map(([, y]) => y)) - 8);
+
+    ctx.setLineDash([]);
+    const upper = drawBeamAngle(project, endSection[2][2], scale);
+    const lower = drawBeamAngle(project, endSection[0][2], scale);
+    const labelX = upper.point[0] > viewWidth - 56 ? upper.point[0] - 9 : upper.point[0] + 9;
+    ctx.textAlign = labelX < upper.point[0] ? "right" : "left";
+    ctx.textBaseline = "middle";
+    const centerY = (upper.point[1] + lower.point[1]) / 2;
+    ctx.fillText(upper.label, labelX, Math.min(upper.point[1] - 5, centerY - 10));
+    ctx.fillText(lower.label, labelX, Math.max(lower.point[1] + 5, centerY + 10));
+    ctx.restore();
+  }
+
+  function draw() {
+    frame = null;
+    const { width, height } = canvas.getBoundingClientRect();
+    if (!width || !height) return;
+    const ratio = window.devicePixelRatio || 1;
+    const pixelWidth = Math.round(width * ratio);
+    const pixelHeight = Math.round(height * ratio);
+    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
+    }
+    ctx.setTransform(pixelWidth / width, 0, 0, pixelHeight / height, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    ctx.lineWidth = 1;
+    ctx.lineJoin = "round";
+
+    const dimensions = Object.fromEntries(sliders.map(input => [input.id, input.valueAsNumber]));
+    const pileStart = halfLength + dimensions.standoff;
+    const pileEnd = pileStart + dimensions.length;
+    const pileBottom = dimensions["vertical-offset"] - dimensions.height / 2;
+    const pileTop = dimensions["vertical-offset"] + dimensions.height / 2;
+    const pile = box(pileStart, pileEnd, -dimensions.width / 2, dimensions.width / 2, pileBottom, pileTop);
+    const { mouth, faces: slitFaces } = apertures[collimator];
+    const endSection = showBeamEnvelope ? beamSection(mouth, beamEndX) : [];
+
+    const sinAzimuth = Math.sin(camera.azimuth);
+    const cosAzimuth = Math.cos(camera.azimuth);
+    const sinElevation = Math.sin(camera.elevation);
+    const cosElevation = Math.cos(camera.elevation);
+    const right = [cosAzimuth, -sinAzimuth, 0];
+    const down = [sinElevation * sinAzimuth, sinElevation * cosAzimuth, -cosElevation];
+    const viewer = [cosElevation * sinAzimuth, cosElevation * cosAzimuth, sinElevation];
+    // Fit the scene around a fixed world-space pivot so its scale and center
+    // stay steady throughout an orbit, including when viewed from below.
+    const bounds = [...shield.corners, ...tubeTop, ...pile.corners, ...endSection];
+    const centerX = (Math.max(...bounds.map(([x]) => x)) - halfLength) / 2;
+    const centerZ = (Math.min(-halfHeight, pileBottom) + Math.max(halfHeight, pileTop)) / 2;
+    const radius = Math.max(...bounds.map(([x, y, z]) => Math.hypot(x - centerX, y, z - centerZ)));
+    const scale = camera.zoom * Math.min(width, height) * 0.88 / (2 * radius);
+    const screenCenter = [dot([centerX, 0, centerZ], right), dot([centerX, 0, centerZ], down)];
+    const project = point => [
+      width / 2 + (dot(point, right) - screenCenter[0]) * scale,
+      height / 2 + (dot(point, down) - screenCenter[1]) * scale
+    ];
+    function drawBox(shape, front, colors, edge, alpha, opening = false) {
+      for (const { ids, axis, sign } of shape.faces) {
+        if (Math.abs(viewer[axis]) < 1e-9) continue;
+        if ((viewer[axis] * sign > 0) !== front) continue;
+        const hole = opening && axis === 0 && sign === 1 ? mouth.map(project) : null;
+        face(ids.map(id => project(shape.corners[id])), colors[axis], edge, alpha, hole);
+      }
+    }
+
+    const drawPile = () => drawBox(pile, true, ["#bfcfc8", "#d4e1dc", "#e9f0ee"], "#708980", 0.95);
+    const fromTubeTop = dot([-sinTilt, 0, cosTilt], viewer) >= 0;
+    const drawExposedTube = () => tube(project, tubeRoof, tubeTop, ["#9dd4f3", "#c7e9fa"],
+                                       "#4985a5", 0.9, fromTubeTop ? "top" : null);
+
+    // The mouth plane separates the pile from all Excalibur surfaces.
+    if (viewer[0] < 0) drawPile();
+    if (viewer[2] < 0) drawExposedTube();
+    drawBox(shield, false, ["#e2d2f5", "#e2d2f5", "#e2d2f5"], "#b7a4cd", 0.13, true);
+    tube(project, steelBase, steelTop, ["#c9cbd0", "#e5e6e9"], "#838891", 0.8,
+         viewer[2] >= 0 ? "top" : "bottom");
+
+    for (const points of slitFaces) face(points.map(project), "#f4cd9f", "#a45115", 0.22);
+    // Keep the slit visible at the target as the viewer orbits the assembly.
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, width, height);
+    trace(hull([...slitFloor, ...slitRoof].map(project)));
+    ctx.clip("evenodd");
+    tube(project, tubeBase, tubeRoof, ["#9dd4f3", "#c7e9fa"], "#4985a5", 0.9,
+         fromTubeTop ? null : "bottom");
+    ctx.restore();
+
+    drawBox(shield, true, ["#c4a5e6", "#d1b7ee", "#e2d2f5"], "#a48ebd", 0.28, true);
+    if (viewer[2] >= 0) drawExposedTube();
+    if (viewer[0] >= 0) drawPile();
+
+    if (showBeamEnvelope) {
+      drawBeamEnvelope(project, mouth, endSection, [pileStart, pileEnd], dimensions, width, scale);
+    }
+
+    // Keep the orientation triad in screen space as the camera rotates.
+    const origin = [40, height - 38];
+    ctx.font = "600 11px system-ui";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    const axes = [
+      [[1, 0, 0], "X", "#99513d"],
+      [[0, 1, 0], "Y", "#377057"],
+      [[0, 0, 1], "Z", "#3a6691"]
+    ];
+    for (const [axis, name, color] of axes) {
+      const dx = 20 * dot(axis, right);
+      const dy = 20 * dot(axis, down);
+      if (Math.hypot(dx, dy) < 5) continue;
+      ctx.beginPath();
+      ctx.moveTo(...origin);
+      ctx.lineTo(origin[0] + dx, origin[1] + dy);
+      ctx.strokeStyle = color;
+      ctx.stroke();
+      const labelScale = 1 + 8 / Math.hypot(dx, dy);
+      ctx.fillStyle = color;
+      ctx.fillText(name, origin[0] + dx * labelScale, origin[1] + dy * labelScale);
+    }
+  }
+
+  function redraw() {
+    if (frame === null) frame = requestAnimationFrame(draw);
+  }
+
+  function rotate(horizontal, vertical) {
+    camera.azimuth = (camera.azimuth + horizontal) % (2 * Math.PI);
+    camera.elevation = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, camera.elevation + vertical));
+    redraw();
+  }
+
+  for (const slider of sliders) {
+    const number = document.getElementById(`${slider.id}-value`);
+    const min = Number(slider.min);
+    const max = Number(slider.max);
+
+    function setDimension(value) {
+      slider.valueAsNumber = value;
+      slider.setAttribute("aria-valuetext", `${value} cm`);
+      redraw();
+    }
+
+    slider.addEventListener("input", () => {
+      const value = Math.round(slider.valueAsNumber * 2) / 2;
+      number.valueAsNumber = value;
+      setDimension(value);
+    });
+    number.addEventListener("input", () => {
+      const value = number.valueAsNumber;
+      if (value >= min && value <= max) setDimension(value);
+    });
+
+    function commitNumber() {
+      const value = Number.isFinite(number.valueAsNumber)
+        ? Math.max(min, Math.min(max, number.valueAsNumber))
+        : slider.valueAsNumber;
+      number.valueAsNumber = value;
+      setDimension(value);
+    }
+
+    number.addEventListener("change", commitNumber);
+    number.addEventListener("blur", commitNumber);
+    setDimension(slider.valueAsNumber);
+  }
+
+  canvas.addEventListener("pointerdown", event => {
+    if (drag || event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    canvas.setPointerCapture(event.pointerId);
+  });
+
+  canvas.addEventListener("pointermove", event => {
+    if (drag?.id !== event.pointerId) return;
+    rotate((drag.x - event.clientX) * 0.008, (event.clientY - drag.y) * 0.008);
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+  });
+
+  canvas.addEventListener("lostpointercapture", event => {
+    if (drag?.id === event.pointerId) drag = null;
+  });
+
+  canvas.addEventListener("wheel", event => {
+    if (event.ctrlKey) return;
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? canvas.clientHeight : 1;
+    if (!event.deltaY) return;
+    event.preventDefault();
+    camera.zoom = Math.max(0.35, Math.min(4, camera.zoom * Math.exp(-event.deltaY * unit * 0.002)));
+    redraw();
+  }, { passive: false });
+
+  canvas.addEventListener("keydown", event => {
+    const step = radians(6);
+    const change = { ArrowLeft: [-step, 0], ArrowRight: [step, 0],
+                     ArrowUp: [0, step], ArrowDown: [0, -step] }[event.key];
+    if (!change) return;
+    event.preventDefault();
+    rotate(...change);
+  });
+
+  for (const [id, elevation] of [["side-view", 0], ["top-view", Math.PI / 2]]) {
+    document.getElementById(id).addEventListener("click", () => {
+      camera.azimuth = 0;
+      camera.elevation = elevation;
+      redraw();
+    });
+  }
+
+  collimatorButton.addEventListener("click", () => {
+    const previous = collimator;
+    collimator = previous === "coll1" ? "coll2" : "coll1";
+    collimatorButton.textContent = `Collimator · ${collimator}`;
+    collimatorButton.setAttribute("aria-label", `Collimator ${collimator}. Switch to ${previous}.`);
+    redraw();
+  });
+
+  beamEnvelopeButton.addEventListener("click", () => {
+    showBeamEnvelope = !showBeamEnvelope;
+    beamEnvelopeButton.setAttribute("aria-pressed", String(showBeamEnvelope));
+    redraw();
+  });
+
+  document.getElementById("reset-view").addEventListener("click", () => {
+    Object.assign(camera, initialView);
+    redraw();
+  });
+  new ResizeObserver(redraw).observe(canvas);
+  window.addEventListener("resize", redraw);
+</script>
+</body>
+</html>

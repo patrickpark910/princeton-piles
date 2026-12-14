@@ -79,7 +79,7 @@ class PileB02(Material, Geometry, Settings):
         lower, upper = self.pile_cell.region.bounding_box
         room_lower, room_upper = (-self.room_boundary).bounding_box
         if np.any(lower < room_lower + 10) or np.any(upper > room_upper - 10):
-            raise ValueError("The pile does not fit inside the concrete enclosure.")
+            raise ValueError("The pile does not fit inside the air enclosure.")
 
         shape, centers = cube_layout(lower, upper, du_count)
         half_edge = DU_EDGE_CM / 2

@@ -1,12 +1,13 @@
 """Plot empty-room neutron flux at candidate pile entrance faces.
 
-Reads the saved Test 003 statepoints without running OpenMC. Each section
-interpolates between the two neighboring X voxel centers. The transverse
-colors retain the original mesh cells, clipped at the face outline.
+Reads the largest completed Test 003 run for each collimator. Each section
+interpolates between the two neighboring X voxel centers. Colors show the
+transverse mesh and labels show the area-weighted mean over each active cube.
 """
 
 import argparse
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 import h5py
@@ -17,20 +18,49 @@ matplotlib.use("Agg")
 import matplotlib.patheffects as path_effects
 import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm
+from matplotlib.patches import Rectangle
+
+from excalibur_postprocess import E_FAST, MODES, largest_statepoint
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-sys.path.insert(0, str(SCRIPT_DIR.parents[2]))
-from piles.python.parameters import DT_SOURCE_RATE
-from piles.python.plot_depths import save
+sys.path.insert(0, str(SCRIPT_DIR.parents[1]))  # piles/
+from python.parameters import DT_SOURCE_RATE
+from python.plot_depths import INK, save
 
-MODES = ("coll1", "coll2")
 MOUTH_X_CM = 60.96
 STANDOFFS_CM = np.array([2, 5, 10, 15])
-FACE_WIDTH_CM = 30
-FACE_HEIGHTS_CM = (30, 15)
-FAST_THRESHOLD_EV = 10e6
+CUBE_EDGE_CM = 5.08
+PILE_Z_CENTER_CM = {"coll1": 0.0, "coll2": -2.5}
 FLUX_NORM = LogNorm(vmin=1e1, vmax=1e5)
-INK = "black"
+
+
+@dataclass(frozen=True)
+class PileFace:
+    width_cubes: int
+    height_cubes: int
+    width_border_cm: float
+    height_border_cm: float
+    label: str
+
+    @property
+    def cube_edges(self):
+        return tuple(
+            (np.arange(count + 1) - count / 2) * CUBE_EDGE_CM
+            for count in (self.width_cubes, self.height_cubes)
+        )
+
+    @property
+    def bounds(self):
+        return tuple(
+            (edges[0] - border, edges[-1] + border)
+            for edges, border in zip(self.cube_edges, (self.width_border_cm, self.height_border_cm))
+        )
+
+
+FACES = (
+    PileFace(5, 5, 1.0, 1.0, "5 × 5 × 5 cubes\n1 cm border on all faces"),
+    PileFace(5, 3, 1.0, 0.0, "5 × 3 cube face\n1 cm left and right borders"),
+)
 
 
 def read_face_flux(path, face_x_cm):
@@ -60,19 +90,14 @@ def read_face_flux(path, face_x_cm):
         x_centers = (x_edges[:-1] + x_edges[1:]) / 2
         if np.any((face_x_cm < x_centers[0]) | (face_x_cm > x_centers[-1])):
             raise ValueError(f"A face lies outside the X voxel centers in {path}")
-        if (y_edges[0] > -FACE_WIDTH_CM / 2 or y_edges[-1] < FACE_WIDTH_CM / 2
-                or z_edges[0] > -max(FACE_HEIGHTS_CM) / 2
-                or z_edges[-1] < max(FACE_HEIGHTS_CM) / 2):
-            raise ValueError(f"A face extends beyond the transverse mesh in {path}")
-
         right = np.clip(np.searchsorted(x_centers, face_x_cm), 1, nx - 1)
         left = right - 1
         fraction = (face_x_cm - x_centers[left]) / (x_centers[right] - x_centers[left])
         first_x, last_x = left.min(), right.max()
         energy_bins = int(filters[2]["n_bins"][()])
         energy_edges = filters[2]["bins"][()]
-        # Match the existing beam-axis plot by using the nearest saved group edge.
-        fast_start = int(np.abs(energy_edges[:-1] - FAST_THRESHOLD_EV).argmin())
+        # Use the same complete energy groups as the beam-axis plot.
+        fast_start = np.searchsorted(energy_edges[:-1], E_FAST)
         results = tally["results"]
         if results.shape != (nx * ny * nz * energy_bins, 1, 2):
             raise ValueError(f"Unexpected flux map dimensions in {path}")
@@ -101,38 +126,55 @@ def format_flux(value):
     return f"{mantissa}e{int(exponent)}"
 
 
-def face_mean_flux(y_edges, z_edges, plane, height):
-    """Weight each cell by its area inside the centered face."""
-    y_widths = np.diff(np.clip(y_edges, -FACE_WIDTH_CM / 2, FACE_WIDTH_CM / 2))
-    z_heights = np.diff(np.clip(z_edges, -height / 2, height / 2))
-    return np.average(plane, weights=np.outer(z_heights, y_widths))
+def overlap_fractions(mesh_edges, target_edges):
+    """Return the fraction of each target interval covered by each mesh cell."""
+    target_edges = np.asarray(target_edges)
+    left = np.maximum(mesh_edges[:-1], target_edges[:-1, None])
+    right = np.minimum(mesh_edges[1:], target_edges[1:, None])
+    return np.maximum(right - left, 0) / np.diff(target_edges)[:, None]
 
 
-def label_flux_samples(ax, y_edges, z_edges, plane, height):
-    """Mark a 3 × 3 grid at mesh cell centers inside the face."""
-    y_bins = np.searchsorted(y_edges, [-10, 0, 10], side="right") - 1
-    z_bins = np.searchsorted(z_edges, [-height / 3, 0, height / 3], side="right") - 1
-    y_centers = (y_edges[:-1] + y_edges[1:]) / 2
-    z_centers = (z_edges[:-1] + z_edges[1:]) / 2
-    for z_bin in z_bins:
-        for y_bin in y_bins:
-            y, z = y_centers[y_bin], z_centers[z_bin]
-            label = format_flux(plane[z_bin, y_bin])
-            ax.plot(y, z, "o", color=INK, markersize=1.8,
-                    markeredgecolor="white", markeredgewidth=0.3)
-            ax.annotate(
-                label, (y, z), xytext=(0, 3), textcoords="offset points",
-                ha="center", va="bottom", fontsize=4.7, color=INK,
-                path_effects=[path_effects.withStroke(linewidth=0.8, foreground="white")],
-            )
+def draw_cubes(ax, y_cubes, z_cubes, means):
+    """Overlay the active cube grid and its area-weighted flux labels."""
+    ax.vlines(y_cubes[1:-1], z_cubes[0], z_cubes[-1], color=INK, linewidth=0.45, alpha=0.65)
+    ax.hlines(z_cubes[1:-1], y_cubes[0], y_cubes[-1], color=INK, linewidth=0.45, alpha=0.65)
+    ax.add_patch(Rectangle(
+        (y_cubes[0], z_cubes[0]), np.ptp(y_cubes), np.ptp(z_cubes),
+        fill=False, edgecolor=INK, linewidth=0.75,
+    ))
+
+    y_centers = (y_cubes[:-1] + y_cubes[1:]) / 2
+    z_centers = (z_cubes[:-1] + z_cubes[1:]) / 2
+    for (iz, iy), value in np.ndenumerate(means):
+        ax.text(
+            y_centers[iy], z_centers[iz], format_flux(value),
+            ha="center", va="center", fontsize=6, color=INK,
+            path_effects=[path_effects.withStroke(linewidth=0.9, foreground="white")],
+        )
 
 
 def plot_faces(mode, y_edges, z_edges, flux, *, fast=False):
+    z_center_cm = PILE_Z_CENTER_CM[mode]
+    # Express the facility mesh in pile-centered coordinates so the same shift
+    # applies to the colors and to the cube and face area averages.
+    z_edges = z_edges - z_center_cm
+    if any(lower < edges[0] or upper > edges[-1]
+           for face in FACES
+           for (lower, upper), edges in zip(face.bounds, (y_edges, z_edges))):
+        raise ValueError(f"A {mode} face extends beyond the transverse mesh")
+
     fig, axes = plt.subplots(
-        len(FACE_HEIGHTS_CM), len(STANDOFFS_CM), figsize=(8.4, 4.4),
-        height_ratios=FACE_HEIGHTS_CM, layout="compressed",
+        len(FACES), len(STANDOFFS_CM), figsize=(8.4, 4.4),
+        height_ratios=[face.height_cubes * CUBE_EDGE_CM + 2 * face.height_border_cm for face in FACES],
+        layout="compressed",
     )
-    for row, height in enumerate(FACE_HEIGHTS_CM):
+    for row, face in enumerate(FACES):
+        y_bounds, z_bounds = face.bounds
+        y_cubes, z_cubes = face.cube_edges
+        y_cube_weights = overlap_fractions(y_edges, y_cubes)
+        z_cube_weights = overlap_fractions(z_edges, z_cubes)
+        y_face_weights = overlap_fractions(y_edges, y_bounds)[0]
+        z_face_weights = overlap_fractions(z_edges, z_bounds)[0]
         for column, standoff in enumerate(STANDOFFS_CM):
             ax = axes[row, column]
             plane = flux[column]
@@ -141,24 +183,27 @@ def plot_faces(mode, y_edges, z_edges, flux, *, fast=False):
                 rasterized=True,
             )
             ax.set(
-                xlim=(-FACE_WIDTH_CM / 2, FACE_WIDTH_CM / 2),
-                ylim=(-height / 2, height / 2),
+                xlim=y_bounds, ylim=z_bounds,
                 aspect="equal", xticks=[], yticks=[],
             )
-            label_flux_samples(ax, y_edges, z_edges, plane, height)
+            means = z_cube_weights @ plane @ y_cube_weights.T
+            draw_cubes(ax, y_cubes, z_cubes, means)
             for spine in ax.spines.values():
                 spine.set(color=INK, linewidth=0.75)
-            mean = face_mean_flux(y_edges, z_edges, plane, height)
+            mean = z_face_weights @ plane @ y_face_weights
             ax.set_xlabel(f"Face mean {format_flux(mean)} n/cm²/s", color=INK, fontsize=7)
             if row == 0:
                 ax.set_title(f"{standoff:g} cm standoff", color=INK)
             if column == 0:
-                ax.set_ylabel(f"{FACE_WIDTH_CM} × {height} cm", color=INK)
+                size = f"{y_bounds[1] - y_bounds[0]:.2f} × {z_bounds[1] - z_bounds[0]:.2f} cm"
+                ax.set_ylabel(f"{face.label}\n{size}", color=INK)
 
     title = f"{mode} · Neutron flux at the pile face in air"
     if fast:
-        title += f" (≥ {FAST_THRESHOLD_EV / 1e6:g} MeV)"
+        title += f" (≥ {E_FAST / 1e6:g} MeV)"
+    title += f" · Pile center at z = {z_center_cm:g} cm"
     fig.suptitle(title)
+    fig.supxlabel('Each cell label is the mean over one 2″ active cube face.', fontsize=8)
     exponent = int(np.floor(np.log10(DT_SOURCE_RATE)))
     rate = DT_SOURCE_RATE / 10**exponent
     fig.colorbar(
@@ -174,21 +219,21 @@ def main():
                         help="Directory for the PNG and PDF plots")
     args = parser.parse_args()
 
-    for mode in MODES:
-        path = SCRIPT_DIR / "outputs" / mode / "statepoint.100.h5"
-        if not path.is_file():
-            parser.error(f"Missing saved statepoint: {path}")
+    try:
+        statepoints = {mode: largest_statepoint(mode) for mode in MODES}
+    except FileNotFoundError as error:
+        parser.error(str(error))
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    for mode in MODES:
-        path = SCRIPT_DIR / "outputs" / mode / "statepoint.100.h5"
+    for mode, path in statepoints.items():
+        print(f"Using {path.relative_to(SCRIPT_DIR)}")
         y_edges, z_edges, total_flux, fast_flux = read_face_flux(
             path, MOUTH_X_CM + STANDOFFS_CM,
         )
         save(plot_faces(mode, y_edges, z_edges, total_flux),
-             args.output_dir / f"{mode}_face_flux")
+             args.output_dir / f"fig_face_flux_{mode}")
         save(plot_faces(mode, y_edges, z_edges, fast_flux, fast=True),
-             args.output_dir / f"{mode}_face_flux_10MeV")
+             args.output_dir / f"fig_face_flux_10MeV_{mode}")
 
 
 if __name__ == "__main__":

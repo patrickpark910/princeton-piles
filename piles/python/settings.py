@@ -16,18 +16,19 @@ from python.parameters import *
 
 class Settings:
     
-    def build_settings(self):
+    def build_settings(self, *, source=None):
 
         self.settings = openmc.Settings()
 
         if self.pile_code[0] == "b":
-            # energy = openmc.stats.fusion_neutron_spectrum(DT_ION_EV, "DT")
-            energy=openmc.stats.Discrete([14.07e6], [1.0])
-
-            self.settings.source = openmc.IndependentSource(
-                particle="neutron",
-                space=openmc.stats.Point((-self.target_dist, 0.0, 0.0)),
-                angle=openmc.stats.Isotropic(), energy=energy)
+            if source is None:
+                source = openmc.IndependentSource(
+                    particle="neutron",
+                    space=openmc.stats.Point((-self.target_dist, 0.0, 0.0)),
+                    angle=openmc.stats.Isotropic(),
+                    energy=openmc.stats.Discrete([14.07e6], [1.0]),
+                )
+            self.settings.source = source
             
             self.settings.temperature = {"default": 294}
             

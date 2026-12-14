@@ -12,6 +12,7 @@ import numpy as np
 import openmc
 from PIL import Image
 
+from python.excalibur import excalibur_source
 from python.geometries import Geometry
 from python.materials import Material
 from python.parameters import DIR_OPENMC, DT_SOURCE_RATE, N_CYCLES, N_PARTICLES
@@ -50,7 +51,7 @@ class PileB03(Material, Geometry, Settings):
         self.m_du.add_nuclide("U238", U238_WEIGHT_FRACTION, "wo")
 
         self.materials = openmc.Materials([self.m_breeder, self.m_du])
-        self._build_excalibur_materials(include_concrete=False)
+        self._build_excalibur_materials()
 
     def build(self, standoff_cm, width_cm, height_cm, neutrons, cycles,
               du_count=DU_COUNT, border_depth_cm=DEFAULT_BORDER_CM):
@@ -84,7 +85,7 @@ class PileB03(Material, Geometry, Settings):
         )
         self.pile_cell = openmc.Cell(name="Pile B03", region=-boundary)
         self.environment_cells = {}
-        self._build_excalibur_geometry(air_only=True)
+        self._build_excalibur_geometry()
         lower, upper = self.pile_cell.region.bounding_box
         room_lower, room_upper = (-self.room_boundary).bounding_box
         if np.any(lower <= room_lower) or np.any(upper >= room_upper):
@@ -105,7 +106,7 @@ class PileB03(Material, Geometry, Settings):
         self.pile_cell.fill = openmc.Universe(cells=[*cubes, ptfe])
         geometry = openmc.Geometry([self.pile_cell, *self.environment_cells.values()])
 
-        self.build_settings()
+        self.build_settings(source=excalibur_source((-self.target_dist, 0.0, 0.0)))
         fission = openmc.Tally(name=FISSION_TALLY)
         fission.filters = [openmc.MaterialFilter(self.m_du), openmc.ParticleFilter(["neutron"])]
         fission.nuclides = ["U238"]
