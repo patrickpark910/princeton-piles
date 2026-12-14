@@ -30,7 +30,7 @@ from python.plot_depths import INK, save
 MOUTH_X_CM = 60.96
 STANDOFFS_CM = np.array([2, 5, 10, 15])
 CUBE_EDGE_CM = 5.08
-PILE_Z_CENTER_CM = {"coll1": 0.0, "coll2": -2.5}
+PILE_Z_CENTER_CM = {"coll1": 0.0, "coll2": -1.46}
 FLUX_NORM = LogNorm(vmin=1e1, vmax=1e5)
 
 
