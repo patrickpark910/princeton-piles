@@ -3,6 +3,7 @@
 Reads the largest completed Test 003 run for each collimator. Each section
 interpolates between the two neighboring X voxel centers. Colors show the
 transverse mesh and labels show the area-weighted mean over each active cube.
+Saves separate collimator figures and a stacked comparison for each flux range.
 """
 
 import argparse
@@ -28,7 +29,7 @@ from python.parameters import DT_SOURCE_RATE
 from python.plot_depths import INK, save
 
 MOUTH_X_CM = 60.96
-STANDOFFS_CM = np.array([2, 5, 10, 15])
+STANDOFFS_CM = np.array([2, 10, 20, 30, 40, 50])
 CUBE_EDGE_CM = 5.08
 PILE_Z_CENTER_CM = {"coll1": 0.0, "coll2": -1.46}
 FLUX_NORM = LogNorm(vmin=1e1, vmax=1e5)
@@ -58,8 +59,8 @@ class PileFace:
 
 
 FACES = (
-    PileFace(5, 5, 1.0, 1.0, "5 × 5 × 5 cubes\n1 cm border on all faces"),
-    PileFace(5, 3, 1.0, 0.0, "5 × 3 cube face\n1 cm left and right borders"),
+    PileFace(5, 5, 2.0, 2.0, "5 × 5 × 5 cubes\n2 cm border on all sides"),
+    PileFace(5, 3, 2.0, 2.0, "5 × 3 cube face\n2 cm border on all sides"),
 )
 
 
@@ -153,7 +154,7 @@ def draw_cubes(ax, y_cubes, z_cubes, means):
         )
 
 
-def plot_faces(mode, y_edges, z_edges, flux, *, fast=False):
+def plot_faces(fig, mode, y_edges, z_edges, flux, *, fast=False):
     z_center_cm = PILE_Z_CENTER_CM[mode]
     # Express the facility mesh in pile-centered coordinates so the same shift
     # applies to the colors and to the cube and face area averages.
@@ -163,10 +164,9 @@ def plot_faces(mode, y_edges, z_edges, flux, *, fast=False):
            for (lower, upper), edges in zip(face.bounds, (y_edges, z_edges))):
         raise ValueError(f"A {mode} face extends beyond the transverse mesh")
 
-    fig, axes = plt.subplots(
-        len(FACES), len(STANDOFFS_CM), figsize=(8.4, 4.4),
+    axes = fig.subplots(
+        len(FACES), len(STANDOFFS_CM),
         height_ratios=[face.height_cubes * CUBE_EDGE_CM + 2 * face.height_border_cm for face in FACES],
-        layout="compressed",
     )
     for row, face in enumerate(FACES):
         y_bounds, z_bounds = face.bounds
@@ -204,13 +204,17 @@ def plot_faces(mode, y_edges, z_edges, flux, *, fast=False):
     title += f" · Pile center at z = {z_center_cm:g} cm"
     fig.suptitle(title)
     fig.supxlabel('Each cell label is the mean over one 2″ active cube face.', fontsize=8)
+    return colors, axes
+
+
+def add_flux_scale(fig, colors, **placement):
     exponent = int(np.floor(np.log10(DT_SOURCE_RATE)))
     rate = DT_SOURCE_RATE / 10**exponent
     fig.colorbar(
-        colors, ax=axes, extend="both",
+        colors, extend="both",
         label=rf"Neutron flux [n/cm²/s] at {rate:g}×10$^{{{exponent}}}$ n/s",
+        **placement,
     )
-    return fig
 
 
 def main():
@@ -225,15 +229,28 @@ def main():
         parser.error(str(error))
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    face_flux = {}
     for mode, path in statepoints.items():
         print(f"Using {path.relative_to(SCRIPT_DIR)}")
-        y_edges, z_edges, total_flux, fast_flux = read_face_flux(
-            path, MOUTH_X_CM + STANDOFFS_CM,
-        )
-        save(plot_faces(mode, y_edges, z_edges, total_flux),
-             args.output_dir / f"fig_face_flux_{mode}")
-        save(plot_faces(mode, y_edges, z_edges, fast_flux, fast=True),
-             args.output_dir / f"fig_face_flux_10MeV_{mode}")
+        face_flux[mode] = read_face_flux(path, MOUTH_X_CM + STANDOFFS_CM)
+
+    width, height = 2 * len(STANDOFFS_CM) + 0.4, 4.4
+    for fast, stem in ((False, "fig_face_flux"), (True, "fig_face_flux_10MeV")):
+        combined = plt.figure(figsize=(width + 0.65, height * len(face_flux)), layout="constrained")
+        grid = combined.add_gridspec(len(face_flux), 2, width_ratios=(1, 0.02))
+        for row, (mode, (y_edges, z_edges, total_flux, fast_flux)) in enumerate(face_flux.items()):
+            flux = fast_flux if fast else total_flux
+            fig = plt.figure(figsize=(width, height), layout="compressed")
+            colors, axes = plot_faces(fig, mode, y_edges, z_edges, flux, fast=fast)
+            add_flux_scale(fig, colors, ax=axes)
+            save(fig, args.output_dir / f"{stem}_{mode}")
+            section = combined.add_subfigure(grid[row, 0])
+            combined_colors, _ = plot_faces(section, mode, y_edges, z_edges, flux, fast=fast)
+        scale_slot = combined.add_subplot(grid[:, 1])
+        scale_slot.set_axis_off()
+        scale = scale_slot.inset_axes((0, 0.225, 1, 0.55))
+        add_flux_scale(combined, combined_colors, cax=scale)
+        save(combined, args.output_dir / f"{stem}_{'_'.join(face_flux)}")
 
 
 if __name__ == "__main__":
