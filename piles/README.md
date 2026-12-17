@@ -272,3 +272,50 @@ After regenerating the C02–C04 spectra and analysis tables, refresh the HTML
 from the repository root with `.venv/bin/python piles/visualize_pileC.py`.
 Use `--case-dir` and `--output` to save another case separately. This command
 only reads saved results and writes HTML.
+
+### C05 neutron flux maps
+
+C05 reuses the C02 source, collimator 2, 10 cm gap and 30.48 cm PTFE pile
+with DU layout 9a. It runs independently of the gamma calculations and
+requires no depletion chain. Use the OpenMC 0.16.0 Python package and matching
+executable with the C02 cross-section library (`OPENMC_CROSS_SECTIONS`).
+The shared biased source uses features missing in 0.15.2.
+
+From `piles/`, choose the appropriate command.
+
+```sh
+python pileC05.py --export-only   # Inspect XML and JSON without transport
+python pileC05.py                 # Run locally and analyze
+sbatch batch_pileC05.sh           # Cluster alternative to the local run
+python pileC05.py --analyze-only  # Regenerate arrays and plots from saved results
+```
+
+The default case is the same as C02, with all C05 files isolated under
+`outputs/c/ptfe_294K_coll2_du9a_s10cm_p2.54cm_1e5x100/c05/`.
+Pass `--case-dir DIR` to use `DIR/c05/`. Existing statepoints block a new
+run or export in that directory. The pilot uses 100 batches of 100,000
+source neutrons and writes only the final statepoint to limit disk usage.
+
+The 51 × 51 × 51 mesh spans x = −10 to 40.48 cm and y,z = ±25.24 cm.
+This gives a pitch of 50.48/51 ≈ 0.990 cm, with the collimator mouth at
+the upstream edge. Each voxel averages over all materials it intersects.
+Both tallies use neutron track length. Each mean and standard error is
+multiplied by 5 × 10⁸ source neutrons/s and divided by voxel volume.
+
+- `flux.npz` stores `flux` and `flux_std_err` in (x,y,z) order and
+  `spectrum` and `spectrum_std_err` in (x,y,z,energy) order, all in n/cm²/s.
+  Coordinates are `x_edges_cm`, `y_edges_cm`, `z_edges_cm`, and `energy_edges_eV`.
+  Spectra are integrated per bin. The 100 log bins from 10⁻⁵ eV to 20 MeV
+  are split at group edges and around the D–T peak, with guard bins at both
+  ends. Analysis checks the bin sum against the independent total tally.
+- `total.png`, `relative_error.png`, `thermal.png`, `epithermal.png`,
+  `fast.png`, and `high.png` show central XY, XZ, YZ slices and a YZ slice
+  through the first DU layer. Group boundaries are 0.625 eV, 100 keV and
+  13 MeV. Energy alone does not identify neutron origin. Relative errors
+  use the total tally's own standard error. Blank error pixels have zero flux.
+- `beam_axis.png` shows the axial profile and five spectra per unit lethargy
+  (bin flux divided by Δln E, excluding guard bins). Check the bin errors
+  in the archive before interpreting sparse spectra.
+
+Run `python tests/010_pile_c_flux/test_c_flux.py` for XML and synthetic
+analysis checks without transport.
