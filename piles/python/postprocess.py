@@ -118,15 +118,7 @@ class Postprocess:
 
     def save_prompt_spectrum(self, sp):
         """Prompt photons born per second in each energy bin, by target nuclide."""
-        tally   = sp.get_tally(name="prompt gamma production")
-        edges   = tally.find_filter(openmc.ParticleProductionFilter).energies
-        targets = tally.nuclides
-        means   = tally.mean.reshape(len(edges) - 1, len(targets)) * DT_SOURCE_RATE
-        errors  = tally.std_dev.reshape(means.shape) * DT_SOURCE_RATE
-
-        output = self.path / "prompt.csv"
-        save_spectrum(output, targets, means, errors, edges)
-        print(f"{C.Y}Comment.{C.X} Prompt gamma spectrum saved to: {output}")
+        write_prompt(sp, self.path / "prompt.csv")
 
 
     def save_passive_spectrum(self):
@@ -156,11 +148,30 @@ class Postprocess:
         atoms = per_original * fertile_atoms / per_original[self.fertile_isotope]
 
         chain    = Chain.from_xml(CHAIN_FILE)
-        emitters = [n for n in atoms.index if atoms[n] > 0. and n in chain and 'photon' in chain[n].sources]
-        values   = np.column_stack([atoms[n] * bin_spectrum(chain[n].sources['photon'], GAMMA_EDGES)
-                                    for n in emitters])
-
         self.path.mkdir(parents=True, exist_ok=True)
         output = self.path / "passive.csv"
-        save_spectrum(output, emitters, values, np.full(values.shape, np.nan), GAMMA_EDGES)
+        write_passive(output, chain, atoms, GAMMA_EDGES)
         print(f"{C.Y}Comment.{C.X} Passive gamma spectrum at {A04_AGE_DAYS:g} days saved to: {output}")
+
+
+def write_prompt(sp, output, target_origins=None):
+    """Export target-labelled prompt photon production, optionally tagged by material."""
+    tally   = sp.get_tally(name="prompt gamma production")
+    edges   = tally.find_filter(openmc.ParticleProductionFilter).energies
+    targets = tally.nuclides
+    means   = tally.mean.reshape(len(edges) - 1, len(targets)) * DT_SOURCE_RATE
+    errors  = tally.std_dev.reshape(means.shape) * DT_SOURCE_RATE
+
+    origins = [target_origins[n] for n in targets] if target_origins else None
+    save_spectrum(output, targets, means, errors, edges, origins=origins)
+    print(f"{C.Y}Comment.{C.X} Prompt gamma spectrum saved to: {output}")
+
+
+def write_passive(output, chain, atoms, edges, origin=None):
+    """Convert an inventory of atoms keyed by nuclide to a photon emission spectrum."""
+    emitters = [n for n in atoms.keys() if atoms[n] > 0. and n in chain and 'photon' in chain[n].sources]
+    values   = np.column_stack([atoms[n] * bin_spectrum(chain[n].sources['photon'], edges)
+                                for n in emitters])
+
+    origins = [origin] * len(emitters) if origin else None
+    save_spectrum(output, emitters, values, np.full(values.shape, np.nan), edges, origins=origins)

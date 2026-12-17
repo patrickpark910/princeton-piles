@@ -25,6 +25,12 @@ B01     Varied z
 C       Excalibur with P383 generator in air (5e8 n/s)
         9x 2" DU cubes in square lattice
         Fixed source calculation
-        Pile 29.4 x 29.4 x 29.4 cm
 
+C01     -- neutron benchmark, 29.4 cm edge with 2 cm PTFE plates
 
+C02     -- 9a, coll2, 10 cm gap, 30.48 cm edge with 1-inch PTFE plates
+           C01 tallies, U-235 fission, prompt photons and activation inputs
+
+C03     -- delayed photons from C02 after 1 hr irradiation, 0 s to 48 hr
+
+C04     -- passive DU photons with short-lived daughters in equilibrium

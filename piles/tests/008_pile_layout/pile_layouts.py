@@ -1,5 +1,4 @@
 import re
-from io import BytesIO
 from math import atan2, cos, degrees, dist, radians, sin
 from pathlib import Path
 from statistics import mean
@@ -7,7 +6,7 @@ from statistics import mean
 import matplotlib.pyplot as plt
 from matplotlib.colors import to_rgba
 from matplotlib.patches import Polygon
-from PIL import Image, ImageChops
+from matplotlib import font_manager
 
 # Pile dimensions [cm] in beam depth, width, and height order.
 depth, width, height = 25.4, 25.4, 25.4, 
@@ -28,21 +27,25 @@ def read_layouts(path):
     layouts = {}
     for block in re.split(r"\n\s*\n", path.read_text().strip()):
         label, matrix = block.split("=", 1)
-        count = int(label)
+        label = label.strip()
+        match = re.fullmatch(r"([0-9]+)[A-Za-z]*", label)
+        if not match:
+            raise ValueError(f"Invalid layout label: {label!r}")
+        count = int(match.group(1))
         layers = [
             [row.split() for row in layer.strip().splitlines()]
             for layer in re.findall(r"\[([^\[\]]+)\]", matrix)
         ]
         if len(layers) != n or any(len(layer) != n for layer in layers):
-            raise ValueError(f"Layout {count} must contain {n} layers of {n} rows.")
+            raise ValueError(f"Layout {label} must contain {n} layers of {n} rows.")
         cells = [cell for layer in layers for row in layer for cell in row]
         if any(len(row) != n for layer in layers for row in layer) or any(
             cell not in ("0", "1") for cell in cells
         ):
-            raise ValueError(f"Layout {count} must have {n} binary cells per row.")
-        if count in layouts or cells.count("1") != count:
-            raise ValueError(f"Layout {count} has a duplicate label or incorrect cube count.")
-        layouts[count] = layers
+            raise ValueError(f"Layout {label} must have {n} binary cells per row.")
+        if label in layouts or cells.count("1") != count:
+            raise ValueError(f"Layout {label} has a duplicate label or incorrect cube count.")
+        layouts[label] = layers
     return layouts
 
 
@@ -189,45 +192,37 @@ def render_layout(layers, output_path):
 
 
 def render_overview(layouts, output_path):
-    overview_counts = (1, 2, 3, 4, 5, 6, 8, 9)
-    panels = []
-    fig, ax = plt.subplots(figsize=(3, 2.5), layout="constrained")
-    for count in overview_counts:
-        ax.clear()
-        draw_layout(ax, layouts[count], show_labels=False)
-        with BytesIO() as buffer:
-            fig.savefig(buffer, format="png", dpi=200, facecolor="white")
-            buffer.seek(0)
-            with Image.open(buffer) as rendered:
-                panel = rendered.convert("RGB")
-        white = Image.new("RGB", panel.size, "white")
-        panels.append(panel.crop(ImageChops.difference(panel, white).getbbox()))
+    rows = min(2, len(layouts))
+    columns = (len(layouts) + rows - 1) // rows
+    fig, axes = plt.subplots(
+        rows, columns, figsize=(2.6 * columns, 2.9 * rows),
+        squeeze=False, layout="constrained",
+    )
+    for ax in axes.flat:
+        ax.axis("off")
+    for ax, (label, layers) in zip(axes.flat, layouts.items()):
+        draw_layout(ax, layers, show_labels=False)
+        ax.text(0.02, 0.98, label, transform=ax.transAxes, va="top", fontsize=12)
+        pitch = average_pitch(layers)
+        value = "N/A" if pitch is None else f"{pitch:.3f} cm"
+        ax.text(0.5, -0.03, f"Average pitch: {value}", transform=ax.transAxes,
+                ha="center", va="top", fontsize=10)
+    fig.savefig(output_path, dpi=200)
     plt.close(fig)
-
-    rows, columns = 2, 4
-    gutter, margin = 30, 20
-    panel_width, panel_height = panels[0].size
-    overview = Image.new("RGB", (
-        columns * panel_width + (columns - 1) * gutter + 2 * margin,
-        rows * panel_height + (rows - 1) * gutter + 2 * margin,
-    ), "white")
-    for index, panel in enumerate(panels):
-        row, column = divmod(index, columns)
-        overview.paste(panel, (
-            margin + column * (panel_width + gutter),
-            margin + row * (panel_height + gutter),
-        ))
-    overview.save(output_path, dpi=(200, 200))
 
 
 if __name__ == "__main__":
-    output_dir = Path(__file__).resolve().parent
-    layouts = read_layouts(output_dir / "pile_layouts.txt")
-    pitch_rows = ["Active cubes\tAverage pitch (cm)"]
-    for count, layers in layouts.items():
+    here = Path(__file__).resolve().parent
+    font_manager.fontManager.addfont(here.parents[1] / "figures" / "fonts" / "arial.ttf")
+    plt.rcParams["font.family"] = "Arial"
+    output_dir = here / "lattice"
+    output_dir.mkdir(exist_ok=True)
+    layouts = read_layouts(here / "pile_layouts.txt")
+    pitch_rows = ["Layout\tAverage pitch (cm)"]
+    for label, layers in layouts.items():
         pitch = average_pitch(layers)
         pitch_cm = "N/A" if pitch is None else f"{pitch:.3f}"
-        pitch_rows.append(f"{count}\t{pitch_cm}")
+        pitch_rows.append(f"{label}\t{pitch_cm}")
     pitch_table = "\n".join(pitch_rows) + "\n"
     print(pitch_table, end="")
     (output_dir / "pile_pitches.txt").write_text(
@@ -237,6 +232,6 @@ if __name__ == "__main__":
         encoding="utf-8",
     )
 
-    for count, layers in layouts.items():
-        render_layout(layers, output_dir / f"cubes_{count}.png")
+    for label, layers in layouts.items():
+        render_layout(layers, output_dir / f"cubes_{label}.png")
     render_overview(layouts, output_dir / "cubes_overview.png")

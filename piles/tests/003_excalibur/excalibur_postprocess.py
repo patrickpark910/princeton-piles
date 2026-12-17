@@ -4,7 +4,7 @@
 Run `python excalibur_postprocess.py`. For each mode, reads the final
 statepoint from the completed outputs/<mode>_<particles>x<cycles>/ run
 with the most particle histories. Saves the plots as PNG and PDF alongside
-this script.
+this script. Combined elevation comparisons are saved as PNGs in figures/.
 """
 
 import re
@@ -81,33 +81,30 @@ def fmt_flux(f):
     return f'{mantissa}e{int(exponent)}'
 
 
-def plot_map(data, mode, cmap, norm, label, fmt, extend='neither'):
-    """Plan and elevation slices of a per-voxel quantity, data[z, y, x], with fmt(value) printed for every
-    LABEL_EVERY cm of beam-axis voxels. Returns the figure and colorbar."""
-    nz, ny, nx = data.shape
-    x = np.linspace(0., X_MAX, nx + 1)
-    y = np.linspace(-Y_HALF, Y_HALF, ny + 1)
-    z = np.linspace(-Z_HALF, Z_HALF, nz + 1)
-    iz, iy = IZ, IY  # layers z = 0 to VOXEL and y = 0 to VOXEL
+def plot_map(panels, cmap, norm, label, fmt, extend):
+    """Draw two (mode, view, data[z, y, x]) panels with one color scale."""
+    fig, axes = plt.subplots(2, 1, figsize=(6.5, 3.6), layout='constrained',
+                             height_ratios=[Y_HALF if view == 'plan' else Z_HALF for _, view, _ in panels])
+    for ax, (mode, view, data) in zip(axes, panels, strict=True):
+        nz, ny, nx = data.shape
+        x = np.linspace(0., X_MAX, nx + 1)
+        y = np.linspace(-Y_HALF, Y_HALF, ny + 1)
+        z = np.linspace(-Z_HALF, Z_HALF, nz + 1)
+        if view == 'plan':
+            values, vertical, top = data[IZ], y, y[IY + 1]
+            ylabel, cut = 'y [cm]', f'z = {z[IZ]:g} to {z[IZ + 1]:g} cm'
+        else:
+            values, vertical, top = data[:, IY, :], z, z[IZ + 1]
+            ylabel, cut = 'z [cm]', f'y = {y[IY]:g} to {y[IY + 1]:g} cm'
 
-    fig, (ax_plan, ax_elev) = plt.subplots(2, 1, figsize=(6.5, 3.6), layout='constrained',
-                                           height_ratios=[2 * Y_HALF, 2 * Z_HALF])
-    ax_plan.pcolormesh(x, y, data[iz], cmap=cmap, norm=norm)
-    ax_plan.set(aspect='equal', xlim=(0., X_MAX), ylim=(-Y_HALF, Y_HALF), xlabel='x [cm]', ylabel='y [cm]',
-                title=f'{mode} plan, z = {z[iz]:g} to {z[iz + 1]:g} cm')
-
-    im = ax_elev.pcolormesh(x, z, data[:, iy, :], cmap=cmap, norm=norm)
-    ax_elev.set(aspect='equal', xlim=(0., X_MAX), ylim=(-Z_HALF, Z_HALF), xlabel='x [cm]', ylabel='z [cm]',
-                title=f'{mode} elevation, y = {y[iy]:g} to {y[iy + 1]:g} cm')
-
-    # Both panels cut through the same beam-axis voxels, data[iz, iy, :]; print every LABEL_EVERY cm just above them
-    for ax, top in ((ax_plan, y[iy + 1]), (ax_elev, z[iz + 1])):
+        im = ax.pcolormesh(x, vertical, values, cmap=cmap, norm=norm)
+        ax.set(aspect='equal', xlabel='x [cm]', ylabel=ylabel, title=f'{mode} {view}, {cut}')
         ax.xaxis.set_major_locator(MultipleLocator(TICK_EVERY))
         for i in range(0, nx, round(LABEL_EVERY / VOXEL)):
-            ax.text((x[i] + x[i + 1]) / 2, top + 0.5, fmt(data[iz, iy, i]), rotation=90, ha='center', va='bottom',
+            ax.text((x[i] + x[i + 1]) / 2, top + 0.5, fmt(data[IZ, IY, i]), rotation=90, ha='center', va='bottom',
                     fontsize=4.5, color=INK, path_effects=[pe.withStroke(linewidth=1.2, foreground='white')])
 
-    cbar = fig.colorbar(im, ax=[ax_plan, ax_elev], extend=extend, label=label)
+    cbar = fig.colorbar(im, ax=axes, extend=extend, label=label)
     return fig, cbar
 
 
@@ -146,8 +143,8 @@ def plot_beam_axis(beam_axis):
     save(fig, SCRIPT_DIR / f"fig_beam_axis_{'_'.join(beam_axis)}")
 
 
-def plot_flux_maps(statepoint, mode):
-    """Save both mesh slice figures and return the beam-axis data."""
+def read_maps(statepoint):
+    """Return the flux and median energy meshes and beam-axis data."""
     with openmc.StatePoint(statepoint, autolink=False) as sp:
         result = sp.get_tally(name="flux map")
         mesh   = result.find_filter(openmc.MeshFilter).mesh
@@ -157,34 +154,58 @@ def plot_flux_maps(statepoint, mode):
 
     # Total flux [n/cm²/s]: summed over energy, per voxel volume, at the source rate
     total    = (flux.sum(axis=1) * DT_SOURCE_RATE / np.prod(mesh.width)).reshape(mesh.dimension[::-1])  # [z, y, x]
-    exponent = int(np.log10(DT_SOURCE_RATE))
-    fig, _ = plot_map(total, mode, COOLWARM, LogNorm(*FLUX_RANGE),
-                      f'Neutron flux [n/cm²/s] at {DT_SOURCE_RATE / 10**exponent:g}×10$^{{{exponent}}}$ n/s', fmt_flux,
-                      extend='both')
-    save(fig, SCRIPT_DIR / f"fig_flux_{mode}")
-
     with np.errstate(divide='ignore', invalid='ignore'):  # voxels with no flux come out NaN
         median = Postprocess.median_energy(flux, edges).reshape(mesh.dimension[::-1])  # [z, y, x]
 
-    # Catch-all medians fall below E_MIN, so they take the under color
-    fig, cbar = plot_map(median, mode, COOLWARM.with_extremes(under=BELOW_COLOR), LogNorm(vmin=E_MIN, vmax=E_PLOT),
-                         'Median neutron energy (gray: below 1 keV)', fmt_energy, extend='min')
-    cbar.set_ticks([1e3, 1e4, 1e5, 1e6, 1e7], labels=['1 keV', '10 keV', '100 keV', '1 MeV', '10 MeV'])
-    cbar.minorticks_off()
-    save(fig, SCRIPT_DIR / f"fig_median_energy_{mode}")
-
     on_axis = flux.reshape(*mesh.dimension[::-1], -1)[IZ, IY]  # [x, energy bin]
-    return {
+    return {"flux": total, "median_energy": median}, {
         "flux": total[IZ, IY],
         "fast": on_axis[:, edges[:-1] >= E_FAST].sum(axis=1) * DT_SOURCE_RATE / np.prod(mesh.width),
         "median": median[IZ, IY],
     }
 
 
+def plot_flux_maps(panels):
+    """Use the same scales and annotations for individual maps and comparisons."""
+    def slices(quantity):
+        return [(mode, view, maps[quantity]) for mode, view, maps in panels]
+
+    exponent = int(np.log10(DT_SOURCE_RATE))
+    fig, _ = plot_map(slices('flux'), COOLWARM, LogNorm(*FLUX_RANGE),
+                      f'Neutron flux [n/cm²/s] at {DT_SOURCE_RATE / 10**exponent:g}×10$^{{{exponent}}}$ n/s', fmt_flux,
+                      extend='both')
+    yield "flux", fig
+
+    # Catch-all medians fall below E_MIN, so they take the under color
+    fig, cbar = plot_map(slices('median_energy'), COOLWARM.with_extremes(under=BELOW_COLOR), LogNorm(vmin=E_MIN, vmax=E_PLOT),
+                         'Median neutron energy (gray: below 1 keV)', fmt_energy, extend='min')
+    cbar.set_ticks([1e3, 1e4, 1e5, 1e6, 1e7], labels=['1 keV', '10 keV', '100 keV', '1 MeV', '10 MeV'])
+    cbar.minorticks_off()
+    yield "median_energy", fig
+
+
+def plot_elevations(maps):
+    panels = [(mode, "elevation", maps[mode]) for mode in MODES]
+    directory = SCRIPT_DIR / "figures"
+    directory.mkdir(exist_ok=True)
+    for quantity, fig in plot_flux_maps(panels):
+        output = directory / f"fig_{quantity}_elevation_{'_'.join(MODES)}.png"
+        fig.savefig(output, dpi=300)
+        plt.close(fig)
+        print(f"Saved: {output}")
+
+
 def plot_statepoints(statepoints):
-    """Plot flux maps and compare both modes along the beam axis."""
-    beam_axis = {mode: plot_flux_maps(path, mode) for mode, path in statepoints.items()}
+    """Plot individual maps and compare modes along the beam axis and in elevation."""
+    maps, beam_axis = {}, {}
+    for mode, path in statepoints.items():
+        maps[mode], beam_axis[mode] = read_maps(path)
+        panels = [(mode, view, maps[mode]) for view in ("plan", "elevation")]
+        for quantity, fig in plot_flux_maps(panels):
+            save(fig, SCRIPT_DIR / f"fig_{quantity}_{mode}")
     plot_beam_axis(beam_axis)
+    if all(mode in maps for mode in MODES):
+        plot_elevations(maps)
 
 
 def largest_statepoint(mode):

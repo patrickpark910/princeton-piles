@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pile C01 | U-238 fission rate by standoff</title>
+<title>Pile C01 | Fission and incident neutron energy</title>
 <style>
 * {box-sizing:border-box}
 body {margin:0;background:#f3f6f8;color:#182f43;font:15px system-ui,sans-serif}
 main {max-width:1180px;margin:4vh auto;padding:0 3vw}
 header {color:#45637b;font-weight:700;letter-spacing:.14em;font-size:13px}
-h1 {font-size:clamp(23px,3vw,34px);letter-spacing:-.035em;margin:8px 0 22px}
+h2 {font-size:clamp(23px,3vw,34px);letter-spacing:-.035em;margin:30px 0 16px}
 figure {margin:0;background:white;border:1px solid #dae3ea;border-radius:12px;padding:18px}
 nav {display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
 button {background:white;color:inherit;border:1px solid #d9e1e8;border-radius:6px;
@@ -31,185 +31,832 @@ output {position:fixed;pointer-events:none;white-space:pre;background:#132f44;co
  padding:12px 16px;border-radius:7px;font:13px/1.8 monospace;box-shadow:0 4px 14px #10263626}
 </style>
 <main><header>PILE C01 &nbsp; / &nbsp; EXCALIBUR</header>
-<h1>U-238 fission rate by standoff</h1>
-<figure><nav aria-label="Plot controls"><button aria-pressed="true" data-series="line0" style="--ink:#2259b5;--style:solid">9a × coll1</button><button aria-pressed="true" data-series="line1" style="--ink:#008375;--style:dashed">9a × coll2</button><button aria-pressed="true" data-series="line2" style="--ink:#c34e12;--style:solid">9b × coll1</button><button aria-pressed="true" data-series="line3" style="--ink:#8442ad;--style:dashed">9b × coll2</button>
-<label><input type="checkbox" id="errors">Show error bars (±1 SE)</label></nav>
-<div class="scroll"><svg viewBox="0 0 1080 566" aria-label="Fissions per second versus standoff in centimeters">
+<h2>U-238 fission rate by standoff</h2>
+<figure><nav aria-label="Plot controls"><button aria-pressed="true" data-series="line0" style="--ink:#2259b5;--style:solid">9a × coll1</button><button aria-pressed="true" data-series="line1" style="--ink:#008375;--style:dashed">9a × coll2</button><button aria-pressed="true" data-series="line2" style="--ink:#c34e12;--style:solid">9b × coll1</button><button aria-pressed="true" data-series="line3" style="--ink:#8442ad;--style:dashed">9b × coll2</button><label><input type="checkbox" id="errors">Show error bars (±1 SE)</label></nav>
+<div class="scroll"><svg viewBox="0 0 1080 566" aria-label="U-238 fission rate by standoff">
 <text class="axis" transform="translate(24 257) rotate(-90)">U-238 fission rate (fissions/s)</text>
 <text class="axis" x="577" y="552">Standoff (cm)</text>
-<path class="grid" d="M114 488.0H1040"/><text x="100" y="493.0" text-anchor="end">0</text>
-<path class="grid" d="M114 411.0H1040"/><text x="100" y="416.0" text-anchor="end">25,000</text>
-<path class="grid" d="M114 334.0H1040"/><text x="100" y="339.0" text-anchor="end">50,000</text>
-<path class="grid" d="M114 257.0H1040"/><text x="100" y="262.0" text-anchor="end">75,000</text>
-<path class="grid" d="M114 180.0H1040"/><text x="100" y="185.0" text-anchor="end">100,000</text>
-<path class="grid" d="M114 103.0H1040"/><text x="100" y="108.0" text-anchor="end">125,000</text>
-<path class="grid" d="M114 26.0H1040"/><text x="100" y="31.0" text-anchor="end">150,000</text>
-<text x="114.0" y="515" text-anchor="middle">0</text>
-<text x="151.04" y="515" text-anchor="middle">2</text>
-<text x="188.07999999999998" y="515" text-anchor="middle">4</text>
-<text x="225.12" y="515" text-anchor="middle">6</text>
-<text x="262.15999999999997" y="515" text-anchor="middle">8</text>
-<text x="299.20000000000005" y="515" text-anchor="middle">10</text>
-<text x="391.8" y="515" text-anchor="middle">15</text>
-<text x="484.40000000000003" y="515" text-anchor="middle">20</text>
-<text x="669.6" y="515" text-anchor="middle">30</text>
-<text x="854.8000000000001" y="515" text-anchor="middle">40</text>
-<text x="1040.0" y="515" text-anchor="middle">50</text>
-<path d="M114 26V488H1040" stroke="#8798a7" fill="none"/>
-<g id="line0" stroke="#2259b5" fill="white"><polyline points="114.00,146.29 151.04,156.56 188.08,162.05 225.12,168.68 262.16,175.22 299.20,180.35 391.80,193.96 484.40,207.41 669.60,229.98 854.80,251.50 1040.00,271.51" fill="none" stroke-width="3" />
-<circle cx="114.00" cy="146.29" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M114.00 143.85V148.74 M111.00 143.85h6 M111.00 148.74h6"/>
-<circle cx="151.04" cy="156.56" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M151.04 154.58V158.55 M148.04 154.58h6 M148.04 158.55h6"/>
-<circle cx="188.08" cy="162.05" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M188.08 160.09V164.01 M185.08 160.09h6 M185.08 164.01h6"/>
-<circle cx="225.12" cy="168.68" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M225.12 166.64V170.71 M222.12 166.64h6 M222.12 170.71h6"/>
-<circle cx="262.16" cy="175.22" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M262.16 173.19V177.24 M259.16 173.19h6 M259.16 177.24h6"/>
-<circle cx="299.20" cy="180.35" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M299.20 178.33V182.36 M296.20 178.33h6 M296.20 182.36h6"/>
-<circle cx="391.80" cy="193.96" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M391.80 192.03V195.90 M388.80 192.03h6 M388.80 195.90h6"/>
-<circle cx="484.40" cy="207.41" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M484.40 205.52V209.30 M481.40 205.52h6 M481.40 209.30h6"/>
-<circle cx="669.60" cy="229.98" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M669.60 228.33V231.63 M666.60 228.33h6 M666.60 231.63h6"/>
-<circle cx="854.80" cy="251.50" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M854.80 249.80V253.19 M851.80 249.80h6 M851.80 253.19h6"/>
-<circle cx="1040.00" cy="271.51" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M1040.00 269.88V273.14 M1037.00 269.88h6 M1037.00 273.14h6"/>
-</g>
-<g id="line1" stroke="#008375" fill="white"><polyline points="114.00,49.45 151.04,60.75 188.08,70.08 225.12,79.08 262.16,88.57 299.20,95.84 391.80,114.25 484.40,134.04 669.60,168.18 854.80,201.22 1040.00,232.59" fill="none" stroke-width="3" stroke-dasharray="9 5"/>
-<circle cx="114.00" cy="49.45" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M114.00 46.66V52.24 M111.00 46.66h6 M111.00 52.24h6"/>
-<circle cx="151.04" cy="60.75" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M151.04 58.61V62.88 M148.04 58.61h6 M148.04 62.88h6"/>
-<circle cx="188.08" cy="70.08" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M188.08 67.88V72.27 M185.08 67.88h6 M185.08 72.27h6"/>
-<circle cx="225.12" cy="79.08" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M225.12 76.76V81.41 M222.12 76.76h6 M222.12 81.41h6"/>
-<circle cx="262.16" cy="88.57" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M262.16 86.39V90.76 M259.16 86.39h6 M259.16 90.76h6"/>
-<circle cx="299.20" cy="95.84" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M299.20 93.53V98.15 M296.20 93.53h6 M296.20 98.15h6"/>
-<circle cx="391.80" cy="114.25" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M391.80 112.08V116.42 M388.80 112.08h6 M388.80 116.42h6"/>
-<circle cx="484.40" cy="134.04" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M484.40 131.98V136.11 M481.40 131.98h6 M481.40 136.11h6"/>
-<circle cx="669.60" cy="168.18" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M669.60 166.31V170.04 M666.60 166.31h6 M666.60 170.04h6"/>
-<circle cx="854.80" cy="201.22" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M854.80 199.36V203.09 M851.80 199.36h6 M851.80 203.09h6"/>
-<circle cx="1040.00" cy="232.59" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M1040.00 230.76V234.42 M1037.00 230.76h6 M1037.00 234.42h6"/>
-</g>
-<g id="line2" stroke="#c34e12" fill="white"><polyline points="114.00,358.80 151.04,364.19 188.08,367.04 225.12,369.92 262.16,373.03 299.20,375.46 391.80,381.42 484.40,386.54 669.60,395.97 854.80,405.11 1040.00,412.07" fill="none" stroke-width="3" />
-<circle cx="114.00" cy="358.80" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M114.00 357.48V360.13 M111.00 357.48h6 M111.00 360.13h6"/>
-<circle cx="151.04" cy="364.19" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M151.04 363.03V365.35 M148.04 363.03h6 M148.04 365.35h6"/>
-<circle cx="188.08" cy="367.04" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M188.08 365.88V368.20 M185.08 365.88h6 M185.08 368.20h6"/>
-<circle cx="225.12" cy="369.92" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M225.12 368.77V371.07 M222.12 368.77h6 M222.12 371.07h6"/>
-<circle cx="262.16" cy="373.03" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M262.16 371.92V374.13 M259.16 371.92h6 M259.16 374.13h6"/>
-<circle cx="299.20" cy="375.46" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M299.20 374.36V376.56 M296.20 374.36h6 M296.20 376.56h6"/>
-<circle cx="391.80" cy="381.42" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M391.80 380.28V382.56 M388.80 380.28h6 M388.80 382.56h6"/>
-<circle cx="484.40" cy="386.54" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M484.40 385.49V387.59 M481.40 385.49h6 M481.40 387.59h6"/>
-<circle cx="669.60" cy="395.97" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M669.60 394.90V397.03 M666.60 394.90h6 M666.60 397.03h6"/>
-<circle cx="854.80" cy="405.11" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M854.80 404.08V406.13 M851.80 404.08h6 M851.80 406.13h6"/>
-<circle cx="1040.00" cy="412.07" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M1040.00 411.05V413.09 M1037.00 411.05h6 M1037.00 413.09h6"/>
-</g>
-<g id="line3" stroke="#8442ad" fill="white"><polyline points="114.00,345.72 151.04,350.59 188.08,352.35 225.12,354.28 262.16,356.97 299.20,358.75 391.80,362.92 484.40,366.26 669.60,373.13 854.80,378.81 1040.00,381.83" fill="none" stroke-width="3" stroke-dasharray="9 5"/>
-<circle cx="114.00" cy="345.72" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M114.00 344.39V347.05 M111.00 344.39h6 M111.00 347.05h6"/>
-<circle cx="151.04" cy="350.59" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M151.04 349.37V351.81 M148.04 349.37h6 M148.04 351.81h6"/>
-<circle cx="188.08" cy="352.35" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M188.08 351.13V353.57 M185.08 351.13h6 M185.08 353.57h6"/>
-<circle cx="225.12" cy="354.28" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M225.12 353.07V355.50 M222.12 353.07h6 M222.12 355.50h6"/>
-<circle cx="262.16" cy="356.97" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M262.16 355.80V358.13 M259.16 355.80h6 M259.16 358.13h6"/>
-<circle cx="299.20" cy="358.75" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M299.20 357.65V359.84 M296.20 357.65h6 M296.20 359.84h6"/>
-<circle cx="391.80" cy="362.92" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M391.80 361.72V364.11 M388.80 361.72h6 M388.80 364.11h6"/>
-<circle cx="484.40" cy="366.26" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M484.40 365.21V367.32 M481.40 365.21h6 M481.40 367.32h6"/>
-<circle cx="669.60" cy="373.13" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M669.60 372.04V374.23 M666.60 372.04h6 M666.60 374.23h6"/>
-<circle cx="854.80" cy="378.81" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M854.80 377.62V380.01 M851.80 377.62h6 M851.80 380.01h6"/>
-<circle cx="1040.00" cy="381.83" r="4" stroke-width="2.5"/>
-<path class="error-bar" d="M1040.00 380.68V382.97 M1037.00 380.68h6 M1037.00 382.97h6"/>
-</g>
-<g class="probe" tabindex="0" aria-label="0 cm  ·  fissions/s ± 1 SE
+<path class="grid" d="M114 488.0H1040"/><text x="100" y="493.0" text-anchor="end">0</text><path class="grid" d="M114 411.0H1040"/><text x="100" y="416.0" text-anchor="end">25,000</text><path class="grid" d="M114 334.0H1040"/><text x="100" y="339.0" text-anchor="end">50,000</text><path class="grid" d="M114 257.0H1040"/><text x="100" y="262.0" text-anchor="end">75,000</text><path class="grid" d="M114 180.0H1040"/><text x="100" y="185.0" text-anchor="end">100,000</text><path class="grid" d="M114 103.0H1040"/><text x="100" y="108.0" text-anchor="end">125,000</text><path class="grid" d="M114 26.0H1040"/><text x="100" y="31.0" text-anchor="end">150,000</text><text x="114.0" y="515" text-anchor="middle">0</text><text x="151.04" y="515" text-anchor="middle">2</text><text x="188.07999999999998" y="515" text-anchor="middle">4</text><text x="225.12" y="515" text-anchor="middle">6</text><text x="262.15999999999997" y="515" text-anchor="middle">8</text><text x="299.20000000000005" y="515" text-anchor="middle">10</text><text x="391.8" y="515" text-anchor="middle">15</text><text x="484.40000000000003" y="515" text-anchor="middle">20</text><text x="669.6" y="515" text-anchor="middle">30</text><text x="854.8000000000001" y="515" text-anchor="middle">40</text><text x="1040.0" y="515" text-anchor="middle">50</text><path d="M114 26V488H1040" stroke="#8798a7" fill="none"/><g id="line0" stroke="#2259b5" fill="white"><polyline points="114.00,146.29 151.04,156.56 188.08,162.05 225.12,168.68 262.16,175.22 299.20,180.35 391.80,193.96 484.40,207.41 669.60,229.98 854.80,251.50 1040.00,271.51" fill="none" stroke-width="3" /><circle cx="114.00" cy="146.29" r="4" stroke-width="2.5"/><path class="error-bar" d="M114.00 143.85V148.74 M111.00 143.85h6 M111.00 148.74h6"/><circle cx="151.04" cy="156.56" r="4" stroke-width="2.5"/><path class="error-bar" d="M151.04 154.58V158.55 M148.04 154.58h6 M148.04 158.55h6"/><circle cx="188.08" cy="162.05" r="4" stroke-width="2.5"/><path class="error-bar" d="M188.08 160.09V164.01 M185.08 160.09h6 M185.08 164.01h6"/><circle cx="225.12" cy="168.68" r="4" stroke-width="2.5"/><path class="error-bar" d="M225.12 166.64V170.71 M222.12 166.64h6 M222.12 170.71h6"/><circle cx="262.16" cy="175.22" r="4" stroke-width="2.5"/><path class="error-bar" d="M262.16 173.19V177.24 M259.16 173.19h6 M259.16 177.24h6"/><circle cx="299.20" cy="180.35" r="4" stroke-width="2.5"/><path class="error-bar" d="M299.20 178.33V182.36 M296.20 178.33h6 M296.20 182.36h6"/><circle cx="391.80" cy="193.96" r="4" stroke-width="2.5"/><path class="error-bar" d="M391.80 192.03V195.90 M388.80 192.03h6 M388.80 195.90h6"/><circle cx="484.40" cy="207.41" r="4" stroke-width="2.5"/><path class="error-bar" d="M484.40 205.52V209.30 M481.40 205.52h6 M481.40 209.30h6"/><circle cx="669.60" cy="229.98" r="4" stroke-width="2.5"/><path class="error-bar" d="M669.60 228.33V231.63 M666.60 228.33h6 M666.60 231.63h6"/><circle cx="854.80" cy="251.50" r="4" stroke-width="2.5"/><path class="error-bar" d="M854.80 249.80V253.19 M851.80 249.80h6 M851.80 253.19h6"/><circle cx="1040.00" cy="271.51" r="4" stroke-width="2.5"/><path class="error-bar" d="M1040.00 269.88V273.14 M1037.00 269.88h6 M1037.00 273.14h6"/></g><g id="line1" stroke="#008375" fill="white"><polyline points="114.00,49.45 151.04,60.75 188.08,70.08 225.12,79.08 262.16,88.57 299.20,95.84 391.80,114.25 484.40,134.04 669.60,168.18 854.80,201.22 1040.00,232.59" fill="none" stroke-width="3" stroke-dasharray="9 5"/><circle cx="114.00" cy="49.45" r="4" stroke-width="2.5"/><path class="error-bar" d="M114.00 46.66V52.24 M111.00 46.66h6 M111.00 52.24h6"/><circle cx="151.04" cy="60.75" r="4" stroke-width="2.5"/><path class="error-bar" d="M151.04 58.61V62.88 M148.04 58.61h6 M148.04 62.88h6"/><circle cx="188.08" cy="70.08" r="4" stroke-width="2.5"/><path class="error-bar" d="M188.08 67.88V72.27 M185.08 67.88h6 M185.08 72.27h6"/><circle cx="225.12" cy="79.08" r="4" stroke-width="2.5"/><path class="error-bar" d="M225.12 76.76V81.41 M222.12 76.76h6 M222.12 81.41h6"/><circle cx="262.16" cy="88.57" r="4" stroke-width="2.5"/><path class="error-bar" d="M262.16 86.39V90.76 M259.16 86.39h6 M259.16 90.76h6"/><circle cx="299.20" cy="95.84" r="4" stroke-width="2.5"/><path class="error-bar" d="M299.20 93.53V98.15 M296.20 93.53h6 M296.20 98.15h6"/><circle cx="391.80" cy="114.25" r="4" stroke-width="2.5"/><path class="error-bar" d="M391.80 112.08V116.42 M388.80 112.08h6 M388.80 116.42h6"/><circle cx="484.40" cy="134.04" r="4" stroke-width="2.5"/><path class="error-bar" d="M484.40 131.98V136.11 M481.40 131.98h6 M481.40 136.11h6"/><circle cx="669.60" cy="168.18" r="4" stroke-width="2.5"/><path class="error-bar" d="M669.60 166.31V170.04 M666.60 166.31h6 M666.60 170.04h6"/><circle cx="854.80" cy="201.22" r="4" stroke-width="2.5"/><path class="error-bar" d="M854.80 199.36V203.09 M851.80 199.36h6 M851.80 203.09h6"/><circle cx="1040.00" cy="232.59" r="4" stroke-width="2.5"/><path class="error-bar" d="M1040.00 230.76V234.42 M1037.00 230.76h6 M1037.00 234.42h6"/></g><g id="line2" stroke="#c34e12" fill="white"><polyline points="114.00,358.80 151.04,364.19 188.08,367.04 225.12,369.92 262.16,373.03 299.20,375.46 391.80,381.42 484.40,386.54 669.60,395.97 854.80,405.11 1040.00,412.07" fill="none" stroke-width="3" /><circle cx="114.00" cy="358.80" r="4" stroke-width="2.5"/><path class="error-bar" d="M114.00 357.48V360.13 M111.00 357.48h6 M111.00 360.13h6"/><circle cx="151.04" cy="364.19" r="4" stroke-width="2.5"/><path class="error-bar" d="M151.04 363.03V365.35 M148.04 363.03h6 M148.04 365.35h6"/><circle cx="188.08" cy="367.04" r="4" stroke-width="2.5"/><path class="error-bar" d="M188.08 365.88V368.20 M185.08 365.88h6 M185.08 368.20h6"/><circle cx="225.12" cy="369.92" r="4" stroke-width="2.5"/><path class="error-bar" d="M225.12 368.77V371.07 M222.12 368.77h6 M222.12 371.07h6"/><circle cx="262.16" cy="373.03" r="4" stroke-width="2.5"/><path class="error-bar" d="M262.16 371.92V374.13 M259.16 371.92h6 M259.16 374.13h6"/><circle cx="299.20" cy="375.46" r="4" stroke-width="2.5"/><path class="error-bar" d="M299.20 374.36V376.56 M296.20 374.36h6 M296.20 376.56h6"/><circle cx="391.80" cy="381.42" r="4" stroke-width="2.5"/><path class="error-bar" d="M391.80 380.28V382.56 M388.80 380.28h6 M388.80 382.56h6"/><circle cx="484.40" cy="386.54" r="4" stroke-width="2.5"/><path class="error-bar" d="M484.40 385.49V387.59 M481.40 385.49h6 M481.40 387.59h6"/><circle cx="669.60" cy="395.97" r="4" stroke-width="2.5"/><path class="error-bar" d="M669.60 394.90V397.03 M666.60 394.90h6 M666.60 397.03h6"/><circle cx="854.80" cy="405.11" r="4" stroke-width="2.5"/><path class="error-bar" d="M854.80 404.08V406.13 M851.80 404.08h6 M851.80 406.13h6"/><circle cx="1040.00" cy="412.07" r="4" stroke-width="2.5"/><path class="error-bar" d="M1040.00 411.05V413.09 M1037.00 411.05h6 M1037.00 413.09h6"/></g><g id="line3" stroke="#8442ad" fill="white"><polyline points="114.00,345.72 151.04,350.59 188.08,352.35 225.12,354.28 262.16,356.97 299.20,358.75 391.80,362.92 484.40,366.26 669.60,373.13 854.80,378.81 1040.00,381.83" fill="none" stroke-width="3" stroke-dasharray="9 5"/><circle cx="114.00" cy="345.72" r="4" stroke-width="2.5"/><path class="error-bar" d="M114.00 344.39V347.05 M111.00 344.39h6 M111.00 347.05h6"/><circle cx="151.04" cy="350.59" r="4" stroke-width="2.5"/><path class="error-bar" d="M151.04 349.37V351.81 M148.04 349.37h6 M148.04 351.81h6"/><circle cx="188.08" cy="352.35" r="4" stroke-width="2.5"/><path class="error-bar" d="M188.08 351.13V353.57 M185.08 351.13h6 M185.08 353.57h6"/><circle cx="225.12" cy="354.28" r="4" stroke-width="2.5"/><path class="error-bar" d="M225.12 353.07V355.50 M222.12 353.07h6 M222.12 355.50h6"/><circle cx="262.16" cy="356.97" r="4" stroke-width="2.5"/><path class="error-bar" d="M262.16 355.80V358.13 M259.16 355.80h6 M259.16 358.13h6"/><circle cx="299.20" cy="358.75" r="4" stroke-width="2.5"/><path class="error-bar" d="M299.20 357.65V359.84 M296.20 357.65h6 M296.20 359.84h6"/><circle cx="391.80" cy="362.92" r="4" stroke-width="2.5"/><path class="error-bar" d="M391.80 361.72V364.11 M388.80 361.72h6 M388.80 364.11h6"/><circle cx="484.40" cy="366.26" r="4" stroke-width="2.5"/><path class="error-bar" d="M484.40 365.21V367.32 M481.40 365.21h6 M481.40 367.32h6"/><circle cx="669.60" cy="373.13" r="4" stroke-width="2.5"/><path class="error-bar" d="M669.60 372.04V374.23 M666.60 372.04h6 M666.60 374.23h6"/><circle cx="854.80" cy="378.81" r="4" stroke-width="2.5"/><path class="error-bar" d="M854.80 377.62V380.01 M851.80 377.62h6 M851.80 380.01h6"/><circle cx="1040.00" cy="381.83" r="4" stroke-width="2.5"/><path class="error-bar" d="M1040.00 380.68V382.97 M1037.00 380.68h6 M1037.00 382.97h6"/></g><g class="probe" tabindex="0" aria-label="0 cm  ·  fissions/s ± 1 SE
 9a × coll1   110,943.8 ± 793.5
 9a × coll2   142,385.5 ± 906.1
 9b × coll1   41,946.6 ± 429.0
-9b × coll2   46,194.3 ± 432.8"><path d="M114.0 26V488"/><rect x="104" y="26" width="28.519999999999982" height="462" fill="transparent"/></g>
-<g class="probe" tabindex="0" aria-label="2 cm  ·  fissions/s ± 1 SE
+9b × coll2   46,194.3 ± 432.8"><path d="M114.0 26V488"/><rect x="104" y="26" width="28.519999999999982" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2 cm  ·  fissions/s ± 1 SE
 9a × coll1   107,609.0 ± 645.7
 9a × coll2   138,719.0 ± 692.6
 9b × coll1   40,198.0 ± 376.4
-9b × coll2   44,614.0 ± 395.6"><path d="M151.04 26V488"/><rect x="132.51999999999998" y="26" width="37.04000000000002" height="462" fill="transparent"/></g>
-<g class="probe" tabindex="0" aria-label="4 cm  ·  fissions/s ± 1 SE
+9b × coll2   44,614.0 ± 395.6"><path d="M151.04 26V488"/><rect x="132.51999999999998" y="26" width="37.04000000000002" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="4 cm  ·  fissions/s ± 1 SE
 9a × coll1   105,828.8 ± 636.0
 9a × coll2   135,688.6 ± 712.5
 9b × coll1   39,272.9 ± 377.2
-9b × coll2   44,042.8 ± 397.0"><path d="M188.07999999999998 26V488"/><rect x="169.56" y="26" width="37.03999999999999" height="462" fill="transparent"/></g>
-<g class="probe" tabindex="0" aria-label="6 cm  ·  fissions/s ± 1 SE
+9b × coll2   44,042.8 ± 397.0"><path d="M188.07999999999998 26V488"/><rect x="169.56" y="26" width="37.03999999999999" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="6 cm  ·  fissions/s ± 1 SE
 9a × coll1   103,675.8 ± 660.3
 9a × coll2   132,764.7 ± 754.3
 9b × coll1   38,337.8 ± 373.3
-9b × coll2   43,415.0 ± 394.0"><path d="M225.12 26V488"/><rect x="206.6" y="26" width="37.03999999999999" height="462" fill="transparent"/></g>
-<g class="probe" tabindex="0" aria-label="8 cm  ·  fissions/s ± 1 SE
+9b × coll2   43,415.0 ± 394.0"><path d="M225.12 26V488"/><rect x="206.6" y="26" width="37.03999999999999" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="8 cm  ·  fissions/s ± 1 SE
 9a × coll1   101,553.4 ± 658.9
 9a × coll2   129,683.5 ± 708.7
 9b × coll1   37,329.5 ± 360.0
-9b × coll2   42,542.8 ± 378.2"><path d="M262.15999999999997 26V488"/><rect x="243.64" y="26" width="37.04000000000002" height="462" fill="transparent"/></g>
-<g class="probe" tabindex="0" aria-label="10 cm  ·  fissions/s ± 1 SE
+9b × coll2   42,542.8 ± 378.2"><path d="M262.15999999999997 26V488"/><rect x="243.64" y="26" width="37.04000000000002" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="10 cm  ·  fissions/s ± 1 SE
 9a × coll1   99,887.0 ± 653.8
 9a × coll2   127,324.6 ± 749.2
 9b × coll1   36,539.4 ± 356.6
-9b × coll2   41,965.9 ± 355.7"><path d="M299.20000000000005 26V488"/><rect x="280.68" y="26" width="64.82" height="462" fill="transparent"/></g>
-<g class="probe" tabindex="0" aria-label="15 cm  ·  fissions/s ± 1 SE
+9b × coll2   41,965.9 ± 355.7"><path d="M299.20000000000005 26V488"/><rect x="280.68" y="26" width="64.82" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="15 cm  ·  fissions/s ± 1 SE
 9a × coll1   95,466.1 ± 627.0
 9a × coll2   121,348.0 ± 704.6
 9b × coll1   34,603.3 ± 370.5
-9b × coll2   40,611.4 ± 388.4"><path d="M391.8 26V488"/><rect x="345.5" y="26" width="92.60000000000002" height="462" fill="transparent"/></g>
-<g class="probe" tabindex="0" aria-label="20 cm  ·  fissions/s ± 1 SE
+9b × coll2   40,611.4 ± 388.4"><path d="M391.8 26V488"/><rect x="345.5" y="26" width="92.60000000000002" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="20 cm  ·  fissions/s ± 1 SE
 9a × coll1   91,100.8 ± 613.6
 9a × coll2   114,920.7 ± 669.4
 9b × coll1   32,942.2 ± 340.8
-9b × coll2   39,524.7 ± 343.6"><path d="M484.40000000000003 26V488"/><rect x="438.1" y="26" width="138.89999999999998" height="462" fill="transparent"/></g>
-<g class="probe" tabindex="0" aria-label="30 cm  ·  fissions/s ± 1 SE
+9b × coll2   39,524.7 ± 343.6"><path d="M484.40000000000003 26V488"/><rect x="438.1" y="26" width="138.89999999999998" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="30 cm  ·  fissions/s ± 1 SE
 9a × coll1   83,772.5 ± 535.1
 9a × coll2   103,839.2 ± 607.0
 9b × coll1   29,881.4 ± 345.3
-9b × coll2   37,294.7 ± 355.6"><path d="M669.6 26V488"/><rect x="577.0" y="26" width="185.20000000000005" height="462" fill="transparent"/></g>
-<g class="probe" tabindex="0" aria-label="40 cm  ·  fissions/s ± 1 SE
+9b × coll2   37,294.7 ± 355.6"><path d="M669.6 26V488"/><rect x="577.0" y="26" width="185.20000000000005" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="40 cm  ·  fissions/s ± 1 SE
 9a × coll1   76,787.1 ± 551.6
 9a × coll2   93,109.4 ± 606.0
 9b × coll1   26,913.1 ± 332.9
-9b × coll2   35,450.5 ± 388.4"><path d="M854.8000000000001 26V488"/><rect x="762.2" y="26" width="185.20000000000005" height="462" fill="transparent"/></g>
-<g class="probe" tabindex="0" aria-label="50 cm  ·  fissions/s ± 1 SE
+9b × coll2   35,450.5 ± 388.4"><path d="M854.8000000000001 26V488"/><rect x="762.2" y="26" width="185.20000000000005" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="50 cm  ·  fissions/s ± 1 SE
 9a × coll1   70,290.4 ± 529.3
 9a × coll2   82,926.6 ± 594.2
 9b × coll1   24,652.8 ± 332.1
 9b × coll2   34,471.2 ± 371.4"><path d="M1040.0 26V488"/><rect x="947.4000000000001" y="26" width="102.59999999999991" height="462" fill="transparent"/></g>
-</svg></div>
-<figcaption>Click a legend entry to toggle a line. Hover or tab across the plot to compare all rates ± 1 standard error.</figcaption>
-</figure><output hidden></output></main>
+</svg></div><figcaption>Click a legend entry to toggle a line. Hover or tab across the plot to compare all rates ± 1 standard error.</figcaption></figure>
+<h2>Median incident neutron energy by standoff</h2>
+<figure><nav aria-label="Plot controls"><button aria-pressed="true" data-series="median0" style="--ink:#2259b5;--style:solid">9a × coll1</button><button aria-pressed="true" data-series="median1" style="--ink:#008375;--style:dashed">9a × coll2</button><button aria-pressed="true" data-series="median2" style="--ink:#c34e12;--style:solid">9b × coll1</button><button aria-pressed="true" data-series="median3" style="--ink:#8442ad;--style:dashed">9b × coll2</button></nav>
+<div class="scroll"><svg viewBox="0 0 1080 566" aria-label="Median incident neutron energy by standoff">
+<text class="axis" transform="translate(24 257) rotate(-90)">Median energy (MeV)</text>
+<text class="axis" x="577" y="552">Standoff (cm)</text>
+<path class="grid" d="M114 488.0H1040"/><text x="100" y="493.0" text-anchor="end">0</text><path class="grid" d="M114 411.0H1040"/><text x="100" y="416.0" text-anchor="end">2.5</text><path class="grid" d="M114 334.0H1040"/><text x="100" y="339.0" text-anchor="end">5</text><path class="grid" d="M114 257.0H1040"/><text x="100" y="262.0" text-anchor="end">7.5</text><path class="grid" d="M114 180.0H1040"/><text x="100" y="185.0" text-anchor="end">10</text><path class="grid" d="M114 103.0H1040"/><text x="100" y="108.0" text-anchor="end">12.5</text><path class="grid" d="M114 26.0H1040"/><text x="100" y="31.0" text-anchor="end">15</text><text x="114.0" y="515" text-anchor="middle">0</text><text x="151.04" y="515" text-anchor="middle">2</text><text x="188.07999999999998" y="515" text-anchor="middle">4</text><text x="225.12" y="515" text-anchor="middle">6</text><text x="262.15999999999997" y="515" text-anchor="middle">8</text><text x="299.20000000000005" y="515" text-anchor="middle">10</text><text x="391.8" y="515" text-anchor="middle">15</text><text x="484.40000000000003" y="515" text-anchor="middle">20</text><text x="669.6" y="515" text-anchor="middle">30</text><text x="854.8000000000001" y="515" text-anchor="middle">40</text><text x="1040.0" y="515" text-anchor="middle">50</text><path d="M114 26V488H1040" stroke="#8798a7" fill="none"/><g id="median0" stroke="#2259b5" fill="white"><polyline points="114.00,118.66 151.04,79.94 188.08,64.88 225.12,63.65 262.16,62.57 299.20,61.62 391.80,59.49 484.40,57.81 669.60,55.30 854.80,53.94 1040.00,53.21" fill="none" stroke-width="3" /><circle cx="114.00" cy="118.66" r="4" stroke-width="2.5"/><circle cx="151.04" cy="79.94" r="4" stroke-width="2.5"/><circle cx="188.08" cy="64.88" r="4" stroke-width="2.5"/><circle cx="225.12" cy="63.65" r="4" stroke-width="2.5"/><circle cx="262.16" cy="62.57" r="4" stroke-width="2.5"/><circle cx="299.20" cy="61.62" r="4" stroke-width="2.5"/><circle cx="391.80" cy="59.49" r="4" stroke-width="2.5"/><circle cx="484.40" cy="57.81" r="4" stroke-width="2.5"/><circle cx="669.60" cy="55.30" r="4" stroke-width="2.5"/><circle cx="854.80" cy="53.94" r="4" stroke-width="2.5"/><circle cx="1040.00" cy="53.21" r="4" stroke-width="2.5"/></g><g id="median1" stroke="#008375" fill="white"><polyline points="114.00,427.15 151.04,398.99 188.08,330.92 225.12,229.64 262.16,133.62 299.20,73.74 391.80,63.46 484.40,61.38 669.60,58.08 854.80,56.07 1040.00,54.93" fill="none" stroke-width="3" stroke-dasharray="9 5"/><circle cx="114.00" cy="427.15" r="4" stroke-width="2.5"/><circle cx="151.04" cy="398.99" r="4" stroke-width="2.5"/><circle cx="188.08" cy="330.92" r="4" stroke-width="2.5"/><circle cx="225.12" cy="229.64" r="4" stroke-width="2.5"/><circle cx="262.16" cy="133.62" r="4" stroke-width="2.5"/><circle cx="299.20" cy="73.74" r="4" stroke-width="2.5"/><circle cx="391.80" cy="63.46" r="4" stroke-width="2.5"/><circle cx="484.40" cy="61.38" r="4" stroke-width="2.5"/><circle cx="669.60" cy="58.08" r="4" stroke-width="2.5"/><circle cx="854.80" cy="56.07" r="4" stroke-width="2.5"/><circle cx="1040.00" cy="54.93" r="4" stroke-width="2.5"/></g><g id="median2" stroke="#c34e12" fill="white"><polyline points="114.00,102.85 151.04,73.40 188.08,64.68 225.12,63.49 262.16,62.44 299.20,61.48 391.80,59.43 484.40,57.76 669.60,55.26 854.80,53.92 1040.00,53.20" fill="none" stroke-width="3" /><circle cx="114.00" cy="102.85" r="4" stroke-width="2.5"/><circle cx="151.04" cy="73.40" r="4" stroke-width="2.5"/><circle cx="188.08" cy="64.68" r="4" stroke-width="2.5"/><circle cx="225.12" cy="63.49" r="4" stroke-width="2.5"/><circle cx="262.16" cy="62.44" r="4" stroke-width="2.5"/><circle cx="299.20" cy="61.48" r="4" stroke-width="2.5"/><circle cx="391.80" cy="59.43" r="4" stroke-width="2.5"/><circle cx="484.40" cy="57.76" r="4" stroke-width="2.5"/><circle cx="669.60" cy="55.26" r="4" stroke-width="2.5"/><circle cx="854.80" cy="53.92" r="4" stroke-width="2.5"/><circle cx="1040.00" cy="53.20" r="4" stroke-width="2.5"/></g><g id="median3" stroke="#8442ad" fill="white"><polyline points="114.00,420.61 151.04,388.09 188.08,316.50 225.12,218.01 262.16,119.84 299.20,68.40 391.80,63.39 484.40,61.34 669.60,58.04 854.80,56.05 1040.00,54.92" fill="none" stroke-width="3" stroke-dasharray="9 5"/><circle cx="114.00" cy="420.61" r="4" stroke-width="2.5"/><circle cx="151.04" cy="388.09" r="4" stroke-width="2.5"/><circle cx="188.08" cy="316.50" r="4" stroke-width="2.5"/><circle cx="225.12" cy="218.01" r="4" stroke-width="2.5"/><circle cx="262.16" cy="119.84" r="4" stroke-width="2.5"/><circle cx="299.20" cy="68.40" r="4" stroke-width="2.5"/><circle cx="391.80" cy="63.39" r="4" stroke-width="2.5"/><circle cx="484.40" cy="61.34" r="4" stroke-width="2.5"/><circle cx="669.60" cy="58.04" r="4" stroke-width="2.5"/><circle cx="854.80" cy="56.05" r="4" stroke-width="2.5"/><circle cx="1040.00" cy="54.92" r="4" stroke-width="2.5"/></g><g class="probe" tabindex="0" aria-label="0 cm  ·  MeV
+9a × coll1   11.992
+9a × coll2   1.976
+9b × coll1   12.505
+9b × coll2   2.188"><path d="M114.0 26V488"/><rect x="104" y="26" width="28.519999999999982" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2 cm  ·  MeV
+9a × coll1   13.249
+9a × coll2   2.890
+9b × coll1   13.461
+9b × coll2   3.244"><path d="M151.04 26V488"/><rect x="132.51999999999998" y="26" width="37.04000000000002" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="4 cm  ·  MeV
+9a × coll1   13.738
+9a × coll2   5.100
+9b × coll1   13.744
+9b × coll2   5.568"><path d="M188.07999999999998 26V488"/><rect x="169.56" y="26" width="37.03999999999999" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="6 cm  ·  MeV
+9a × coll1   13.778
+9a × coll2   8.388
+9b × coll1   13.783
+9b × coll2   8.766"><path d="M225.12 26V488"/><rect x="206.6" y="26" width="37.03999999999999" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="8 cm  ·  MeV
+9a × coll1   13.813
+9a × coll2   11.506
+9b × coll1   13.817
+9b × coll2   11.953"><path d="M262.15999999999997 26V488"/><rect x="243.64" y="26" width="37.04000000000002" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="10 cm  ·  MeV
+9a × coll1   13.844
+9a × coll2   13.450
+9b × coll1   13.848
+9b × coll2   13.623"><path d="M299.20000000000005 26V488"/><rect x="280.68" y="26" width="64.82" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="15 cm  ·  MeV
+9a × coll1   13.913
+9a × coll2   13.784
+9b × coll1   13.915
+9b × coll2   13.786"><path d="M391.8 26V488"/><rect x="345.5" y="26" width="92.60000000000002" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="20 cm  ·  MeV
+9a × coll1   13.967
+9a × coll2   13.851
+9b × coll1   13.969
+9b × coll2   13.853"><path d="M484.40000000000003 26V488"/><rect x="438.1" y="26" width="138.89999999999998" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="30 cm  ·  MeV
+9a × coll1   14.049
+9a × coll2   13.959
+9b × coll1   14.050
+9b × coll2   13.960"><path d="M669.6 26V488"/><rect x="577.0" y="26" width="185.20000000000005" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="40 cm  ·  MeV
+9a × coll1   14.093
+9a × coll2   14.024
+9b × coll1   14.093
+9b × coll2   14.024"><path d="M854.8000000000001 26V488"/><rect x="762.2" y="26" width="185.20000000000005" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="50 cm  ·  MeV
+9a × coll1   14.116
+9a × coll2   14.061
+9b × coll1   14.117
+9b × coll2   14.061"><path d="M1040.0 26V488"/><rect x="947.4000000000001" y="26" width="102.59999999999991" height="462" fill="transparent"/></g>
+</svg></div><figcaption>Weighted by incoming crossings at the front plate. The median is interpolated within its bin in log energy.</figcaption></figure>
+<h2>Incident neutron spectrum at 2 cm standoff</h2>
+<figure><nav aria-label="Plot controls"><button aria-pressed="true" data-series="spectrum0" style="--ink:#2259b5;--style:solid">9a × coll1</button><button aria-pressed="true" data-series="spectrum1" style="--ink:#008375;--style:dashed">9a × coll2</button><button aria-pressed="true" data-series="spectrum2" style="--ink:#c34e12;--style:solid">9b × coll1</button><button aria-pressed="true" data-series="spectrum3" style="--ink:#8442ad;--style:dashed">9b × coll2</button></nav>
+<div class="scroll"><svg viewBox="0 0 1080 566" aria-label="Incident neutron spectrum at 2 cm standoff">
+<text class="axis" transform="translate(24 257) rotate(-90)">Incident current (n/s per unit lethargy)</text>
+<text class="axis" x="577" y="552">Neutron energy (eV)</text>
+<path class="grid" d="M114 488.0H1040"/><text x="100" y="493.0" text-anchor="end">1e4</text><path class="grid" d="M114 372.5H1040"/><text x="100" y="377.5" text-anchor="end">1e5</text><path class="grid" d="M114 257.0H1040"/><text x="100" y="262.0" text-anchor="end">1e6</text><path class="grid" d="M114 141.5H1040"/><text x="100" y="146.5" text-anchor="end">1e7</text><path class="grid" d="M114 26.0H1040"/><text x="100" y="31.0" text-anchor="end">1e8</text><text x="114.0" y="515" text-anchor="middle">1e0</text><text x="240.8314197517259" y="515" text-anchor="middle">1e1</text><text x="367.6628395034518" y="515" text-anchor="middle">1e2</text><text x="494.4942592551777" y="515" text-anchor="middle">1e3</text><text x="621.3256790069036" y="515" text-anchor="middle">1e4</text><text x="748.1570987586296" y="515" text-anchor="middle">1e5</text><text x="874.9885185103554" y="515" text-anchor="middle">1e6</text><text x="1001.8199382620813" y="515" text-anchor="middle">1e7</text><path d="M114 26V488H1040" stroke="#8798a7" fill="none"/><path id="spectrum0" d="M114.00 447.18H114.31V448.83H119.51V439.63H124.71V437.27H129.91V456.27H135.11V457.29H140.31V438.80H145.51V454.94H150.71V437.67H155.91V452.47H161.11V438.23H166.31V447.56H171.51V442.31H176.71V435.52H181.91V439.62H187.11V437.01H192.31V431.65H197.52V434.38H202.72V435.82H207.92V446.42H213.12V427.03H218.32V444.55H223.52V436.08H228.72V432.70H233.92V418.12H239.12V431.98H244.32V429.07H249.52V431.03H254.72V424.47H259.92V423.53H265.12V429.96H270.32V418.99H275.52V427.05H280.72V426.02H285.92V430.63H291.12V421.43H296.33V433.44H301.53V423.88H306.73V422.93H311.93V425.53H317.13V428.94H322.33V420.93H327.53V426.77H332.73V424.38H337.93V422.18H343.13V415.69H348.33V425.90H353.53V415.45H358.73V424.41H363.93V418.47H369.13V429.80H374.33V433.22H379.53V422.79H384.73V421.64H389.93V420.75H395.14V423.86H400.34V422.19H405.54V418.35H410.74V412.48H415.94V407.74H421.14V410.14H426.34V429.27H431.54V419.38H436.74V418.67H441.94V420.42H447.14V417.89H452.34V415.08H457.54V411.26H462.74V424.39H467.94V410.98H473.14V415.85H478.34V412.90H483.54V414.48H488.74V419.28H493.95V417.61H499.15V414.13H504.35V417.22H509.55V413.98H514.75V415.42H519.95V410.79H525.15V417.38H530.35V404.53H535.55V417.44H540.75V405.76H545.95V413.60H551.15V399.92H556.35V408.92H561.55V410.81H566.75V412.69H571.95V404.56H577.15V401.52H582.35V411.78H587.55V408.02H592.75V405.59H597.96V409.01H603.16V408.05H608.36V403.00H613.56V406.04H618.76V398.38H623.96V407.98H629.16V405.59H634.36V403.05H639.56V398.74H644.76V402.36H649.96V404.69H655.16V400.31H660.36V394.73H665.56V361.90H670.76V364.73H675.96V409.18H681.16V403.85H686.36V399.17H691.56V403.16H696.77V397.63H701.97V389.91H707.17V379.92H712.37V382.78H717.57V375.93H722.77V376.10H727.97V373.82H733.17V349.58H738.37V385.26H743.57V377.87H748.77V367.38H753.97V356.28H759.17V345.20H764.37V337.05H769.57V359.99H774.77V339.01H779.97V342.95H785.17V358.41H790.37V343.97H795.58V342.90H800.78V330.66H805.98V304.78H811.18V338.87H816.38V305.60H821.58V352.66H826.78V346.53H831.98V330.82H837.18V335.97H842.38V321.77H847.58V304.55H852.78V325.18H857.98V346.65H863.18V338.14H868.38V335.48H873.58V346.89H878.78V334.37H883.98V345.46H889.18V357.77H894.39V359.50H899.59V357.72H904.79V360.10H909.99V364.31H915.19V365.21H920.39V367.36H925.59V365.22H930.79V374.34H935.99V372.91H941.19V374.76H946.39V369.81H951.59V371.06H956.79V372.35H961.99V364.48H967.19V367.61H972.39V361.31H977.59V355.39H982.79V353.88H987.99V348.96H993.20V326.92H998.40V335.84H1003.60V337.30H1008.80V328.70H1014.00V277.82H1019.20V121.18H1024.40" stroke="#2259b5" stroke-width="1.6" fill="none" /><path id="spectrum1" d="M114.00 426.08H114.31V421.40H119.51V430.43H124.71V436.36H129.91V430.91H135.11V426.63H140.31V417.87H145.51V425.19H150.71V417.32H155.91V428.75H161.11V419.67H166.31V421.80H171.51V415.99H176.71V432.38H181.91V413.64H187.11V414.42H192.31V405.76H197.52V414.22H202.72V414.08H207.92V407.75H213.12V400.61H218.32V417.37H223.52V408.93H228.72V413.86H233.92V407.41H239.12V414.65H244.32V408.61H249.52V407.44H254.72V403.30H259.92V404.92H265.12V401.54H270.32V409.18H275.52V404.52H280.72V394.41H285.92V400.80H291.12V403.55H296.33V401.93H301.53V393.45H306.73V400.83H311.93V399.52H317.13V403.89H322.33V399.88H327.53V400.51H332.73V400.68H337.93V400.96H343.13V395.12H348.33V398.32H353.53V389.17H358.73V398.36H363.93V395.43H369.13V400.22H374.33V405.98H379.53V399.94H384.73V394.25H389.93V401.38H395.14V392.33H400.34V403.35H405.54V391.71H410.74V389.13H415.94V392.41H421.14V391.35H426.34V395.52H431.54V396.44H436.74V389.57H441.94V398.38H447.14V391.49H452.34V392.06H457.54V393.51H462.74V395.58H467.94V390.78H473.14V384.77H478.34V384.85H483.54V393.14H488.74V394.57H493.95V388.30H499.15V393.57H504.35V392.91H509.55V392.05H514.75V389.60H519.95V384.90H525.15V386.32H530.35V378.49H535.55V393.13H540.75V389.84H545.95V393.03H551.15V376.86H556.35V381.32H561.55V384.92H566.75V388.19H571.95V384.82H577.15V382.74H582.35V374.27H587.55V379.67H592.75V379.94H597.96V376.99H603.16V379.96H608.36V382.81H613.56V385.31H618.76V380.40H623.96V384.11H629.16V382.43H634.36V378.61H639.56V371.06H644.76V381.23H649.96V378.43H655.16V372.28H660.36V362.39H665.56V328.63H670.76V326.74H675.96V378.78H681.16V379.43H686.36V369.18H691.56V373.16H696.77V361.63H701.97V364.57H707.17V357.03H712.37V362.55H717.57V354.21H722.77V344.96H727.97V344.70H733.17V322.58H738.37V362.08H743.57V348.08H748.77V338.00H753.97V333.59H759.17V314.83H764.37V304.54H769.57V330.07H774.77V307.74H779.97V312.06H785.17V336.53H790.37V316.58H795.58V317.56H800.78V297.25H805.98V274.73H811.18V313.32H816.38V274.89H821.58V329.46H826.78V321.23H831.98V302.16H837.18V310.29H842.38V295.36H847.58V274.73H852.78V300.77H857.98V325.28H863.18V318.05H868.38V311.80H873.58V327.21H878.78V314.39H883.98V326.57H889.18V337.07H894.39V343.08H899.59V343.27H904.79V345.90H909.99V354.10H915.19V357.41H920.39V356.09H925.59V363.62H930.79V366.73H935.99V371.19H941.19V372.32H946.39V370.85H951.59V374.69H956.79V375.70H961.99V368.72H967.19V374.59H972.39V371.48H977.59V365.68H982.79V364.01H987.99V364.25H993.20V338.92H998.40V349.64H1003.60V352.96H1008.80V344.63H1014.00V289.59H1019.20V111.27H1024.40" stroke="#008375" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/><path id="spectrum2" d="M114.00 448.65H114.31V455.23H119.51V437.33H124.71V442.73H129.91V458.10H135.11V462.50H140.31V448.94H145.51V461.37H150.71V439.86H155.91V456.10H161.11V441.99H166.31V446.58H171.51V442.15H176.71V440.55H181.91V440.61H187.11V442.31H192.31V436.84H197.52V439.75H202.72V441.47H207.92V447.35H213.12V430.25H218.32V441.27H223.52V429.70H228.72V445.15H233.92V423.55H239.12V433.37H244.32V432.15H249.52V431.83H254.72V426.26H259.92V424.66H265.12V434.10H270.32V423.91H275.52V429.19H280.72V430.89H285.92V430.19H291.12V427.17H296.33V433.09H301.53V425.19H306.73V427.55H311.93V426.72H317.13V437.55H322.33V424.47H327.53V434.53H332.73V426.91H337.93V424.71H343.13V423.17H348.33V426.78H353.53V418.58H358.73V424.76H363.93V421.42H369.13V431.81H374.33V429.89H379.53V424.38H384.73V423.26H389.93V420.87H395.14V425.41H400.34V422.71H405.54V417.33H410.74V413.05H415.94V408.13H421.14V416.05H426.34V432.61H431.54V418.33H436.74V421.24H441.94V423.89H447.14V415.48H452.34V418.55H457.54V417.17H462.74V424.70H467.94V414.46H473.14V417.24H478.34V417.04H483.54V415.73H488.74V421.28H493.95V418.79H499.15V418.45H504.35V417.90H509.55V417.46H514.75V417.83H519.95V412.98H525.15V417.45H530.35V405.27H535.55V417.88H540.75V408.55H545.95V413.89H551.15V401.37H556.35V412.59H561.55V414.52H566.75V415.71H571.95V406.28H577.15V401.84H582.35V414.79H587.55V409.65H592.75V409.08H597.96V414.66H603.16V409.62H608.36V406.49H613.56V406.65H618.76V398.40H623.96V410.00H629.16V405.40H634.36V406.33H639.56V399.10H644.76V403.31H649.96V406.34H655.16V402.60H660.36V395.65H665.56V362.28H670.76V365.49H675.96V410.25H681.16V405.24H686.36V398.51H691.56V403.30H696.77V396.98H701.97V392.06H707.17V381.88H712.37V385.24H717.57V376.54H722.77V378.09H727.97V373.78H733.17V350.30H738.37V386.11H743.57V379.25H748.77V367.37H753.97V356.31H759.17V345.70H764.37V336.50H769.57V360.46H774.77V339.11H779.97V343.01H785.17V358.50H790.37V343.77H795.58V343.15H800.78V330.88H805.98V305.03H811.18V338.93H816.38V305.46H821.58V353.16H826.78V347.10H831.98V330.65H837.18V335.99H842.38V321.82H847.58V304.51H852.78V325.42H857.98V347.04H863.18V337.75H868.38V335.20H873.58V346.80H878.78V334.22H883.98V346.31H889.18V358.06H894.39V359.90H899.59V357.55H904.79V360.31H909.99V364.57H915.19V365.74H920.39V367.98H925.59V365.90H930.79V374.61H935.99V372.73H941.19V374.46H946.39V369.73H951.59V371.18H956.79V372.30H961.99V364.15H967.19V367.58H972.39V361.30H977.59V355.40H982.79V353.67H987.99V348.92H993.20V326.89H998.40V335.84H1003.60V337.30H1008.80V328.70H1014.00V277.82H1019.20V121.18H1024.40" stroke="#c34e12" stroke-width="1.6" fill="none" /><path id="spectrum3" d="M114.00 425.48H114.31V425.28H119.51V432.86H124.71V439.23H129.91V434.14H135.11V431.38H140.31V419.40H145.51V424.65H150.71V420.76H155.91V433.86H161.11V417.94H166.31V423.67H171.51V417.04H176.71V438.21H181.91V411.77H187.11V417.40H192.31V410.75H197.52V420.70H202.72V419.00H207.92V412.78H213.12V403.09H218.32V417.55H223.52V408.35H228.72V422.19H233.92V411.10H239.12V412.08H244.32V410.70H249.52V406.63H254.72V405.02H259.92V405.47H265.12V405.82H270.32V414.58H275.52V404.19H280.72V393.74H285.92V400.05H291.12V407.52H296.33V405.37H301.53V394.14H306.73V402.84H311.93V401.55H317.13V407.52H322.33V401.74H327.53V404.36H332.73V404.16H337.93V403.55H343.13V398.75H348.33V399.12H353.53V391.10H358.73V399.63H363.93V396.94H369.13V403.01H374.33V406.73H379.53V401.56H384.73V394.94H389.93V402.41H395.14V395.72H400.34V406.38H405.54V393.01H410.74V391.94H415.94V390.83H421.14V393.37H426.34V398.49H431.54V396.44H436.74V391.79H441.94V400.76H447.14V391.58H452.34V393.91H457.54V396.85H462.74V395.54H467.94V392.91H473.14V390.26H478.34V387.26H483.54V390.47H488.74V393.66H493.95V390.38H499.15V394.54H504.35V392.09H509.55V393.06H514.75V390.41H519.95V386.19H525.15V385.86H530.35V380.19H535.55V393.73H540.75V392.25H545.95V390.69H551.15V377.13H556.35V382.61H561.55V388.17H566.75V389.76H571.95V384.70H577.15V381.11H582.35V376.37H587.55V380.35H592.75V382.30H597.96V380.87H603.16V380.33H608.36V384.89H613.56V385.20H618.76V380.05H623.96V386.37H629.16V384.06H634.36V380.30H639.56V372.08H644.76V383.05H649.96V380.81H655.16V372.73H660.36V363.94H665.56V328.91H670.76V327.41H675.96V379.69H681.16V379.06H686.36V369.79H691.56V374.02H696.77V362.26H701.97V364.80H707.17V357.54H712.37V363.64H717.57V354.40H722.77V345.18H727.97V344.59H733.17V323.40H738.37V363.11H743.57V348.61H748.77V338.22H753.97V334.10H759.17V314.81H764.37V304.30H769.57V330.21H774.77V308.12H779.97V312.45H785.17V336.63H790.37V316.49H795.58V317.71H800.78V297.42H805.98V274.84H811.18V313.51H816.38V274.92H821.58V329.83H826.78V321.62H831.98V301.98H837.18V310.49H842.38V295.31H847.58V274.74H852.78V301.05H857.98V325.56H863.18V318.23H868.38V311.50H873.58V327.32H878.78V314.37H883.98V327.12H889.18V337.08H894.39V342.83H899.59V343.28H904.79V345.87H909.99V354.23H915.19V358.58H920.39V355.95H925.59V364.16H930.79V366.84H935.99V371.08H941.19V372.30H946.39V370.90H951.59V375.20H956.79V375.66H961.99V368.54H967.19V374.46H972.39V371.52H977.59V365.75H982.79V363.76H987.99V364.10H993.20V338.88H998.40V349.65H1003.60V352.95H1008.80V344.63H1014.00V289.59H1019.20V111.27H1024.40" stroke="#8442ad" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/><g class="probe" tabindex="0" aria-label="1 – 1.006 eV · n/s per unit lethargy
+9a × coll1   22563
+9a × coll2   34363
+9b × coll1   21911
+9b × coll2   34776"><path d="M114.15339403493988 26V488"/><rect x="114.0" y="26" width="0.30678806987975804" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.006 – 1.105 eV · n/s per unit lethargy
+9a × coll1   21834
+9a × coll2   37721
+9b × coll1   19220
+9b × coll2   34915"><path d="M116.90704990114416 26V488"/><rect x="114.30678806987976" y="26" width="5.200523662528809" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.105 – 1.215 eV · n/s per unit lethargy
+9a × coll1   26229
+9a × coll2   31511
+9b × coll1   27459
+9b × coll2   30022"><path d="M122.10757356367291 26V488"/><rect x="119.50731173240857" y="26" width="5.2005236625286955" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.215 – 1.335 eV · n/s per unit lethargy
+9a × coll1   27495
+9a × coll2   27993
+9b × coll1   24658
+9b × coll2   26441"><path d="M127.30809722620165 26V488"/><rect x="124.70783539493726" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.335 – 1.467 eV · n/s per unit lethargy
+9a × coll1   18824
+9a × coll2   31207
+9b × coll1   18151
+9b × coll2   29261"><path d="M132.50862088873043 26V488"/><rect x="129.90835905746604" y="26" width="5.200523662528809" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.467 – 1.612 eV · n/s per unit lethargy
+9a × coll1   18447
+9a × coll2   33987
+9b × coll1   16626
+9b × coll2   30916"><path d="M137.70914455125921 26V488"/><rect x="135.10888271999485" y="26" width="5.2005236625286955" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.612 – 1.772 eV · n/s per unit lethargy
+9a × coll1   26667
+9a × coll2   40472
+9b × coll1   21787
+9b × coll2   39260"><path d="M142.90966821378794 26V488"/><rect x="140.30940638252355" y="26" width="5.200523662528809" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.772 – 1.947 eV · n/s per unit lethargy
+9a × coll1   19329
+9a × coll2   34979
+9b × coll1   17005
+9b × coll2   35355"><path d="M148.11019187631678 26V488"/><rect x="145.50993004505236" y="26" width="5.200523662528809" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.947 – 2.14 eV · n/s per unit lethargy
+9a × coll1   27277
+9a × coll2   40919
+9b × coll1   26110
+9b × coll2   38209"><path d="M153.3107155388455 26V488"/><rect x="150.71045370758117" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2.14 – 2.352 eV · n/s per unit lethargy
+9a × coll1   20306
+9a × coll2   32584
+9b × coll1   18889
+9b × coll2   29428"><path d="M158.51123920137422 26V488"/><rect x="155.91097737010983" y="26" width="5.200523662528809" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2.352 – 2.585 eV · n/s per unit lethargy
+9a × coll1   26974
+9a × coll2   39047
+9b × coll1   25026
+9b × coll2   40418"><path d="M163.71176286390306 26V488"/><rect x="161.11150103263864" y="26" width="5.200523662528809" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2.585 – 2.841 eV · n/s per unit lethargy
+9a × coll1   22396
+9a × coll2   37425
+9b × coll1   22834
+9b × coll2   36052"><path d="M168.91228652643179 26V488"/><rect x="166.31202469516745" y="26" width="5.2005236625286955" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2.841 – 3.122 eV · n/s per unit lethargy
+9a × coll1   24866
+9a × coll2   42019
+9b × coll1   24945
+9b × coll2   41147"><path d="M174.11281018896057 26V488"/><rect x="171.51254835769615" y="26" width="5.200523662528809" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="3.122 – 3.431 eV · n/s per unit lethargy
+9a × coll1   28469
+9a × coll2   30308
+9b × coll1   25752
+9b × coll2   26980"><path d="M179.31333385148935 26V488"/><rect x="176.71307202022496" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="3.431 – 3.771 eV · n/s per unit lethargy
+9a × coll1   26235
+9a × coll2   44038
+9b × coll1   25723
+9b × coll2   45709"><path d="M184.5138575140181 26V488"/><rect x="181.91359568275374" y="26" width="5.200523662528724" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="3.771 – 4.144 eV · n/s per unit lethargy
+9a × coll1   27637
+9a × coll2   43359
+9b × coll1   24864
+9b × coll2   40855"><path d="M189.71438117654685 26V488"/><rect x="187.11411934528246" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="4.144 – 4.555 eV · n/s per unit lethargy
+9a × coll1   30751
+9a × coll2   51526
+9b × coll1   27731
+9b × coll2   46647"><path d="M194.91490483907563 26V488"/><rect x="192.31464300781124" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="4.555 – 5.006 eV · n/s per unit lethargy
+9a × coll1   29121
+9a × coll2   43527
+9b × coll1   26169
+9b × coll2   38253"><path d="M200.11542850160438 26V488"/><rect x="197.51516667034002" y="26" width="5.200523662528724" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="5.006 – 5.501 eV · n/s per unit lethargy
+9a × coll1   28299
+9a × coll2   43649
+9b × coll1   25285
+9b × coll2   39572"><path d="M205.31595216413314 26V488"/><rect x="202.71569033286875" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="5.501 – 6.046 eV · n/s per unit lethargy
+9a × coll1   22909
+9a × coll2   49521
+9b × coll1   22487
+9b × coll2   44794"><path d="M210.51647582666195 26V488"/><rect x="207.91621399539753" y="26" width="5.200523662528838" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="6.046 – 6.645 eV · n/s per unit lethargy
+9a × coll1   33721
+9a × coll2   57101
+9b × coll1   31621
+9b × coll2   54345"><path d="M215.7169994891907 26V488"/><rect x="213.11673765792636" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="6.645 – 7.303 eV · n/s per unit lethargy
+9a × coll1   23781
+9a × coll2   40883
+9b × coll1   25387
+9b × coll2   40731"><path d="M220.91752315171942 26V488"/><rect x="218.31726132045503" y="26" width="5.200523662528809" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="7.303 – 8.026 eV · n/s per unit lethargy
+9a × coll1   28154
+9a × coll2   48375
+9b × coll1   31974
+9b × coll2   48938"><path d="M226.11804681424826 26V488"/><rect x="223.51778498298384" y="26" width="5.200523662528809" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="8.026 – 8.821 eV · n/s per unit lethargy
+9a × coll1   30118
+9a × coll2   43847
+9b × coll1   23498
+9b × coll2   37132"><path d="M231.31857047677698 26V488"/><rect x="228.71830864551265" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="8.821 – 9.694 eV · n/s per unit lethargy
+9a × coll1   40271
+9a × coll2   49855
+9b × coll1   36145
+9b × coll2   46321"><path d="M236.5190941393057 26V488"/><rect x="233.91883230804132" y="26" width="5.200523662528809" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="9.694 – 10.65 eV · n/s per unit lethargy
+9a × coll1   30550
+9a × coll2   43159
+9b × coll1   29716
+9b × coll2   45428"><path d="M241.71961780183454 26V488"/><rect x="239.11935597057013" y="26" width="5.200523662528809" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="10.65 – 11.71 eV · n/s per unit lethargy
+9a × coll1   32372
+9a × coll2   48680
+9b × coll1   30450
+9b × coll2   46691"><path d="M246.92014146436327 26V488"/><rect x="244.31987963309894" y="26" width="5.2005236625286955" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="11.71 – 12.87 eV · n/s per unit lethargy
+9a × coll1   31135
+9a × coll2   49829
+9b × coll1   30641
+9b × coll2   50644"><path d="M252.12066512689202 26V488"/><rect x="249.52040329562763" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="12.87 – 14.14 eV · n/s per unit lethargy
+9a × coll1   35481
+9a × coll2   54119
+9b × coll1   34243
+9b × coll2   52289"><path d="M257.32118878942083 26V488"/><rect x="254.7209269581564" y="26" width="5.200523662528809" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="14.14 – 15.54 eV · n/s per unit lethargy
+9a × coll1   36158
+9a × coll2   52399
+9b × coll1   35351
+9b × coll2   51824"><path d="M262.5217124519496 26V488"/><rect x="259.9214506206852" y="26" width="5.200523662528724" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="15.54 – 17.08 eV · n/s per unit lethargy
+9a × coll1   31808
+9a × coll2   56044
+9b × coll1   29287
+9b × coll2   51466"><path d="M267.72223611447833 26V488"/><rect x="265.12197428321394" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="17.08 – 18.77 eV · n/s per unit lethargy
+9a × coll1   39584
+9a × coll2   48130
+9b × coll1   35880
+9b × coll2   43219"><path d="M272.9227597770071 26V488"/><rect x="270.3224979457427" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="18.77 – 20.63 eV · n/s per unit lethargy
+9a × coll1   33704
+9a × coll2   52813
+9b × coll1   32295
+9b × coll2   53161"><path d="M278.12328343953584 26V488"/><rect x="275.5230216082715" y="26" width="5.200523662528724" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="20.63 – 22.67 eV · n/s per unit lethargy
+9a × coll1   34402
+9a × coll2   64615
+9b × coll1   31222
+9b × coll2   65475"><path d="M283.3238071020646 26V488"/><rect x="280.72354527080023" y="26" width="5.200523662528838" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="22.67 – 24.92 eV · n/s per unit lethargy
+9a × coll1   31383
+9a × coll2   56881
+9b × coll1   31659
+9b × coll2   57738"><path d="M288.52433076459346 26V488"/><rect x="285.92406893332907" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="24.92 – 27.39 eV · n/s per unit lethargy
+9a × coll1   37702
+9a × coll2   53851
+9b × coll1   33622
+9b × coll2   49752"><path d="M293.7248544271222 26V488"/><rect x="291.12459259585785" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="27.39 – 30.1 eV · n/s per unit lethargy
+9a × coll1   29676
+9a × coll2   55610
+9b × coll1   29882
+9b × coll2   51932"><path d="M298.9253780896509 26V488"/><rect x="296.3251162583865" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="30.1 – 33.08 eV · n/s per unit lethargy
+9a × coll1   35904
+9a × coll2   65856
+9b × coll1   34980
+9b × coll2   64958"><path d="M304.1259017521797 26V488"/><rect x="301.5256399209153" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="33.08 – 36.35 eV · n/s per unit lethargy
+9a × coll1   36595
+9a × coll2   56846
+9b × coll1   33370
+9b × coll2   54617"><path d="M309.3264254147084 26V488"/><rect x="306.7261635834441" y="26" width="5.200523662528724" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="36.35 – 39.95 eV · n/s per unit lethargy
+9a × coll1   34745
+9a × coll2   58358
+9b × coll1   33932
+9b × coll2   56038"><path d="M314.5269490772372 26V488"/><rect x="311.9266872459728" y="26" width="5.200523662528838" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="39.95 – 43.91 eV · n/s per unit lethargy
+9a × coll1   32460
+9a × coll2   53487
+9b × coll1   27337
+9b × coll2   49755"><path d="M319.72747273976603 26V488"/><rect x="317.12721090850164" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="43.91 – 48.26 eV · n/s per unit lethargy
+9a × coll1   38079
+9a × coll2   57936
+9b × coll1   35484
+9b × coll2   55828"><path d="M324.92799640229475 26V488"/><rect x="322.3277345710304" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="48.26 – 53.04 eV · n/s per unit lethargy
+9a × coll1   33896
+9a × coll2   57217
+9b × coll1   29035
+9b × coll2   52985"><path d="M330.12852006482353 26V488"/><rect x="327.5282582335591" y="26" width="5.200523662528838" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="53.04 – 58.29 eV · n/s per unit lethargy
+9a × coll1   35549
+9a × coll2   57014
+9b × coll1   33800
+9b × coll2   53194"><path d="M335.3290437273523 26V488"/><rect x="332.7287818960879" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="58.29 – 64.06 eV · n/s per unit lethargy
+9a × coll1   37140
+9a × coll2   56704
+9b × coll1   35316
+9b × coll2   53845"><path d="M340.52956738988104 26V488"/><rect x="337.9293055586167" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="64.06 – 70.4 eV · n/s per unit lethargy
+9a × coll1   42273
+9a × coll2   63701
+9b × coll1   36415
+9b × coll2   59250"><path d="M345.73009105240976 26V488"/><rect x="343.12982922114537" y="26" width="5.200523662528838" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="70.4 – 77.37 eV · n/s per unit lethargy
+9a × coll1   34485
+9a × coll2   59766
+9b × coll1   33890
+9b × coll2   58822"><path d="M350.9306147149386 26V488"/><rect x="348.3303528836742" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="77.37 – 85.03 eV · n/s per unit lethargy
+9a × coll1   42473
+9a × coll2   71725
+9b × coll1   39906
+9b × coll2   69024"><path d="M356.1311383774673 26V488"/><rect x="353.530876546203" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="85.03 – 93.45 eV · n/s per unit lethargy
+9a × coll1   35530
+9a × coll2   59714
+9b × coll1   35280
+9b × coll2   58225"><path d="M361.3316620399961 26V488"/><rect x="358.73140020873166" y="26" width="5.200523662528838" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="93.45 – 102.7 eV · n/s per unit lethargy
+9a × coll1   39991
+9a × coll2   63305
+9b × coll1   37713
+9b × coll2   61434"><path d="M366.5321857025249 26V488"/><rect x="363.9319238712605" y="26" width="5.200523662528838" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="102.7 – 112.9 eV · n/s per unit lethargy
+9a × coll1   31910
+9a × coll2   57541
+9b × coll1   30652
+9b × coll2   54436"><path d="M371.73270936505367 26V488"/><rect x="369.13244753378933" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="112.9 – 124 eV · n/s per unit lethargy
+9a × coll1   29803
+9a × coll2   51305
+9b × coll1   31847
+9b × coll2   50541"><path d="M376.9332330275824 26V488"/><rect x="374.332971196318" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="124 – 136.3 eV · n/s per unit lethargy
+9a × coll1   36692
+9a × coll2   57872
+9b × coll1   35552
+9b × coll2   56022"><path d="M382.1337566901112 26V488"/><rect x="379.5334948588468" y="26" width="5.200523662528838" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="136.3 – 149.8 eV · n/s per unit lethargy
+9a × coll1   37542
+9a × coll2   64817
+9b × coll1   36349
+9b × coll2   63938"><path d="M387.33428035263995 26V488"/><rect x="384.7340185213756" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="149.8 – 164.7 eV · n/s per unit lethargy
+9a × coll1   38217
+9a × coll2   56226
+9b × coll1   38124
+9b × coll2   55086"><path d="M392.5348040151687 26V488"/><rect x="389.9345421839043" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="164.7 – 181 eV · n/s per unit lethargy
+9a × coll1   35918
+9a × coll2   67348
+9b × coll1   34823
+9b × coll2   62951"><path d="M397.73532767769746 26V488"/><rect x="395.13506584643306" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="181 – 198.9 eV · n/s per unit lethargy
+9a × coll1   37132
+9a × coll2   54058
+9b × coll1   36754
+9b × coll2   50890"><path d="M402.93585134022624 26V488"/><rect x="400.33558950896185" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="198.9 – 218.6 eV · n/s per unit lethargy
+9a × coll1   40089
+9a × coll2   68183
+9b × coll1   40913
+9b × coll2   66441"><path d="M408.136375002755 26V488"/><rect x="405.5361131714906" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="218.6 – 240.2 eV · n/s per unit lethargy
+9a × coll1   45066
+9a × coll2   71779
+9b × coll1   44555
+9b × coll2   67868"><path d="M413.3368986652838 26V488"/><rect x="410.7366368340194" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="240.2 – 264 eV · n/s per unit lethargy
+9a × coll1   49532
+9a × coll2   67244
+9b × coll1   49147
+9b × coll2   69389"><path d="M418.5374223278125 26V488"/><rect x="415.9371604965482" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="264 – 290.2 eV · n/s per unit lethargy
+9a × coll1   47217
+9a × coll2   68670
+9b × coll1   41968
+9b × coll2   65958"><path d="M423.73794599034125 26V488"/><rect x="421.13768415907685" y="26" width="5.200523662528838" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="290.2 – 318.9 eV · n/s per unit lethargy
+9a × coll1   32244
+9a × coll2   63191
+9b × coll1   30168
+9b × coll2   59561"><path d="M428.9384696528701 26V488"/><rect x="426.3382078216057" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="318.9 – 350.5 eV · n/s per unit lethargy
+9a × coll1   39273
+9a × coll2   62044
+9b × coll1   40108
+9b × coll2   62044"><path d="M434.1389933153988 26V488"/><rect x="431.5387314841345" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="350.5 – 385.2 eV · n/s per unit lethargy
+9a × coll1   39831
+9a × coll2   71161
+9b × coll1   37847
+9b × coll2   68075"><path d="M439.3395169779276 26V488"/><rect x="436.73925514666314" y="26" width="5.200523662528838" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="385.2 – 423.3 eV · n/s per unit lethargy
+9a × coll1   38467
+9a × coll2   59693
+9b × coll1   35899
+9b × coll2   56928"><path d="M444.54004064045637 26V488"/><rect x="441.939778809192" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="423.3 – 465.2 eV · n/s per unit lethargy
+9a × coll1   40458
+9a × coll2   68478
+9b × coll1   42451
+9b × coll2   68362"><path d="M449.74056430298515 26V488"/><rect x="447.14030247172076" y="26" width="5.200523662528724" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="465.2 – 511.3 eV · n/s per unit lethargy
+9a × coll1   42794
+9a × coll2   67710
+9b × coll1   39932
+9b × coll2   65255"><path d="M454.9410879655139 26V488"/><rect x="452.3408261342495" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="511.3 – 561.9 eV · n/s per unit lethargy
+9a × coll1   46179
+9a × coll2   65779
+9b × coll1   41046
+9b × coll2   61542"><path d="M460.1416116280427 26V488"/><rect x="457.54134979677826" y="26" width="5.200523662528838" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="561.9 – 617.5 eV · n/s per unit lethargy
+9a × coll1   35539
+9a × coll2   63121
+9b × coll1   35321
+9b × coll2   63171"><path d="M465.34213529057143 26V488"/><rect x="462.7418734593071" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="617.5 – 678.7 eV · n/s per unit lethargy
+9a × coll1   46439
+9a × coll2   69454
+9b × coll1   43325
+9b × coll2   66573"><path d="M470.54265895310016 26V488"/><rect x="467.94239712183577" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="678.7 – 745.9 eV · n/s per unit lethargy
+9a × coll1   42137
+9a × coll2   78306
+9b × coll1   40983
+9b × coll2   70188"><path d="M475.74318261562894 26V488"/><rect x="473.14292078436455" y="26" width="5.200523662528838" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="745.9 – 819.7 eV · n/s per unit lethargy
+9a × coll1   44693
+9a × coll2   78180
+9b × coll1   41149
+9b × coll2   74514"><path d="M480.9437062781577 26V488"/><rect x="478.3434444468934" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="819.7 – 900.9 eV · n/s per unit lethargy
+9a × coll1   43305
+9a × coll2   66274
+9b × coll1   42236
+9b × coll2   69894"><path d="M486.14422994068644 26V488"/><rect x="483.54396810942205" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="900.9 – 990.1 eV · n/s per unit lethargy
+9a × coll1   39350
+9a × coll2   64410
+9b × coll1   37814
+9b × coll2   65582"><path d="M491.34475360321517 26V488"/><rect x="488.74449177195083" y="26" width="5.200523662528724" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="990.1 – 1088 eV · n/s per unit lethargy
+9a × coll1   40689
+9a × coll2   72974
+9b × coll1   39738
+9b × coll2   70013"><path d="M496.54527726574395 26V488"/><rect x="493.94501543447956" y="26" width="5.200523662528838" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1088 – 1196 eV · n/s per unit lethargy
+9a × coll1   43607
+9a × coll2   65699
+9b × coll1   40008
+9b × coll2   64449"><path d="M501.74580092827273 26V488"/><rect x="499.1455390970084" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1196 – 1314 eV · n/s per unit lethargy
+9a × coll1   41006
+9a × coll2   66576
+9b × coll1   40453
+9b × coll2   67668"><path d="M506.9463245908015 26V488"/><rect x="504.34606275953706" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1314 – 1444 eV · n/s per unit lethargy
+9a × coll1   43742
+9a × coll2   67728
+9b × coll1   40807
+9b × coll2   66375"><path d="M512.1468482533303 26V488"/><rect x="509.54658642206596" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1444 – 1587 eV · n/s per unit lethargy
+9a × coll1   42502
+9a × coll2   71107
+9b × coll1   40511
+9b × coll2   69975"><path d="M517.347371915859 26V488"/><rect x="514.7471100845946" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1587 – 1745 eV · n/s per unit lethargy
+9a × coll1   46611
+9a × coll2   78103
+9b × coll1   44618
+9b × coll2   76118"><path d="M522.5478955783877 26V488"/><rect x="519.9476337471233" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1745 – 1917 eV · n/s per unit lethargy
+9a × coll1   40874
+9a × coll2   75926
+9b × coll1   40819
+9b × coll2   76621"><path d="M527.7484192409165 26V488"/><rect x="525.1481574096522" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1917 – 2107 eV · n/s per unit lethargy
+9a × coll1   52809
+9a × coll2   88751
+9b × coll1   52035
+9b × coll2   85786"><path d="M532.9489429034452 26V488"/><rect x="530.3486810721809" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2107 – 2316 eV · n/s per unit lethargy
+9a × coll1   40825
+9a × coll2   66281
+9b × coll1   40466
+9b × coll2   65494"><path d="M538.1494665659741 26V488"/><rect x="535.5492047347096" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2316 – 2545 eV · n/s per unit lethargy
+9a × coll1   51522
+9a × coll2   70767
+9b × coll1   48738
+9b × coll2   67455"><path d="M543.349990228503 26V488"/><rect x="540.7497283972385" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2545 – 2797 eV · n/s per unit lethargy
+9a × coll1   44067
+9a × coll2   66407
+9b × coll1   43813
+9b × coll2   69589"><path d="M548.5505138910316 26V488"/><rect x="545.9502520597673" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2797 – 3074 eV · n/s per unit lethargy
+9a × coll1   57894
+9a × coll2   91680
+9b × coll1   56236
+9b × coll2   91177"><path d="M553.7510375535604 26V488"/><rect x="551.150775722296" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="3074 – 3378 eV · n/s per unit lethargy
+9a × coll1   48377
+9a × coll2   83877
+9b × coll1   44972
+9b × coll2   81754"><path d="M558.9515612160892 26V488"/><rect x="556.3512993848249" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="3378 – 3713 eV · n/s per unit lethargy
+9a × coll1   46590
+9a × coll2   78060
+9b × coll1   43266
+9b × coll2   73174"><path d="M564.1520848786179 26V488"/><rect x="561.5518230473535" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="3713 – 4081 eV · n/s per unit lethargy
+9a × coll1   44880
+9a × coll2   73137
+9b × coll1   42255
+9b × coll2   70891"><path d="M569.3526085411467 26V488"/><rect x="566.7523467098822" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="4081 – 4485 eV · n/s per unit lethargy
+9a × coll1   52770
+9a × coll2   78216
+9b × coll1   50991
+9b × coll2   78412"><path d="M574.5531322036754 26V488"/><rect x="571.9528703724111" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="4485 – 4929 eV · n/s per unit lethargy
+9a × coll1   56077
+9a × coll2   81530
+9b × coll1   55714
+9b × coll2   84228"><path d="M579.7536558662041 26V488"/><rect x="577.1533940349398" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="4929 – 5417 eV · n/s per unit lethargy
+9a × coll1   45704
+9a × coll2   96528
+9b × coll1   43039
+9b × coll2   92575"><path d="M584.954179528733 26V488"/><rect x="582.3539176974685" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="5417 – 5953 eV · n/s per unit lethargy
+9a × coll1   49254
+9a × coll2   86684
+9b × coll1   47684
+9b × coll2   85515"><path d="M590.1547031912618 26V488"/><rect x="587.5544413599973" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="5953 – 6542 eV · n/s per unit lethargy
+9a × coll1   51707
+9a × coll2   86212
+9b × coll1   48223
+9b × coll2   82254"><path d="M595.3552268537906 26V488"/><rect x="592.7549650225262" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="6542 – 7190 eV · n/s per unit lethargy
+9a × coll1   48298
+9a × coll2   91439
+9b × coll1   43146
+9b × coll2   84630"><path d="M600.5557505163193 26V488"/><rect x="597.9554886850549" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="7190 – 7902 eV · n/s per unit lethargy
+9a × coll1   49232
+9a × coll2   86181
+9b × coll1   47714
+9b × coll2   85545"><path d="M605.7562741788481 26V488"/><rect x="603.1560123475838" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="7902 – 8685 eV · n/s per unit lethargy
+9a × coll1   54438
+9a × coll2   81427
+9b × coll1   50786
+9b × coll2   78115"><path d="M610.9567978413768 26V488"/><rect x="608.3565360101124" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="8685 – 9544 eV · n/s per unit lethargy
+9a × coll1   51241
+9a × coll2   77458
+9b × coll1   50622
+9b × coll2   77637"><path d="M616.1573215039056 26V488"/><rect x="613.5570596726411" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="9544 – 1.049e+04 eV · n/s per unit lethargy
+9a × coll1   59692
+9a × coll2   85429
+9b × coll1   59673
+9b × coll2   86021"><path d="M621.3578451664343 26V488"/><rect x="618.75758333517" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.049e+04 – 1.153e+04 eV · n/s per unit lethargy
+9a × coll1   49296
+9a × coll2   79336
+9b × coll1   47348
+9b × coll2   75845"><path d="M626.558368828963 26V488"/><rect x="623.9581069976987" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.153e+04 – 1.267e+04 eV · n/s per unit lethargy
+9a × coll1   51697
+9a × coll2   82045
+9b × coll1   51894
+9b × coll2   79424"><path d="M631.7588924914919 26V488"/><rect x="629.1586306602275" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.267e+04 – 1.392e+04 eV · n/s per unit lethargy
+9a × coll1   54393
+9a × coll2   88535
+9b × coll1   50947
+9b × coll2   85593"><path d="M636.9594161540206 26V488"/><rect x="634.3591543227562" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.392e+04 – 1.53e+04 eV · n/s per unit lethargy
+9a × coll1   59268
+9a × coll2   1.0291e+05
+9b × coll1   58842
+9b × coll2   1.0084e+05"><path d="M642.1599398165494 26V488"/><rect x="639.559677985285" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.53e+04 – 1.682e+04 eV · n/s per unit lethargy
+9a × coll1   55139
+9a × coll2   84034
+9b × coll1   54104
+9b × coll2   81025"><path d="M647.3604634790781 26V488"/><rect x="644.7602016478137" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.682e+04 – 1.848e+04 eV · n/s per unit lethargy
+9a × coll1   52642
+9a × coll2   88853
+9b × coll1   50930
+9b × coll2   84736"><path d="M652.5609871416069 26V488"/><rect x="649.9607253103426" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.848e+04 – 2.031e+04 eV · n/s per unit lethargy
+9a × coll1   57445
+9a × coll2   1.0044e+05
+9b × coll1   54879
+9b × coll2   99534"><path d="M657.7615108041357 26V488"/><rect x="655.1612489728712" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2.031e+04 – 2.232e+04 eV · n/s per unit lethargy
+9a × coll1   64194
+9a × coll2   1.2234e+05
+9b × coll1   63027
+9b × coll2   1.1862e+05"><path d="M662.9620344666645 26V488"/><rect x="660.3617726354" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2.232e+04 – 2.454e+04 eV · n/s per unit lethargy
+9a × coll1   1.2352e+05
+9a × coll2   2.398e+05
+9b × coll1   1.226e+05
+9b × coll2   2.3843e+05"><path d="M668.1625581291933 26V488"/><rect x="665.5622962979289" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2.454e+04 – 2.696e+04 eV · n/s per unit lethargy
+9a × coll1   1.1674e+05
+9a × coll2   2.4899e+05
+9b × coll1   1.15e+05
+9b × coll2   2.4569e+05"><path d="M673.3630817917219 26V488"/><rect x="670.7628199604576" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2.696e+04 – 2.963e+04 eV · n/s per unit lethargy
+9a × coll1   48129
+9a × coll2   88238
+9b × coll1   47116
+9b × coll2   86643"><path d="M678.5636054542507 26V488"/><rect x="675.9633436229863" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2.963e+04 – 3.257e+04 eV · n/s per unit lethargy
+9a × coll1   53527
+9a × coll2   87105
+9b × coll1   52068
+9b × coll2   87736"><path d="M683.7641291167795 26V488"/><rect x="681.1638672855152" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="3.257e+04 – 3.579e+04 eV · n/s per unit lethargy
+9a × coll1   58763
+9a × coll2   1.0683e+05
+9b × coll1   59544
+9b × coll2   1.0555e+05"><path d="M688.9646527793082 26V488"/><rect x="686.3643909480438" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="3.579e+04 – 3.934e+04 eV · n/s per unit lethargy
+9a × coll1   54265
+9a × coll2   98684
+9b × coll1   54112
+9b × coll2   97013"><path d="M694.165176441837 26V488"/><rect x="691.5649146105725" y="26" width="5.200523662529008" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="3.934e+04 – 4.323e+04 eV · n/s per unit lethargy
+9a × coll1   60587
+9a × coll2   1.2419e+05
+9b × coll1   61386
+9b × coll2   1.2265e+05"><path d="M699.3657001043659 26V488"/><rect x="696.7654382731015" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="4.323e+04 – 4.751e+04 eV · n/s per unit lethargy
+9a × coll1   70681
+9a × coll2   1.1714e+05
+9b × coll1   67710
+9b × coll2   1.1659e+05"><path d="M704.5662237668946 26V488"/><rect x="701.9659619356303" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="4.751e+04 – 5.222e+04 eV · n/s per unit lethargy
+9a × coll1   86244
+9a × coll2   1.3614e+05
+9b × coll1   82942
+9b × coll2   1.3474e+05"><path d="M709.7667474294234 26V488"/><rect x="707.1664855981589" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="5.222e+04 – 5.739e+04 eV · n/s per unit lethargy
+9a × coll1   81462
+9a × coll2   1.2194e+05
+9b × coll1   77575
+9b × coll2   1.1931e+05"><path d="M714.9672710919522 26V488"/><rect x="712.3670092606878" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="5.739e+04 – 6.307e+04 eV · n/s per unit lethargy
+9a × coll1   93399
+9a × coll2   1.4401e+05
+9b × coll1   92267
+9b × coll2   1.4344e+05"><path d="M720.1677947544808 26V488"/><rect x="717.5675329232165" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="6.307e+04 – 6.931e+04 eV · n/s per unit lethargy
+9a × coll1   93081
+9a × coll2   1.7314e+05
+9b × coll1   89456
+9b × coll2   1.7241e+05"><path d="M725.3683184170096 26V488"/><rect x="722.7680565857452" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="6.931e+04 – 7.618e+04 eV · n/s per unit lethargy
+9a × coll1   97403
+9a × coll2   1.7405e+05
+9b × coll1   97483
+9b × coll2   1.7442e+05"><path d="M730.5688420795384 26V488"/><rect x="727.9685802482741" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="7.618e+04 – 8.372e+04 eV · n/s per unit lethargy
+9a × coll1   1.5792e+05
+9a × coll2   2.7051e+05
+9b × coll1   1.5567e+05
+9b × coll2   2.6614e+05"><path d="M735.7693657420672 26V488"/><rect x="733.1691039108028" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="8.372e+04 – 9.201e+04 eV · n/s per unit lethargy
+9a × coll1   77534
+9a × coll2   1.231e+05
+9b × coll1   76233
+9b × coll2   1.206e+05"><path d="M740.969889404596 26V488"/><rect x="738.3696275733315" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="9.201e+04 – 1.011e+05 eV · n/s per unit lethargy
+9a × coll1   89841
+9a × coll2   1.6271e+05
+9b × coll1   87415
+9b × coll2   1.6101e+05"><path d="M746.1704130671247 26V488"/><rect x="743.5701512358604" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.011e+05 – 1.111e+05 eV · n/s per unit lethargy
+9a × coll1   1.1074e+05
+9a × coll2   1.9893e+05
+9b × coll1   1.1076e+05
+9b × coll2   1.9807e+05"><path d="M751.3709367296534 26V488"/><rect x="748.7706748983891" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.111e+05 – 1.221e+05 eV · n/s per unit lethargy
+9a × coll1   1.3818e+05
+9a × coll2   2.172e+05
+9b × coll1   1.381e+05
+9b × coll2   2.1502e+05"><path d="M756.5714603921822 26V488"/><rect x="753.9711985609177" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.221e+05 – 1.342e+05 eV · n/s per unit lethargy
+9a × coll1   1.7235e+05
+9a × coll2   3.1572e+05
+9b × coll1   1.7062e+05
+9b × coll2   3.1584e+05"><path d="M761.771984054711 26V488"/><rect x="759.1717222234466" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.342e+05 – 1.475e+05 eV · n/s per unit lethargy
+9a × coll1   2.0272e+05
+9a × coll2   3.8759e+05
+9b × coll1   2.0495e+05
+9b × coll2   3.8946e+05"><path d="M766.9725077172396 26V488"/><rect x="764.3722458859753" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.475e+05 – 1.621e+05 eV · n/s per unit lethargy
+9a × coll1   1.2834e+05
+9a × coll2   2.3301e+05
+9b × coll1   1.2713e+05
+9b × coll2   2.3236e+05"><path d="M772.1730313797684 26V488"/><rect x="769.572769548504" y="26" width="5.200523662529008" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.621e+05 – 1.782e+05 eV · n/s per unit lethargy
+9a × coll1   1.9496e+05
+9a × coll2   3.6366e+05
+9b × coll1   1.9457e+05
+9b × coll2   3.609e+05"><path d="M777.3735550422973 26V488"/><rect x="774.773293211033" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.782e+05 – 1.958e+05 eV · n/s per unit lethargy
+9a × coll1   1.8024e+05
+9a × coll2   3.3366e+05
+9b × coll1   1.8002e+05
+9b × coll2   3.3105e+05"><path d="M782.574078704826 26V488"/><rect x="779.9738168735616" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.958e+05 – 2.152e+05 eV · n/s per unit lethargy
+9a × coll1   1.3242e+05
+9a × coll2   2.0484e+05
+9b × coll1   1.3221e+05
+9b × coll2   2.0445e+05"><path d="M787.7746023673549 26V488"/><rect x="785.1743405360904" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2.152e+05 – 2.365e+05 eV · n/s per unit lethargy
+9a × coll1   1.766e+05
+9a × coll2   3.0488e+05
+9b × coll1   1.7733e+05
+9b × coll2   3.0543e+05"><path d="M792.9751260298835 26V488"/><rect x="790.3748641986192" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2.365e+05 – 2.599e+05 eV · n/s per unit lethargy
+9a × coll1   1.8043e+05
+9a × coll2   2.9901e+05
+9b × coll1   1.795e+05
+9b × coll2   2.9812e+05"><path d="M798.1756496924123 26V488"/><rect x="795.575387861148" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2.599e+05 – 2.857e+05 eV · n/s per unit lethargy
+9a × coll1   2.303e+05
+9a × coll2   4.4822e+05
+9b × coll1   2.2927e+05
+9b × coll2   4.4672e+05"><path d="M803.3761733549411 26V488"/><rect x="800.7759115236767" y="26" width="5.200523662529008" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2.857e+05 – 3.14e+05 eV · n/s per unit lethargy
+9a × coll1   3.8574e+05
+9a × coll2   7.0219e+05
+9b × coll1   3.8385e+05
+9b × coll2   7.0071e+05"><path d="M808.57669701747 26V488"/><rect x="805.9764351862057" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="3.14e+05 – 3.451e+05 eV · n/s per unit lethargy
+9a × coll1   1.9549e+05
+9a × coll2   3.2539e+05
+9b × coll1   1.9528e+05
+9b × coll2   3.2415e+05"><path d="M813.7772206799987 26V488"/><rect x="811.1769588487343" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="3.451e+05 – 3.792e+05 eV · n/s per unit lethargy
+9a × coll1   3.7947e+05
+9a × coll2   6.9996e+05
+9b × coll1   3.8057e+05
+9b × coll2   6.9967e+05"><path d="M818.9777443425274 26V488"/><rect x="816.377482511263" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="3.792e+05 – 4.168e+05 eV · n/s per unit lethargy
+9a × coll1   1.4853e+05
+9a × coll2   2.3587e+05
+9b × coll1   1.4705e+05
+9b × coll2   2.341e+05"><path d="M824.1782680050562 26V488"/><rect x="821.5780061737919" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="4.168e+05 – 4.58e+05 eV · n/s per unit lethargy
+9a × coll1   1.6781e+05
+9a × coll2   2.7791e+05
+9b × coll1   1.6593e+05
+9b × coll2   2.7573e+05"><path d="M829.3787916675849 26V488"/><rect x="826.7785298363206" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="4.58e+05 – 5.034e+05 eV · n/s per unit lethargy
+9a × coll1   2.2953e+05
+9a × coll2   4.0648e+05
+9b × coll1   2.3033e+05
+9b × coll2   4.0789e+05"><path d="M834.5793153301137 26V488"/><rect x="831.9790534988492" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="5.034e+05 – 5.532e+05 eV · n/s per unit lethargy
+9a × coll1   2.0715e+05
+9a × coll2   3.4563e+05
+9b × coll1   2.0708e+05
+9b × coll2   3.4429e+05"><path d="M839.7798389926425 26V488"/><rect x="837.1795771613781" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="5.532e+05 – 6.08e+05 eV · n/s per unit lethargy
+9a × coll1   2.749e+05
+9a × coll2   4.6549e+05
+9b × coll1   2.7464e+05
+9b × coll2   4.6594e+05"><path d="M844.9803626551711 26V488"/><rect x="842.3801008239068" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="6.08e+05 – 6.682e+05 eV · n/s per unit lethargy
+9a × coll1   3.8755e+05
+9a × coll2   7.0224e+05
+9b × coll1   3.8782e+05
+9b × coll2   7.0208e+05"><path d="M850.1808863177 26V488"/><rect x="847.5806244864356" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="6.682e+05 – 7.344e+05 eV · n/s per unit lethargy
+9a × coll1   2.5685e+05
+9a × coll2   4.1785e+05
+9b × coll1   2.5566e+05
+9b × coll2   4.1555e+05"><path d="M855.3814099802288 26V488"/><rect x="852.7811481489645" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="7.344e+05 – 8.071e+05 eV · n/s per unit lethargy
+9a × coll1   1.6742e+05
+9a × coll2   2.5636e+05
+9b × coll1   1.6611e+05
+9b × coll2   2.5492e+05"><path d="M860.5819336427575 26V488"/><rect x="857.9816718114931" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="8.071e+05 – 8.87e+05 eV · n/s per unit lethargy
+9a × coll1   1.9839e+05
+9a × coll2   2.9612e+05
+9b × coll1   1.9994e+05
+9b × coll2   2.9506e+05"><path d="M865.7824573052862 26V488"/><rect x="863.1821954740218" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="8.87e+05 – 9.748e+05 eV · n/s per unit lethargy
+9a × coll1   2.092e+05
+9a × coll2   3.3541e+05
+9b × coll1   2.1036e+05
+9b × coll2   3.3742e+05"><path d="M870.982980967815 26V488"/><rect x="868.3827191365507" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="9.748e+05 – 1.071e+06 eV · n/s per unit lethargy
+9a × coll1   1.6663e+05
+9a × coll2   2.4666e+05
+9b × coll1   1.6691e+05
+9b × coll2   2.4614e+05"><path d="M876.1835046303438 26V488"/><rect x="873.5832427990794" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.071e+06 – 1.177e+06 eV · n/s per unit lethargy
+9a × coll1   2.1385e+05
+9a × coll2   3.1849e+05
+9b × coll1   2.1451e+05
+9b × coll2   3.1864e+05"><path d="M881.3840282928726 26V488"/><rect x="878.7837664616081" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.177e+06 – 1.294e+06 eV · n/s per unit lethargy
+9a × coll1   1.7145e+05
+9a × coll2   2.4983e+05
+9b × coll1   1.6857e+05
+9b × coll2   2.4711e+05"><path d="M886.5845519554014 26V488"/><rect x="883.984290124137" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.294e+06 – 1.422e+06 eV · n/s per unit lethargy
+9a × coll1   1.3412e+05
+9a × coll2   2.0266e+05
+9b × coll1   1.3336e+05
+9b × coll2   2.0259e+05"><path d="M891.7850756179301 26V488"/><rect x="889.1848137866658" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.422e+06 – 1.563e+06 eV · n/s per unit lethargy
+9a × coll1   1.2958e+05
+9a × coll2   1.7976e+05
+9b × coll1   1.2856e+05
+9b × coll2   1.8065e+05"><path d="M896.9855992804589 26V488"/><rect x="894.3853374491945" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.563e+06 – 1.718e+06 eV · n/s per unit lethargy
+9a × coll1   1.3427e+05
+9a × coll2   1.791e+05
+9b × coll1   1.3471e+05
+9b × coll2   1.7904e+05"><path d="M902.1861229429877 26V488"/><rect x="899.5858611117234" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.718e+06 – 1.888e+06 eV · n/s per unit lethargy
+9a × coll1   1.2805e+05
+9a × coll2   1.6993e+05
+9b × coll1   1.275e+05
+9b × coll2   1.7005e+05"><path d="M907.3866466055164 26V488"/><rect x="904.786384774252" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.888e+06 – 2.075e+06 eV · n/s per unit lethargy
+9a × coll1   1.1772e+05
+9a × coll2   1.4433e+05
+9b × coll1   1.1713e+05
+9b × coll2   1.4395e+05"><path d="M912.5871702680452 26V488"/><rect x="909.9869084367807" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2.075e+06 – 2.28e+06 eV · n/s per unit lethargy
+9a × coll1   1.1564e+05
+9a × coll2   1.3511e+05
+9b × coll1   1.1443e+05
+9b × coll2   1.3198e+05"><path d="M917.787693930574 26V488"/><rect x="915.1874320993096" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2.28e+06 – 2.506e+06 eV · n/s per unit lethargy
+9a × coll1   1.1079e+05
+9a × coll2   1.3869e+05
+9b × coll1   1.0944e+05
+9b × coll2   1.391e+05"><path d="M922.9882175931027 26V488"/><rect x="920.3879557618384" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2.506e+06 – 2.754e+06 eV · n/s per unit lethargy
+9a × coll1   1.1561e+05
+9a × coll2   1.1936e+05
+9b × coll1   1.1407e+05
+9b × coll2   1.181e+05"><path d="M928.1887412556315 26V488"/><rect x="925.588479424367" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="2.754e+06 – 3.027e+06 eV · n/s per unit lethargy
+9a × coll1   96396
+9a × coll2   1.1219e+05
+9b × coll1   95875
+9b × coll2   1.1195e+05"><path d="M933.3892649181603 26V488"/><rect x="930.789003086896" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="3.027e+06 – 3.326e+06 eV · n/s per unit lethargy
+9a × coll1   99188
+9a × coll2   1.0265e+05
+9b × coll1   99548
+9b × coll2   1.0287e+05"><path d="M938.589788580689 26V488"/><rect x="935.9895267494246" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="3.326e+06 – 3.656e+06 eV · n/s per unit lethargy
+9a × coll1   95594
+9a × coll2   1.0037e+05
+9b × coll1   96160
+9b × coll2   1.0041e+05"><path d="M943.7903122432177 26V488"/><rect x="941.1900504119533" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="3.656e+06 – 4.018e+06 eV · n/s per unit lethargy
+9a × coll1   1.0551e+05
+9a × coll2   1.0335e+05
+9b × coll1   1.0569e+05
+9b × coll2   1.0324e+05"><path d="M948.9908359057465 26V488"/><rect x="946.3905740744822" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="4.018e+06 – 4.415e+06 eV · n/s per unit lethargy
+9a × coll1   1.0291e+05
+9a × coll2   95730
+9b × coll1   1.0266e+05
+9b × coll2   94753"><path d="M954.1913595682752 26V488"/><rect x="951.5910977370108" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="4.415e+06 – 4.853e+06 eV · n/s per unit lethargy
+9a × coll1   1.003e+05
+9a × coll2   93824
+9b × coll1   1.0041e+05
+9b × coll2   93895"><path d="M959.3918832308041 26V488"/><rect x="956.7916213995395" y="26" width="5.200523662529008" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="4.853e+06 – 5.333e+06 eV · n/s per unit lethargy
+9a × coll1   1.1734e+05
+9a × coll2   1.0782e+05
+9b × coll1   1.1812e+05
+9b × coll2   1.0821e+05"><path d="M964.5924068933328 26V488"/><rect x="961.9921450620685" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="5.333e+06 – 5.861e+06 eV · n/s per unit lethargy
+9a × coll1   1.1024e+05
+9a × coll2   95912
+9b × coll1   1.1031e+05
+9b × coll2   96163"><path d="M969.7929305558616 26V488"/><rect x="967.1926687245972" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="5.861e+06 – 6.442e+06 eV · n/s per unit lethargy
+9a × coll1   1.2499e+05
+9a × coll2   1.0205e+05
+9b × coll1   1.2502e+05
+9b × coll2   1.0198e+05"><path d="M974.9934542183903 26V488"/><rect x="972.393192387126" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="6.442e+06 – 7.079e+06 eV · n/s per unit lethargy
+9a × coll1   1.4065e+05
+9a × coll2   1.1455e+05
+9b × coll1   1.4061e+05
+9b × coll2   1.1441e+05"><path d="M980.1939778809192 26V488"/><rect x="977.5937160496547" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="7.079e+06 – 7.78e+06 eV · n/s per unit lethargy
+9a × coll1   1.4495e+05
+9a × coll2   1.1843e+05
+9b × coll1   1.4554e+05
+9b × coll2   1.1903e+05"><path d="M985.3945015434479 26V488"/><rect x="982.7942397121835" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="7.78e+06 – 8.551e+06 eV · n/s per unit lethargy
+9a × coll1   1.5987e+05
+9a × coll2   1.1787e+05
+9b × coll1   1.6002e+05
+9b × coll2   1.1823e+05"><path d="M990.5950252059768 26V488"/><rect x="987.9947633747122" y="26" width="5.200523662529008" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="8.551e+06 – 9.397e+06 eV · n/s per unit lethargy
+9a × coll1   2.4812e+05
+9a × coll2   1.9532e+05
+9b × coll1   2.4823e+05
+9b × coll2   1.9547e+05"><path d="M995.7955488685055 26V488"/><rect x="993.1952870372412" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="9.397e+06 – 1.033e+07 eV · n/s per unit lethargy
+9a × coll1   2.0767e+05
+9a × coll2   1.5773e+05
+9b × coll1   2.0767e+05
+9b × coll2   1.577e+05"><path d="M1000.9960725310342 26V488"/><rect x="998.3958106997699" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.033e+07 – 1.135e+07 eV · n/s per unit lethargy
+9a × coll1   2.0173e+05
+9a × coll2   1.4764e+05
+9b × coll1   2.0173e+05
+9b × coll2   1.4767e+05"><path d="M1006.196596193563 26V488"/><rect x="1003.5963343622985" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.135e+07 – 1.247e+07 eV · n/s per unit lethargy
+9a × coll1   2.3947e+05
+9a × coll2   1.7429e+05
+9b × coll1   2.3947e+05
+9b × coll2   1.7429e+05"><path d="M1011.3971198560918 26V488"/><rect x="1008.7968580248274" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.247e+07 – 1.371e+07 eV · n/s per unit lethargy
+9a × coll1   6.6033e+05
+9a × coll2   5.2225e+05
+9b × coll1   6.6033e+05
+9b × coll2   5.2225e+05"><path d="M1016.5976435186204 26V488"/><rect x="1013.9973816873561" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.371e+07 – 1.507e+07 eV · n/s per unit lethargy
+9a × coll1   1.4995e+07
+9a × coll2   1.8271e+07
+9b × coll1   1.4995e+07
+9b × coll2   1.8271e+07"><path d="M1021.7981671811492 26V488"/><rect x="1019.1979053498848" y="26" width="5.200523662528781" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.507e+07 – 1.656e+07 eV · n/s per unit lethargy
+9a × coll1   0
+9a × coll2   0
+9b × coll1   0
+9b × coll2   0"><path d="M1026.9986908436779 26V488"/><rect x="1024.3984290124135" y="26" width="5.200523662528667" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.656e+07 – 1.82e+07 eV · n/s per unit lethargy
+9a × coll1   0
+9a × coll2   0
+9b × coll1   0
+9b × coll2   0"><path d="M1032.1992145062068 26V488"/><rect x="1029.5989526749422" y="26" width="5.200523662528894" height="462" fill="transparent"/></g><g class="probe" tabindex="0" aria-label="1.82e+07 – 2e+07 eV · n/s per unit lethargy
+9a × coll1   0
+9a × coll2   0
+9b × coll1   0
+9b × coll2   0"><path d="M1037.3997381687354 26V488"/><rect x="1034.799476337471" y="26" width="5.200523662528894" height="462" fill="transparent"/></g>
+</svg></div><figcaption>Source strength 5 × 10⁸ n/s · Each bin shows the incoming rate divided by ln(Ehigh / Elow). Zero bins appear as gaps.</figcaption></figure>
+<output hidden></output></main>
 <script>
 const tip = document.querySelector('output');
 for (const button of document.querySelectorAll('button')) {

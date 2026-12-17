@@ -1,0 +1,62 @@
+% Compile from piles/ after running plot_pileC_gammas.py for the reference case.
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.8in]{geometry}
+\usepackage{booktabs,graphicx}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{9pt}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.04}
+\begin{document}
+\renewcommand{\arraystretch}{1.14}
+{\Large\bfseries Pile C photon emission rates}\par
+Nine 5.08~cm depleted uranium (DU) cubes in PTFE, layout 9a, collimator~2.
+The 30.48~cm pile has 2.54~cm outer plates and a 10~cm gap from the
+collimator mouth. It contains 22.255~kg of $^{238}$U and 59.70~kg of PTFE.
+\input{outputs/c/ptfe_294K_coll2_du9a_s10cm_p2.54cm_1e5x100/analysis/tables/pile_c_tables.tex}
+\clearpage
+{\Large\bfseries Implications for the measurement protocol}\par
+\textbf{Use the pre-irradiation spectrum as a baseline for both measurements.}
+It establishes the passive $^{234\mathrm{m}}$Pa line and the DU contribution
+above 2~MeV. Repeat the measurement in the same geometry after beam-off,
+recording live time and dead time for each interval.
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/pile_c_above_2MeV_vs_time.pdf}
+\end{center}
+
+\textbf{Start the delayed measurement near 5~min.}
+At beam-off, PTFE and fission products (FPs) emit comparable numbers of
+photons above 2~MeV. At 5~min, FPs emit $10\,945$~$\gamma$/s in this band,
+compared with $18.8$~$\gamma$/s from passive DU and $0.016$~$\gamma$/s
+from PTFE. The label \emph{DU $\alpha$-decay} refers to the uranium decay chain.
+Its 2.072~MeV photon follows the $\beta^-$ decay of $^{234}$Pa.
+The PTFE contribution comes from the decay of activation products.
+Waiting until 10~min reduces the FP rate by 25\% with little change in the
+combined background. At 1~min, the FP rate is $21\,119$~$\gamma$/s and the PTFE rate is
+$198$~$\gamma$/s. An earlier spectrum would test whether detector dead time and
+activation backgrounds allow use of that higher FP rate.
+
+\begin{center}
+\includegraphics[width=\linewidth]{figures/pile_c_pa234m_vs_f18.pdf}
+\end{center}
+
+\textbf{Test the passive line during the same window.}
+The $^{18}$F 511~keV emission is already 0.958\% of the
+$^{234\mathrm{m}}$Pa 1,001~keV emission at shutoff. The source rates alone
+give no reason to require a day of cooling for this pile. The NaI resolution
+of about 55~keV FWHM exceeds the 21~keV separation between the Pa line and
+a possible 1,022~keV sum peak. Measure the local continuum, summing and
+pile-up in the measured spectrum. Compare the two signatures by their
+background-subtracted significance for equal live times.
+
+\small\textit{Scope.} Points are calculated emission rates. Curves guide the eye
+and shading marks 5--10~min. The calculation assumes short-chain secular
+equilibrium in DU. Photon escape from the cubes, detector response and
+facility backgrounds can change the measured comparison. These results
+describe a loading of about $820$~kg of $^{238}$U per m$^3$ of PTFE, compared with
+$1$~kg/m$^3$ for the higher loading in the Pile~A table. The difference in loading,
+source geometry and matrix precludes transferring this cooling time directly to FLiBe.
+\end{document}

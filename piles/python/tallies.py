@@ -13,13 +13,9 @@ class Tally:
 
         cell_filter       = openmc.CellFilter(self.cells)
         neutron_filter    = openmc.ParticleFilter(["neutron"])
-        gamma_prod_filter = openmc.ParticleProductionFilter("photon", energies=GAMMA_EDGES)
         energy_filter     = openmc.EnergyFilter(np.r_[0.0, np.geomspace(1e-3, 20e6, 1000), 1e30])
         surface_filter    = openmc.SurfaceFilter(list(self.pile_cell.region.get_surfaces().values()))
         outward_filter    = openmc.CellFromFilter(self.pile_cell)
-        mat_filter        = openmc.MaterialFilter(self.pile_materials)
-        
-        nuclides_in_model = sorted({n for m in self.pile_materials for n in m.get_nuclides()})
 
         if self.pile_code[1:] == '01':
 
@@ -60,26 +56,8 @@ class Tally:
             self.tallies.extend(build_exit_tallies(self.pile_boundary, self.pile_cell))
 
 
-        elif self.pile_code[1:] in ['02', '03', '04']:
-
-            if self.pile_code[1:] == '02':
-
-                chain = Chain.from_xml(CHAIN_FILE).reduce(nuclides_in_model)
-
-                t_prompt = self.make_tally("prompt gamma production", ["events"], filters=[cell_filter, neutron_filter, gamma_prod_filter], nuclides=nuclides_in_model)
-                t_prompt.estimator = "analog"
-
-                # Flux and reaction rates per material; a03 reads these for the delayed gammas.
-                # The neutron filter keeps photon tracks out of both tallies.
-
-                t_flux  = self.make_tally("neutron flux by material", ["flux"], filters=[mat_filter, neutron_filter])
-                
-                # Starting nuclides only; reactions on built-up products are negligible (~sigma*fluence) over 1 hr.
-                t_rates = self.make_tally("neutron microscopic reaction rates by material (micro_xs*phi)", chain.reactions, nuclides=nuclides_in_model, filters=[mat_filter, neutron_filter])
-                t_rates.multiply_density = False  # microscopic rates; divided by flux to get one-group XS
-                t_rates.estimator = "tracklength"
-
-                self.tallies.extend([t_prompt, t_flux, t_rates])
+        elif self.pile_code[1:] == '02':
+            self.tallies.extend(gamma_tallies(cell_filter, neutron_filter, self.pile_materials))
 
 
     @staticmethod
@@ -91,3 +69,22 @@ class Tally:
         if nuclides is not None:
             tally.nuclides = nuclides
         return tally
+
+
+def gamma_tallies(cell_filter, neutron, materials, edges=GAMMA_EDGES, chain_file=CHAIN_FILE):
+    """Prompt photons by target and neutron inputs to the independent depletion solver."""
+    by_material = openmc.MaterialFilter(materials)
+    photons = openmc.ParticleProductionFilter("photon", energies=edges)
+    nuclides = sorted({n for m in materials for n in m.get_nuclides()})
+    chain = Chain.from_xml(chain_file).reduce(nuclides)
+
+    prompt = Tally.make_tally("prompt gamma production", ["events"],
+                              [cell_filter, neutron, photons], nuclides)
+    prompt.estimator = "analog"
+    flux = Tally.make_tally("neutron flux by material", ["flux"], [by_material, neutron])
+    # Only initial nuclides have neutron reactions in this fixed-field approximation.
+    rates = Tally.make_tally("neutron microscopic reaction rates by material (micro_xs*phi)",
+                             chain.reactions, [by_material, neutron], nuclides)
+    rates.multiply_density = False
+    rates.estimator = "tracklength"
+    return prompt, flux, rates

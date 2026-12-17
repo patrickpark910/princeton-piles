@@ -20,7 +20,7 @@ class Settings:
 
         self.settings = openmc.Settings()
 
-        if self.pile_code[0] == "b":
+        if source is not None or self.pile_code[0] == "b":
             if source is None:
                 source = openmc.IndependentSource(
                     particle="neutron",
@@ -50,7 +50,7 @@ class Settings:
         self.settings.output     = {'summary': False, 'tallies': False}
         self.settings.material_cell_offsets = False
 
-        if self.pile_code[1:] == 'a02':
+        if self.pile_code[1:] == '02':
 
             self.settings.photon_transport = True
             self.settings.use_decay_photons = False

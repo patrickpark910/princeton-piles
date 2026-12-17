@@ -18,83 +18,100 @@ def save_delayed_spectra(pile, sp):
     neutron-produced atoms and their decay chains are counted; the passive
     inventory belongs to a04. One CSV per time, labelled by decay parent.
     """
-    # The calculation 02 tallies use pile_materials order, without facility materials.
+    pile.set_triso_volumes()
+    chain, initial, rates, _ = activation_inputs(sp, pile.pile_materials, CHAIN_FILE)
+    produced = np.zeros(len(chain))
+    for i, inventory in enumerate(initial):
+        matrix = chain.form_matrix(rates[i], chain.fission_yields[i])
+        produced += irradiate(chain, matrix, inventory, A03_IR_TIME)[:, 1]
+    write_delayed(pile.path, chain, {None: produced}, A03_DECAY_TIMES, GAMMA_EDGES)
+
+
+def activation_inputs(sp, materials, chain_file):
+    """Collapse transport tallies to one group and return rates in operator material order."""
     flux_tally = sp.get_tally(name="neutron flux by material")
     rate_tally = sp.get_tally(name="neutron microscopic reaction rates by material (micro_xs*phi)")
-    materials  = pile.pile_materials
     nuclides, reactions = rate_tally.nuclides, rate_tally.scores
     fluxes = flux_tally.mean.reshape(len(materials))
     rates  = rate_tally.mean.reshape(len(materials), len(nuclides), len(reactions))
     xs     = np.divide(rates, fluxes[:, None, None], out=np.zeros_like(rates), where=fluxes[:, None, None] > 0.)
     micros = [MicroXS(x[..., None], nuclides, reactions) for x in xs]
 
-    # Exact volumes for the TRISO shells; the breeder fills the rest of the box
-    shells  = [pile.m_xo2, pile.m_buff, pile.m_PyC1, pile.m_SiC, pile.m_PyC2]
-    volumes = pile.n_trisos * 4 * np.pi / 3 * np.diff(np.r_[0., TRISO_RADII]**3)
-    for material, volume in zip(shells, volumes):
-        material.volume = float(volume)
-    lower, upper = (-pile.pile_boundary).bounding_box
-    pile.m_breeder.volume = float(np.prod(upper - lower) - volumes.sum())
     for material in materials:
         material.depletable = True
 
     targets  = sorted({n for m in materials for n in m.get_nuclides()})
     operator = IndependentOperator(materials, [np.array([f]) for f in fluxes], micros,
-                                   chain_file=Chain.from_xml(CHAIN_FILE).reduce(targets),
+                                   chain_file=Chain.from_xml(chain_file).reduce(targets),
                                    normalization_mode='source-rate',
                                    fission_yield_opts={'energy': A03_FISSION_YIELD_EV})
     initial = operator.initial_condition()
     rates   = operator(initial, DT_SOURCE_RATE).rates
-    chain   = operator.chain
+    return operator.chain, initial, rates, [int(m) for m in operator.local_mats]
 
-    # Neutron-produced atoms at shutoff (t = 0), summed over materials
-    produced = np.zeros(len(chain))
-    for i, inventory in enumerate(initial):
-        matrix = chain.form_matrix(rates[i], chain.fission_yields[i])
-        produced += irradiate(chain, matrix, inventory, A03_IR_TIME)[:, 1]
 
-    # Source off: decay only. atoms[nuclide, time]
-    atoms = np.column_stack([produced if t == 0 else CRAM48(chain.decay_matrix, produced, float(t))
-                             for t in A03_DECAY_TIMES])
-    atoms = np.maximum(atoms, 0.)
+def write_delayed(path, chain, inventories, times, edges):
+    """Decay each origin separately. Bin each parent's spectrum only once."""
+    names, origins, columns, populations = [], [], [], []
+    spectra = {}
+    for origin, produced in inventories.items():
+        atoms = np.column_stack([produced if t == 0 else CRAM48(chain.decay_matrix, produced, float(t))
+                                 for t in times])
+        if not np.isfinite(atoms).all():
+            raise ValueError("Nonfinite decay inventory.")
+        for i, n in enumerate(chain.nuclides):
+            if 'photon' not in n.sources or not np.any(atoms[i] > 0.):
+                continue
+            if i not in spectra:
+                spectra[i] = bin_spectrum(n.sources['photon'], edges)
+            names.append(n.name)
+            origins.append(origin)
+            columns.append(spectra[i])
+            populations.append(np.maximum(atoms[i], 0.))
 
-    # Photons/s per atom, binned once per parent; scaled by the atoms at each time
-    parents = [(i, n) for i, n in enumerate(chain.nuclides)
-               if 'photon' in n.sources and np.any(atoms[i] > 0.)]
-    names    = [n.name for _, n in parents]
-    per_atom = np.zeros((len(GAMMA_EDGES) - 1, len(parents)))
-    for j, (_, n) in enumerate(parents):
-        per_atom[:, j] = bin_spectrum(n.sources['photon'], GAMMA_EDGES)
-    index = [i for i, _ in parents]
-
-    pile.path.mkdir(parents=True, exist_ok=True)
-    for k, t in enumerate(A03_DECAY_TIMES):
-        values = per_atom * atoms[index, k]
-        output = pile.path / f"delayed_t+{t:06.0f}s.csv"
-        save_spectrum(output, names, values, np.full(values.shape, np.nan), GAMMA_EDGES)
+    per_atom = np.column_stack(columns) if columns else np.empty((len(edges) - 1, 0))
+    populations = np.asarray(populations).reshape(len(names), len(times))
+    path.mkdir(parents=True, exist_ok=True)
+    for k, t in enumerate(times):
+        values = per_atom * populations[:, k]
+        output = path / f"delayed_t+{t:06.0f}s.csv"
+        save_spectrum(output, names, values, np.full(values.shape, np.nan), edges,
+                      origins=None if None in inventories else origins)
         print(f"{C.Y}Comment.{C.X} Delayed gamma spectrum at t = +{t:g} s saved to: {output}")
 
 
-def irradiate(chain, matrix, initial, time_s):
+def irradiate(chain, matrix, initial, time_s, *, without_yields=None):
     """Evolve passive and neutron-produced atoms with the source on.
 
     Passive atoms follow decay paths and can be removed by neutron reactions.
     Atoms produced by neutron reactions enter the daughter inventory, which
     follows the full reaction and decay chain. Their sum solves dN/dt = A N.
     Use a coupled solve to avoid subtraction of nearly equal inventories.
-    Returns atoms[nuclide, (passive, daughter)].
+    Returns atoms[nuclide, (passive, daughter)]. With a second matrix retaining
+    fission losses but no fission yields, returns (passive, activation, FP).
+    A fission from either of the first two inventories feeds the FP inventory.
     """
     if not np.isfinite(time_s) or time_s < 0.:
         raise ValueError('Irradiation time must be finite and nonnegative.')
     if time_s == 0.:
-        return np.column_stack([initial, np.zeros_like(initial)])
+        atoms = np.zeros((len(chain), 2 if without_yields is None else 3))
+        atoms[:, 0] = initial
+        return atoms
     reactions = matrix - chain.decay_matrix
     removal = diags(reactions.diagonal())
     passive = chain.decay_matrix + removal
     production = reactions - removal
-    coupled = bmat([[passive, None], [production, matrix]], format='csc')
-    start = np.r_[initial, np.zeros_like(initial)]
-    atoms = CRAM48(coupled, start, float(time_s)).reshape(2, len(chain)).T
+    if without_yields is None:
+        blocks = [[passive, None], [production, matrix]]
+    else:
+        fp = matrix - without_yields
+        blocks = [[passive, None, None],
+                  [without_yields - passive, without_yields, None],
+                  [fp, fp, matrix]]
+    coupled = bmat(blocks, format='csc')
+    start = np.zeros(coupled.shape[0])
+    start[:len(chain)] = initial
+    atoms = CRAM48(coupled, start, float(time_s)).reshape(len(blocks), len(chain)).T
     if not np.isfinite(atoms).all():
         raise ValueError('The irradiation calculation produced nonfinite inventories.')
     return np.maximum(atoms, 0.)

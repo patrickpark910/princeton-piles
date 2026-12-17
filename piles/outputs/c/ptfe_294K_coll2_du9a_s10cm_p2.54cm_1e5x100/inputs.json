@@ -1,0 +1,97 @@
+{
+  "excalibur_mode": "coll2",
+  "standoff_cm": 10.0,
+  "source_to_face_cm": 70.96000000000001,
+  "air_enclosure_lower_xyz_cm": [
+    -136.92000000000002,
+    -65.96000000000001,
+    -45.64
+  ],
+  "air_enclosure_upper_xyz_cm": [
+    110.0,
+    65.96000000000001,
+    60.38388195004393
+  ],
+  "width_cm": 30.479999999999997,
+  "height_cm": 30.479999999999997,
+  "depth_cm": 30.479999999999997,
+  "neutrons": 100000,
+  "cycles": 100,
+  "cross_sections": "/home/patri/openmc/data/endf-b8.1-hdf5/cross_sections.xml",
+  "temperature_K": 294,
+  "source_neutrons_per_s": 500000000,
+  "du_code": "9a",
+  "cube_count": 9,
+  "cube_edge_cm": 5.08,
+  "du_density_g_cm3": 18.9,
+  "u235_wt_percent": 0.2,
+  "cube_grid_shape_xyz": [
+    5,
+    5,
+    5
+  ],
+  "cube_centers_xyz_cm": [
+    [
+      10.16,
+      5.080000000000002,
+      -5.079999999999999
+    ],
+    [
+      20.32,
+      5.080000000000002,
+      -5.079999999999999
+    ],
+    [
+      10.16,
+      -5.079999999999999,
+      -5.079999999999999
+    ],
+    [
+      20.32,
+      -5.079999999999999,
+      -5.079999999999999
+    ],
+    [
+      15.239999999999998,
+      0.0,
+      0.0
+    ],
+    [
+      10.16,
+      5.080000000000002,
+      5.080000000000002
+    ],
+    [
+      20.32,
+      5.080000000000002,
+      5.080000000000002
+    ],
+    [
+      10.16,
+      -5.079999999999999,
+      5.080000000000002
+    ],
+    [
+      20.32,
+      -5.079999999999999,
+      5.080000000000002
+    ]
+  ],
+  "border_width_cm": 2.54,
+  "border_height_cm": 2.54,
+  "border_depth_cm": 2.54,
+  "u238_kg": 22.254917657817597,
+  "pile_volume_liters": 28.31684659199999,
+  "ptfe_liters": 27.13697798399999,
+  "ptfe_density_g_cm3": 2.2,
+  "ptfe_mass_kg": 59.701351564799985,
+  "loading_kg_u238_per_m3_ptfe": 820.0956521739132,
+  "flibe_reference_density_g_cm3": 1.95,
+  "loading_kg_u238_per_m3_flibe_equivalent": 726.9029644268776,
+  "plate_cm": 2.54,
+  "chain_sha256": "28abc04814d1d4e58890617b4ddf0c7378fbc3d737b4d3de916321b752c4ad06",
+  "material_ids": {
+    "ptfe": 1,
+    "du": 2
+  }
+}

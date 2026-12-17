@@ -178,3 +178,97 @@ All pile codes use the same `50 x 20 x 20` cm target in X, Y, Z order.
 The TRISO lattice shape depends on the loading. The radii and material layers
 are unchanged.
 
+
+## Pile C photon measurements
+
+The shared geometry in `python/pile_c.py` keeps C01's 2 cm outer plates.
+C02–C04 use `python/c_gamma.py` for the 9a layout, coll2, a 10 cm mouth-to-face
+gap, and 2.54 cm PTFE plates on all six faces. The 30.48 cm cube contains nine
+5.08 cm DU cubes and PTFE at 294 K. The generator emits 5 × 10⁸ neutrons/s.
+The normalization is per generator neutron, including neutrons that miss the pile.
+
+From the repository root, prepare the inputs without launching transport with
+
+```bash
+.venv/bin/python piles/pileC02.py --export-only
+```
+
+For the full workflow, run the following commands in order. Only the first
+command launches transport. C04 can also run independently.
+
+```bash
+.venv/bin/python piles/pileC02.py
+.venv/bin/python piles/pileC03.py
+.venv/bin/python piles/pileC04.py
+.venv/bin/python piles/plot_pileC_gammas.py
+```
+
+For Slurm, submit `sbatch batch_pileC02.sh` from the `piles/` directory in
+place of the first command. Set `OPENMC_CHAIN_FILE` or pass `--chain-file`
+to C02–C04 if the fast chain is elsewhere. The batch script defaults to
+`/scratch/gpfs/RJG/data/chain_endfb81_fast.xml`. When moving C02 results
+between systems, copy the entire case directory, including `inputs.json`
+and `c02/model.xml`. C03 uses the saved material IDs, compositions and
+volumes. The scripts check the chain file by content.
+
+The default case is `outputs/c/ptfe_294K_coll2_du9a_s10cm_p2.54cm_1e5x100/`
+under `piles/`. All four commands accept `--case-dir` for a different location.
+
+- **C02** writes the C01 front-face neutron spectrum, U-238 and U-235
+  fission rates, prompt photon spectrum and statepoint. The statepoint
+  contains material flux and microscopic reaction rates for C03. Prompt
+  production excludes delayed fission photon scaling. The enclosure and
+  collimators participate in transport but are excluded from emission totals.
+- **C03** assumes a fixed neutron field for one hour and the same 14 MeV
+  fission-yield selection as A03. It uses neutron reactions on starting
+  nuclides only. Fission births and their descendants are tracked separately
+  from other DU activation and PTFE activation. Each cooling time has a
+  `delayed_t+XXXXXXs.csv` labelled by origin and decay parent.
+- **C04** balances the short-lived U-238 and U-235 daughters through
+  Th-234, Pa-234m, its Pa-234 branch, and Th-231. It writes
+  `passive_inventory.csv` and `passive.csv`. No equilibrium is assumed for
+  the remaining long-lived decay series.
+
+The analysis writes four CSVs and the two booktabs tables in
+`analysis/tables/pile_c_tables.tex` inside the case. It saves both plots as
+PDF and PNG files under `piles/figures/`. The `pile_c_` prefix identifies
+the wide versions and `_1col` identifies the single-column versions.
+Set `--figures-dir` to isolate the plots for another case. Both widths
+use the Pile A TEST002 plotting conventions. The shaded band spans 5–10 min
+for this protocol. The axes extend through 48 h and include the late F-18
+and PTFE rates relevant to the comparison.
+
+For a two-page report on the reference case, compile `pile_c_results.tex`
+from `piles/` after regenerating the tables and figures. The discussion
+describes this particular run. For a dissertation, include the generated
+table file with `\input` and load `booktabs` in the preamble.
+
+Rates are photons emitted per second in the pile.
+They exclude self-attenuation, detector efficiency, pulse pile-up and
+energy resolution. Only prompt spectra carry Monte Carlo standard errors.
+`above_2MeV.csv` includes the exact 2 MeV boundary and reports the
+FP-only rate separately from total DU emission. The beam-on row includes
+prompt emission at the end of irradiation. The 0 s beam-off row excludes it.
+`dominant_signals.csv` ranks the strongest bin per emitter within each
+origin and includes a separate aggregate for FP photons ≥2 MeV. The
+high-energy plot omits rates below 10⁻⁶ photons/s. `pa234m_vs_f18.csv` uses a 1 eV bin centered at 1,001.03 keV to
+isolate the Pa line. `crossover_times.csv` uses log-linear interpolation
+between samples for the 511 keV to Pa line ratios of 1 and 0.01.
+These ratios describe source strengths, not the detector's 1,022 keV sum peak.
+
+Run the input and synthetic analysis tests without transport using
+`.venv/bin/python piles/tests/009_pile_c_gammas/test_c_gamma.py`.
+
+### Offline Pile C visualizer
+
+Open [Gamma emissions](figures/pile_c_gammas.html) in a browser. The HTML embeds
+the case data and works without a server. Select a time on either cooling
+curve to inspect the corresponding photon spectrum. The spectrum view also
+includes the pre-irradiation and beam-on samples. The neutron view switches
+between incident current and face-averaged flux. Export CSV downloads the
+current dataset, including series hidden in the legend.
+
+After regenerating the C02–C04 spectra and analysis tables, refresh the HTML
+from the repository root with `.venv/bin/python piles/visualize_pileC.py`.
+Use `--case-dir` and `--output` to save another case separately. This command
+only reads saved results and writes HTML.

@@ -1,0 +1,81 @@
+% Requires \usepackage{booktabs}. Rates are emitted photons per second.
+\begin{table}[htbp]
+  \centering
+  \caption{Selected photon signals in Pile~C before, during, and after
+    irradiation (IR). Rates in parentheses are in $\gamma$/s.
+    FP denotes fission products.}
+  \label{tab:pile-c-signals}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}l|l|l@{}}
+    \toprule
+    Time & PTFE signals & Uranium signals \\
+    \midrule
+    Before IR & --- & $^{234\mathrm{m}}$Pa, $1\,001$~keV ($2.33\times10^{6}$) \\
+    \midrule
+    During IR & $^{19}$F prompt ($3.70\times10^{6}$) & DU prompt ($2.21\times10^{6}$) \\
+    \midrule
+    0~s & $^{16}$N, $6\,129$~keV ($59\,685$) & FP $\geq 2$~MeV ($63\,699$) \\
+        & $^{19}$O, $1\,357$~keV ($17\,328$) & \\
+        & $^{18}$F, 511~keV ($22\,320$) & \\
+    \midrule
+    5--10~min & $^{18}$F, 511~keV & FP $\geq 2$~MeV \\
+              & ($21\,626$ to $20\,954$) & ($10\,945$ to $8\,204$) \\
+    15~min & $^{18}$F, 511~keV ($20\,303$) & FP $\geq 2$~MeV ($6\,753$) \\
+    \midrule
+    24~h & $^{18}$F, 511~keV ($2.51$) & $^{234\mathrm{m}}$Pa, $1\,001$~keV ($2.33\times10^{6}$) \\
+    36~h & $^{18}$F, 511~keV ($2.66\times10^{-2}$) & $^{234\mathrm{m}}$Pa, $1\,001$~keV ($2.33\times10^{6}$) \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \begin{minipage}{\linewidth}\footnotesize
+    Prompt rates here include all energies. The passive $^{234\mathrm{m}}$Pa
+    line persists throughout. The 5--10~min entries give the two endpoint rates.
+  \end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Emission rates of $E_\gamma\geq 2.0$~MeV photons in Pile~C
+    by origin for a 1~h irradiation at $5.00\times10^{8}$~n/s.}
+  \label{tab:pile-c-emission}
+  \small
+  \begin{tabular}{@{}l|rr|r@{}}
+    \toprule
+    Time after & \multicolumn{2}{c|}{U-derived [$\gamma$/s]} & PTFE \\
+    beam-off & FP only & Total DU & [$\gamma$/s] \\
+    \midrule
+    Before IR & $0$ & $18.8$ & $0$ \\
+    Beam on & $63\,699$ & $3.60\times10^{5}$ & $4.82\times10^{5}$ \\
+    \midrule
+    0~s & $63\,699$ & $63\,717$ & $65\,035$ \\
+    10~s & $34\,415$ & $34\,434$ & $24\,615$ \\
+    1~min & $21\,119$ & $21\,138$ & $198$ \\
+    \midrule
+    \textbf{5~min} & $10\,945$ & $10\,964$ & $1.59\times10^{-2}$ \\
+    \textbf{7.5~min} & $9\,277$ & $9\,296$ & $3.33\times10^{-4}$ \\
+    \textbf{10~min} & $8\,204$ & $8\,223$ & $6.97\times10^{-6}$ \\
+    \midrule
+    15~min & $6\,753$ & $6\,772$ & $<10^{-6}$ \\
+    30~min & $4\,365$ & $4\,384$ & $<10^{-6}$ \\
+    1~h & $2\,353$ & $2\,371$ & $<10^{-6}$ \\
+    2~h & $1\,077$ & $1\,095$ & $<10^{-6}$ \\
+    4~h & $411$ & $430$ & $<10^{-6}$ \\
+    8~h & $105$ & $124$ & $<10^{-6}$ \\
+    \midrule
+    12~h & $36.7$ & $55.5$ & $<10^{-6}$ \\
+    17~h & $13.7$ & $32.5$ & $<10^{-6}$ \\
+    24~h & $5.63$ & $24.4$ & $<10^{-6}$ \\
+    29~h & $3.85$ & $22.6$ & $<10^{-6}$ \\
+    36~h & $2.75$ & $21.5$ & $<10^{-6}$ \\
+    48~h & $1.97$ & $20.7$ & $<10^{-6}$ \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \begin{minipage}{\linewidth}\footnotesize
+    Total DU includes the FP contribution, passive decay ($18.8$~$\gamma$/s),
+    other DU activation, and prompt emission while the beam is on.
+    The beam-on row is evaluated at the end of IR. The 0~s row excludes
+    prompt photons. Bold times mark the proposed measurement window.
+  \end{minipage}
+\end{table}

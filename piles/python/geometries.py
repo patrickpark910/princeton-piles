@@ -86,6 +86,15 @@ class Geometry:
             self._build_excalibur_geometry()
         self.geometry = openmc.Geometry(openmc.Universe(cells=[*self.cells, *self.environment_cells.values()]))
 
+    def set_triso_volumes(self):
+        # Exact volumes for the TRISO shells; the breeder fills the rest of the box
+        shells  = [self.m_xo2, self.m_buff, self.m_PyC1, self.m_SiC, self.m_PyC2]
+        volumes = self.n_trisos * 4 * np.pi / 3 * np.diff(np.r_[0., TRISO_RADII]**3)
+        for material, volume in zip(shells, volumes):
+            material.volume = float(volume)
+        lower, upper = (-self.pile_boundary).bounding_box
+        self.m_breeder.volume = float(np.prod(upper - lower) - volumes.sum())
+
     def _build_excalibur_geometry(self):
         """Add Excalibur and its enclosure, translated along X toward the pile."""
         cells, self.excalibur_mouth, self.room_boundary = excalibur_geometry(
