@@ -35,6 +35,8 @@ DU_DENSITY = 18.90
 U235_WEIGHT_FRACTION = 0.002
 U238_WEIGHT_FRACTION = 1.0 - U235_WEIGHT_FRACTION
 FISSION_TALLY = "U-238 fission"
+SPECTRUM_TALLY = "Front face incident neutron spectrum"
+ENERGY_EDGES_EV = np.geomspace(1e-5, 20e6, 301)
 
 
 class PileC01(Material, Geometry, Settings):
@@ -111,6 +113,16 @@ class PileC01(Material, Geometry, Settings):
         fission.nuclides = ["U238"]
         fission.scores = ["fission"]
 
+        # At zero gap the crossing starts in Excalibur, on its mouth surface.
+        # The destination cell restricts both scores to neutrons entering the pile.
+        front = self.excalibur_mouth if standoff_cm == 0 else boundary.xmin
+        spectrum = openmc.Tally(name=SPECTRUM_TALLY)
+        spectrum.filters = [
+            openmc.SurfaceFilter(front), openmc.CellFilter(self.pile_cell),
+            openmc.ParticleFilter(["neutron"]), openmc.EnergyFilter(ENERGY_EDGES_EV),
+        ]
+        spectrum.scores = ["current", "flux"]
+
         summary = {
             "excalibur_mode": self.excalibur_mode,
             "standoff_cm": standoff_cm,
@@ -146,7 +158,7 @@ class PileC01(Material, Geometry, Settings):
         }
         plots = self.build_slice_plots(room_lower, room_upper)
         model = openmc.Model(
-            geometry, self.materials, self.settings, openmc.Tallies([fission]), plots=plots
+            geometry, self.materials, self.settings, openmc.Tallies([fission, spectrum]), plots=plots
         )
         return model, summary
 
@@ -242,6 +254,29 @@ def write_rates(statepoint, output):
     return rate, rate_error
 
 
+def write_spectrum(statepoint, output):
+    """Export bin-integrated incident rates and face averages with one standard error."""
+    with openmc.StatePoint(statepoint, autolink=False) as sp:
+        tally = sp.get_tally(name=SPECTRUM_TALLY, scores=["current", "flux"])
+        bins = tally.find_filter(openmc.EnergyFilter).bins
+        means = tally.get_values(scores=["current", "flux"], value="mean").reshape(-1, 2)
+        errors = tally.get_values(scores=["current", "flux"], value="std_dev").reshape(-1, 2)
+
+    area = PILE_EDGE_CM**2
+    with output.open("w", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow([
+            "energy_low_eV", "energy_high_eV",
+            "incident_current_n_per_s", "std_err_current_n_per_s",
+            "incident_current_n_per_cm2_s", "std_err_current_n_per_cm2_s",
+            "incident_flux_n_per_cm2_s", "std_err_flux_n_per_cm2_s",
+        ])
+        for (low, high), (current, flux), (dc, df) in zip(
+            bins, means * DT_SOURCE_RATE, errors * DT_SOURCE_RATE, strict=True
+        ):
+            writer.writerow([low, high, current, dc, current / area, dc / area, flux / area, df / area])
+
+
 def write_slice_plots(model, case_dir):
     plot_dir = case_dir / "plots"
     plot_dir.mkdir(exist_ok=True)
@@ -297,6 +332,9 @@ def run_case(standoff_cm, neutrons, cycles, output_dir, du_code=DEFAULT_DU_CODE,
     rates = case_dir / "reaction_rates.csv"
     rate, error = write_rates(statepoint, rates)
     print(f"Reaction rates: {rates}")
+    spectrum = case_dir / "front_face_spectrum.csv"
+    write_spectrum(statepoint, spectrum)
+    print(f"Incident neutron spectrum: {spectrum}")
 
     return {
         "excalibur_mode": excalibur_mode,

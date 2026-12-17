@@ -10,7 +10,7 @@ from matplotlib.patches import Polygon
 from PIL import Image, ImageChops
 
 # Pile dimensions [cm] in beam depth, width, and height order.
-depth, width, height = 28.4, 28.4, 28.4, 
+depth, width, height = 25.4, 25.4, 25.4, 
 a = 5.08
 n = 5
 x0, y0, z0 = ((span - n * a) / 2 for span in (depth, width, height))

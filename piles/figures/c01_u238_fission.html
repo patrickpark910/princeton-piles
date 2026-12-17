@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pile C01 | U-238 fission rate by standoff</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#f3f6f8;color:#182f43;font:15px system-ui,sans-serif}
+main {max-width:1180px;margin:4vh auto;padding:0 3vw}
+header {color:#45637b;font-weight:700;letter-spacing:.14em;font-size:13px}
+h1 {font-size:clamp(23px,3vw,34px);letter-spacing:-.035em;margin:8px 0 22px}
+figure {margin:0;background:white;border:1px solid #dae3ea;border-radius:12px;padding:18px}
+nav {display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
+button {background:white;color:inherit;border:1px solid #d9e1e8;border-radius:6px;
+ padding:7px 12px;font:600 14px system-ui;cursor:pointer}
+button:before {display:inline-block;content:"";width:28px;border-top:3px var(--style) var(--ink);
+ margin:0 9px 4px 0}
+button[aria-pressed=false] {opacity:.45;text-decoration:line-through}
+nav label {display:flex;align-items:center;gap:5px;cursor:pointer;font-size:14px}
+nav input {accent-color:#2259b5}
+.error-bar {display:none;stroke:#142b40;stroke-width:1.2;fill:none}
+figure:has(#errors:checked) .error-bar {display:inline}
+figure:has(#errors:checked) circle {r:5px;stroke-width:1.5}
+.scroll {overflow-x:auto}
+svg {display:block;width:100%;min-width:740px;font-size:15px;fill:#445d72}
+.grid {stroke:#dfe7ee}
+.axis {font-weight:600;fill:#182f43;font-size:17px;text-anchor:middle}
+.probe {cursor:crosshair;outline:none}
+.probe:hover path,.probe:focus path {stroke:#72889a;stroke-dasharray:4 4}
+figcaption {text-align:center;color:#516b7f;font-size:13px;margin-top:8px}
+output {position:fixed;pointer-events:none;white-space:pre;background:#132f44;color:white;
+ padding:12px 16px;border-radius:7px;font:13px/1.8 monospace;box-shadow:0 4px 14px #10263626}
+</style>
+<main><header>PILE C01 &nbsp; / &nbsp; EXCALIBUR</header>
+<h1>U-238 fission rate by standoff</h1>
+<figure><nav aria-label="Plot controls"><button aria-pressed="true" data-series="line0" style="--ink:#2259b5;--style:solid">9a × coll1</button><button aria-pressed="true" data-series="line1" style="--ink:#008375;--style:dashed">9a × coll2</button><button aria-pressed="true" data-series="line2" style="--ink:#c34e12;--style:solid">9b × coll1</button><button aria-pressed="true" data-series="line3" style="--ink:#8442ad;--style:dashed">9b × coll2</button>
+<label><input type="checkbox" id="errors">Show error bars (±1 SE)</label></nav>
+<div class="scroll"><svg viewBox="0 0 1080 566" aria-label="Fissions per second versus standoff in centimeters">
+<text class="axis" transform="translate(24 257) rotate(-90)">U-238 fission rate (fissions/s)</text>
+<text class="axis" x="577" y="552">Standoff (cm)</text>
+<path class="grid" d="M114 488.0H1040"/><text x="100" y="493.0" text-anchor="end">0</text>
+<path class="grid" d="M114 411.0H1040"/><text x="100" y="416.0" text-anchor="end">25,000</text>
+<path class="grid" d="M114 334.0H1040"/><text x="100" y="339.0" text-anchor="end">50,000</text>
+<path class="grid" d="M114 257.0H1040"/><text x="100" y="262.0" text-anchor="end">75,000</text>
+<path class="grid" d="M114 180.0H1040"/><text x="100" y="185.0" text-anchor="end">100,000</text>
+<path class="grid" d="M114 103.0H1040"/><text x="100" y="108.0" text-anchor="end">125,000</text>
+<path class="grid" d="M114 26.0H1040"/><text x="100" y="31.0" text-anchor="end">150,000</text>
+<text x="114.0" y="515" text-anchor="middle">0</text>
+<text x="151.04" y="515" text-anchor="middle">2</text>
+<text x="188.07999999999998" y="515" text-anchor="middle">4</text>
+<text x="225.12" y="515" text-anchor="middle">6</text>
+<text x="262.15999999999997" y="515" text-anchor="middle">8</text>
+<text x="299.20000000000005" y="515" text-anchor="middle">10</text>
+<text x="391.8" y="515" text-anchor="middle">15</text>
+<text x="484.40000000000003" y="515" text-anchor="middle">20</text>
+<text x="669.6" y="515" text-anchor="middle">30</text>
+<text x="854.8000000000001" y="515" text-anchor="middle">40</text>
+<text x="1040.0" y="515" text-anchor="middle">50</text>
+<path d="M114 26V488H1040" stroke="#8798a7" fill="none"/>
+<g id="line0" stroke="#2259b5" fill="white"><polyline points="114.00,146.29 151.04,156.56 188.08,162.05 225.12,168.68 262.16,175.22 299.20,180.35 391.80,193.96 484.40,207.41 669.60,229.98 854.80,251.50 1040.00,271.51" fill="none" stroke-width="3" />
+<circle cx="114.00" cy="146.29" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M114.00 143.85V148.74 M111.00 143.85h6 M111.00 148.74h6"/>
+<circle cx="151.04" cy="156.56" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M151.04 154.58V158.55 M148.04 154.58h6 M148.04 158.55h6"/>
+<circle cx="188.08" cy="162.05" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M188.08 160.09V164.01 M185.08 160.09h6 M185.08 164.01h6"/>
+<circle cx="225.12" cy="168.68" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M225.12 166.64V170.71 M222.12 166.64h6 M222.12 170.71h6"/>
+<circle cx="262.16" cy="175.22" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M262.16 173.19V177.24 M259.16 173.19h6 M259.16 177.24h6"/>
+<circle cx="299.20" cy="180.35" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M299.20 178.33V182.36 M296.20 178.33h6 M296.20 182.36h6"/>
+<circle cx="391.80" cy="193.96" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M391.80 192.03V195.90 M388.80 192.03h6 M388.80 195.90h6"/>
+<circle cx="484.40" cy="207.41" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M484.40 205.52V209.30 M481.40 205.52h6 M481.40 209.30h6"/>
+<circle cx="669.60" cy="229.98" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M669.60 228.33V231.63 M666.60 228.33h6 M666.60 231.63h6"/>
+<circle cx="854.80" cy="251.50" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M854.80 249.80V253.19 M851.80 249.80h6 M851.80 253.19h6"/>
+<circle cx="1040.00" cy="271.51" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M1040.00 269.88V273.14 M1037.00 269.88h6 M1037.00 273.14h6"/>
+</g>
+<g id="line1" stroke="#008375" fill="white"><polyline points="114.00,49.45 151.04,60.75 188.08,70.08 225.12,79.08 262.16,88.57 299.20,95.84 391.80,114.25 484.40,134.04 669.60,168.18 854.80,201.22 1040.00,232.59" fill="none" stroke-width="3" stroke-dasharray="9 5"/>
+<circle cx="114.00" cy="49.45" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M114.00 46.66V52.24 M111.00 46.66h6 M111.00 52.24h6"/>
+<circle cx="151.04" cy="60.75" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M151.04 58.61V62.88 M148.04 58.61h6 M148.04 62.88h6"/>
+<circle cx="188.08" cy="70.08" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M188.08 67.88V72.27 M185.08 67.88h6 M185.08 72.27h6"/>
+<circle cx="225.12" cy="79.08" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M225.12 76.76V81.41 M222.12 76.76h6 M222.12 81.41h6"/>
+<circle cx="262.16" cy="88.57" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M262.16 86.39V90.76 M259.16 86.39h6 M259.16 90.76h6"/>
+<circle cx="299.20" cy="95.84" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M299.20 93.53V98.15 M296.20 93.53h6 M296.20 98.15h6"/>
+<circle cx="391.80" cy="114.25" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M391.80 112.08V116.42 M388.80 112.08h6 M388.80 116.42h6"/>
+<circle cx="484.40" cy="134.04" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M484.40 131.98V136.11 M481.40 131.98h6 M481.40 136.11h6"/>
+<circle cx="669.60" cy="168.18" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M669.60 166.31V170.04 M666.60 166.31h6 M666.60 170.04h6"/>
+<circle cx="854.80" cy="201.22" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M854.80 199.36V203.09 M851.80 199.36h6 M851.80 203.09h6"/>
+<circle cx="1040.00" cy="232.59" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M1040.00 230.76V234.42 M1037.00 230.76h6 M1037.00 234.42h6"/>
+</g>
+<g id="line2" stroke="#c34e12" fill="white"><polyline points="114.00,358.80 151.04,364.19 188.08,367.04 225.12,369.92 262.16,373.03 299.20,375.46 391.80,381.42 484.40,386.54 669.60,395.97 854.80,405.11 1040.00,412.07" fill="none" stroke-width="3" />
+<circle cx="114.00" cy="358.80" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M114.00 357.48V360.13 M111.00 357.48h6 M111.00 360.13h6"/>
+<circle cx="151.04" cy="364.19" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M151.04 363.03V365.35 M148.04 363.03h6 M148.04 365.35h6"/>
+<circle cx="188.08" cy="367.04" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M188.08 365.88V368.20 M185.08 365.88h6 M185.08 368.20h6"/>
+<circle cx="225.12" cy="369.92" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M225.12 368.77V371.07 M222.12 368.77h6 M222.12 371.07h6"/>
+<circle cx="262.16" cy="373.03" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M262.16 371.92V374.13 M259.16 371.92h6 M259.16 374.13h6"/>
+<circle cx="299.20" cy="375.46" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M299.20 374.36V376.56 M296.20 374.36h6 M296.20 376.56h6"/>
+<circle cx="391.80" cy="381.42" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M391.80 380.28V382.56 M388.80 380.28h6 M388.80 382.56h6"/>
+<circle cx="484.40" cy="386.54" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M484.40 385.49V387.59 M481.40 385.49h6 M481.40 387.59h6"/>
+<circle cx="669.60" cy="395.97" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M669.60 394.90V397.03 M666.60 394.90h6 M666.60 397.03h6"/>
+<circle cx="854.80" cy="405.11" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M854.80 404.08V406.13 M851.80 404.08h6 M851.80 406.13h6"/>
+<circle cx="1040.00" cy="412.07" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M1040.00 411.05V413.09 M1037.00 411.05h6 M1037.00 413.09h6"/>
+</g>
+<g id="line3" stroke="#8442ad" fill="white"><polyline points="114.00,345.72 151.04,350.59 188.08,352.35 225.12,354.28 262.16,356.97 299.20,358.75 391.80,362.92 484.40,366.26 669.60,373.13 854.80,378.81 1040.00,381.83" fill="none" stroke-width="3" stroke-dasharray="9 5"/>
+<circle cx="114.00" cy="345.72" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M114.00 344.39V347.05 M111.00 344.39h6 M111.00 347.05h6"/>
+<circle cx="151.04" cy="350.59" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M151.04 349.37V351.81 M148.04 349.37h6 M148.04 351.81h6"/>
+<circle cx="188.08" cy="352.35" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M188.08 351.13V353.57 M185.08 351.13h6 M185.08 353.57h6"/>
+<circle cx="225.12" cy="354.28" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M225.12 353.07V355.50 M222.12 353.07h6 M222.12 355.50h6"/>
+<circle cx="262.16" cy="356.97" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M262.16 355.80V358.13 M259.16 355.80h6 M259.16 358.13h6"/>
+<circle cx="299.20" cy="358.75" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M299.20 357.65V359.84 M296.20 357.65h6 M296.20 359.84h6"/>
+<circle cx="391.80" cy="362.92" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M391.80 361.72V364.11 M388.80 361.72h6 M388.80 364.11h6"/>
+<circle cx="484.40" cy="366.26" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M484.40 365.21V367.32 M481.40 365.21h6 M481.40 367.32h6"/>
+<circle cx="669.60" cy="373.13" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M669.60 372.04V374.23 M666.60 372.04h6 M666.60 374.23h6"/>
+<circle cx="854.80" cy="378.81" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M854.80 377.62V380.01 M851.80 377.62h6 M851.80 380.01h6"/>
+<circle cx="1040.00" cy="381.83" r="4" stroke-width="2.5"/>
+<path class="error-bar" d="M1040.00 380.68V382.97 M1037.00 380.68h6 M1037.00 382.97h6"/>
+</g>
+<g class="probe" tabindex="0" aria-label="0 cm  ·  fissions/s ± 1 SE
+9a × coll1   110,943.8 ± 793.5
+9a × coll2   142,385.5 ± 906.1
+9b × coll1   41,946.6 ± 429.0
+9b × coll2   46,194.3 ± 432.8"><path d="M114.0 26V488"/><rect x="104" y="26" width="28.519999999999982" height="462" fill="transparent"/></g>
+<g class="probe" tabindex="0" aria-label="2 cm  ·  fissions/s ± 1 SE
+9a × coll1   107,609.0 ± 645.7
+9a × coll2   138,719.0 ± 692.6
+9b × coll1   40,198.0 ± 376.4
+9b × coll2   44,614.0 ± 395.6"><path d="M151.04 26V488"/><rect x="132.51999999999998" y="26" width="37.04000000000002" height="462" fill="transparent"/></g>
+<g class="probe" tabindex="0" aria-label="4 cm  ·  fissions/s ± 1 SE
+9a × coll1   105,828.8 ± 636.0
+9a × coll2   135,688.6 ± 712.5
+9b × coll1   39,272.9 ± 377.2
+9b × coll2   44,042.8 ± 397.0"><path d="M188.07999999999998 26V488"/><rect x="169.56" y="26" width="37.03999999999999" height="462" fill="transparent"/></g>
+<g class="probe" tabindex="0" aria-label="6 cm  ·  fissions/s ± 1 SE
+9a × coll1   103,675.8 ± 660.3
+9a × coll2   132,764.7 ± 754.3
+9b × coll1   38,337.8 ± 373.3
+9b × coll2   43,415.0 ± 394.0"><path d="M225.12 26V488"/><rect x="206.6" y="26" width="37.03999999999999" height="462" fill="transparent"/></g>
+<g class="probe" tabindex="0" aria-label="8 cm  ·  fissions/s ± 1 SE
+9a × coll1   101,553.4 ± 658.9
+9a × coll2   129,683.5 ± 708.7
+9b × coll1   37,329.5 ± 360.0
+9b × coll2   42,542.8 ± 378.2"><path d="M262.15999999999997 26V488"/><rect x="243.64" y="26" width="37.04000000000002" height="462" fill="transparent"/></g>
+<g class="probe" tabindex="0" aria-label="10 cm  ·  fissions/s ± 1 SE
+9a × coll1   99,887.0 ± 653.8
+9a × coll2   127,324.6 ± 749.2
+9b × coll1   36,539.4 ± 356.6
+9b × coll2   41,965.9 ± 355.7"><path d="M299.20000000000005 26V488"/><rect x="280.68" y="26" width="64.82" height="462" fill="transparent"/></g>
+<g class="probe" tabindex="0" aria-label="15 cm  ·  fissions/s ± 1 SE
+9a × coll1   95,466.1 ± 627.0
+9a × coll2   121,348.0 ± 704.6
+9b × coll1   34,603.3 ± 370.5
+9b × coll2   40,611.4 ± 388.4"><path d="M391.8 26V488"/><rect x="345.5" y="26" width="92.60000000000002" height="462" fill="transparent"/></g>
+<g class="probe" tabindex="0" aria-label="20 cm  ·  fissions/s ± 1 SE
+9a × coll1   91,100.8 ± 613.6
+9a × coll2   114,920.7 ± 669.4
+9b × coll1   32,942.2 ± 340.8
+9b × coll2   39,524.7 ± 343.6"><path d="M484.40000000000003 26V488"/><rect x="438.1" y="26" width="138.89999999999998" height="462" fill="transparent"/></g>
+<g class="probe" tabindex="0" aria-label="30 cm  ·  fissions/s ± 1 SE
+9a × coll1   83,772.5 ± 535.1
+9a × coll2   103,839.2 ± 607.0
+9b × coll1   29,881.4 ± 345.3
+9b × coll2   37,294.7 ± 355.6"><path d="M669.6 26V488"/><rect x="577.0" y="26" width="185.20000000000005" height="462" fill="transparent"/></g>
+<g class="probe" tabindex="0" aria-label="40 cm  ·  fissions/s ± 1 SE
+9a × coll1   76,787.1 ± 551.6
+9a × coll2   93,109.4 ± 606.0
+9b × coll1   26,913.1 ± 332.9
+9b × coll2   35,450.5 ± 388.4"><path d="M854.8000000000001 26V488"/><rect x="762.2" y="26" width="185.20000000000005" height="462" fill="transparent"/></g>
+<g class="probe" tabindex="0" aria-label="50 cm  ·  fissions/s ± 1 SE
+9a × coll1   70,290.4 ± 529.3
+9a × coll2   82,926.6 ± 594.2
+9b × coll1   24,652.8 ± 332.1
+9b × coll2   34,471.2 ± 371.4"><path d="M1040.0 26V488"/><rect x="947.4000000000001" y="26" width="102.59999999999991" height="462" fill="transparent"/></g>
+</svg></div>
+<figcaption>Click a legend entry to toggle a line. Hover or tab across the plot to compare all rates ± 1 standard error.</figcaption>
+</figure><output hidden></output></main>
+<script>
+const tip = document.querySelector('output');
+for (const button of document.querySelectorAll('button')) {
+  button.onclick = () => {
+    const hide = button.getAttribute('aria-pressed') === 'true';
+    button.setAttribute('aria-pressed', String(!hide));
+    document.getElementById(button.dataset.series).style.display = hide ? 'none' : '';
+  };
+}
+for (const probe of document.querySelectorAll('.probe')) {
+  function show(event) {
+    const box = probe.getBoundingClientRect();
+    const x = event.clientX ?? box.x + box.width/2;
+    const y = event.clientY ?? box.y + box.height/2;
+    tip.textContent = probe.getAttribute('aria-label');
+    tip.hidden = false;
+    tip.style.left = Math.max(4, x + tip.offsetWidth + 20 < innerWidth ? x + 14 : x - tip.offsetWidth - 14) + 'px';
+    tip.style.top = Math.max(4, Math.min(y - 30, innerHeight - tip.offsetHeight - 8)) + 'px';
+  }
+  probe.onpointerenter = probe.onpointermove = probe.onfocus = show;
+  probe.onpointerleave = probe.onblur = () => tip.hidden = true;
+}
+</script></html>
