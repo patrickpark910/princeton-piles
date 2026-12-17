@@ -50,7 +50,7 @@ class Settings:
         self.settings.output     = {'summary': False, 'tallies': False}
         self.settings.material_cell_offsets = False
 
-        if self.pile_code[1:] == '02':
+        if self.pile_code[1:] == '02' or self.pile_code == 'c06':
 
             self.settings.photon_transport = True
             self.settings.use_decay_photons = False

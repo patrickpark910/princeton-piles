@@ -1,4 +1,4 @@
-"""The shared C02–C04 experiment and file conventions."""
+"""The shared C02–C06 experiment and file conventions."""
 
 import argparse
 import hashlib
@@ -33,7 +33,7 @@ DEFAULT_CASE = DIR_OPENMC / "c" / (
 def case_parser(description, *, chain=True):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--case-dir", type=Path, default=DEFAULT_CASE,
-                        help=f"Shared C02–C04 case directory (default: {DEFAULT_CASE}).")
+                        help=f"Shared C02–C06 case directory (default: {DEFAULT_CASE}).")
     if chain:
         parser.add_argument("--chain-file", type=Path,
                             default=os.environ.get("OPENMC_CHAIN_FILE") or CHAIN_FILE,

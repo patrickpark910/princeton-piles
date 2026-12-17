@@ -1,4 +1,4 @@
-"""Map total and energy-resolved neutron flux in and around the C02 pile."""
+"""Map total and energy-resolved neutron flux and activation rates in and around the C02 pile."""
 
 import argparse
 import json
@@ -7,7 +7,8 @@ from pathlib import Path
 import numpy as np
 import openmc
 
-from python.c_flux import ENERGY_EDGES_EV, TOTAL, SPECTRUM, analyze
+from python.c_flux import ENERGY_EDGES_EV, field_tallies, analyze
+from python.c_activation import PITCH_CM, activation_tally
 from python.c_gamma import DEFAULT_CASE, DU_CODE, MODE, PLATE_CM, STANDOFF_CM
 from python.parameters import N_CYCLES, N_PARTICLES
 from python.pile_c import PileC
@@ -19,28 +20,22 @@ class PileC05(PileC):
     def build_flux_model(self):
         model, summary = self.build(STANDOFF_CM, N_PARTICLES, N_CYCLES, DU_CODE, MODE,
                                     plate_cm=PLATE_CM)
-        # Start at the mouth, with the same air clearance on all six faces.
+        # Anchor x at the collimator exit and round the coverage up to whole pixels.
         margin = summary["standoff_cm"]
-        half_y = summary["width_cm"] / 2 + margin
-        half_z = summary["height_cm"] / 2 + margin
-        lower = np.array([-margin, -half_y, -half_z])
-        upper = np.array([summary["depth_cm"] + margin, half_y, half_z])
+        size = np.array([summary[k + "_cm"] for k in ("depth", "width", "height")])
+        shape = np.ceil((size + 2 * margin) / PITCH_CM).astype(int)
+        span = shape * PITCH_CM
+        lower = np.array([-margin, -span[1] / 2, -span[2] / 2])
+        upper = lower + span
         if (np.any(lower < summary["air_enclosure_lower_xyz_cm"]) or
                 np.any(upper > summary["air_enclosure_upper_xyz_cm"])):
             raise ValueError("C05 mesh extends outside the air enclosure")
         mesh = openmc.RegularMesh()
         mesh.lower_left = lower
         mesh.upper_right = upper
-        mesh.dimension = (51, 51, 51)
-        spatial = openmc.MeshFilter(mesh)
-        # No cell or material filter: include air as well as PTFE and DU.
-        model.tallies = openmc.Tallies()
-        for name, extra in [(TOTAL, []), (SPECTRUM, [openmc.EnergyFilter(ENERGY_EDGES_EV)])]:
-            tally = openmc.Tally(name=name)
-            tally.filters = [spatial, self.neutron_filter, *extra]
-            tally.scores = ["flux"]
-            tally.estimator = "tracklength"
-            model.tallies.append(tally)
+        mesh.dimension = shape.tolist()
+        model.tallies = field_tallies(mesh, self.neutron_filter, ENERGY_EDGES_EV)
+        model.tallies.append(activation_tally(self, summary))
 
         # Avoid writing the large energy mesh every five batches.
         model.settings.statepoint = {"batches": [N_CYCLES]}

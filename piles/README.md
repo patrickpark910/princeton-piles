@@ -273,12 +273,13 @@ from the repository root with `.venv/bin/python piles/visualize_pileC.py`.
 Use `--case-dir` and `--output` to save another case separately. This command
 only reads saved results and writes HTML.
 
-### C05 neutron flux maps
+### C05 neutron flux and spatial activation
 
 C05 reuses the C02 source, collimator 2, 10 cm gap and 30.48 cm PTFE pile
-with DU layout 9a. It runs independently of the gamma calculations and
-requires no depletion chain. Use the OpenMC 0.16.0 Python package and matching
-executable with the C02 cross-section library (`OPENMC_CROSS_SECTIONS`).
+with DU layout 9a. One neutron-only run scores total flux, energy-resolved
+flux and nuclide-specific reaction rates. C05 runs independently of C02–C04
+and requires no depletion chain. Use the OpenMC 0.16.0 Python package and matching
+executable with the C02 neutron and photon data library (`OPENMC_CROSS_SECTIONS`).
 The shared biased source uses features missing in 0.15.2.
 
 From `piles/`, choose the appropriate command.
@@ -296,11 +297,13 @@ Pass `--case-dir DIR` to use `DIR/c05/`. Existing statepoints block a new
 run or export in that directory. The pilot uses 100 batches of 100,000
 source neutrons and writes only the final statepoint to limit disk usage.
 
-The 51 × 51 × 51 mesh spans x = −10 to 40.48 cm and y,z = ±25.24 cm.
-This gives a pitch of 50.48/51 ≈ 0.990 cm, with the collimator mouth at
-the upstream edge. Each voxel averages over all materials it intersects.
-Both tallies use neutron track length. Each mean and standard error is
-multiplied by 5 × 10⁸ source neutrons/s and divided by voxel volume.
+C05 and C06 use a 40 × 40 × 40 field mesh with 1.27 cm (½ inch) pixels.
+It starts at the collimator exit and spans x = −10 to 40.80 cm and
+y,z = ±25.40 cm. This preserves the 10 cm gap and provides 10.32 cm of
+downstream coverage and 10.16 cm on the sides. The axis lies on voxel
+edges. The near-axis profile uses y = z = +0.635 cm, and the XY cooling
+animation uses the slice centered at z = +0.635 cm. Each voxel averages over all materials it intersects.
+Each flux mean and standard error is multiplied by 5 × 10⁸ source neutrons/s and divided by voxel volume.
 
 - `flux.npz` stores `flux` and `flux_std_err` in (x,y,z) order and
   `spectrum` and `spectrum_std_err` in (x,y,z,energy) order, all in n/cm²/s.
@@ -317,5 +320,80 @@ multiplied by 5 × 10⁸ source neutrons/s and divided by voxel volume.
   (bin flux divided by Δln E, excluding guard bins). Check the bin errors
   in the archive before interpreting sparse spectra.
 
-Run `python tests/010_pile_c_flux/test_c_flux.py` for XML and synthetic
-analysis checks without transport.
+The pile-only 24³ activation and photon source mesh has 1.27 cm spacing. Its cells align
+with the DU boundaries, with 4³ cells in each cube. `activation.npz`
+contains `reactions_per_s` and `std_err_per_s` in (x,y,z,nuclide,reaction)
+order and the corresponding `nuclides` and `reactions` labels. Rates are
+integrated per voxel. C06 requires half-inch C05 results on both grids.
+Use a fresh `--case-dir` for both steps if you have an older run.
+
+### C06 beam-off gamma field
+
+Run C05 first. C06 reads `c05/inputs.json` and `c05/activation.npz`.
+Use the same neutron and photon data library as C02. Set `OPENMC_CHAIN_FILE`
+to the C03 fast depletion chain XML or supply `--chain-file PATH`.
+No C02–C04 output files are required. From `piles/`:
+
+```sh
+python pileC06.py --export-only     # Optional input inspection after C05
+python pileC06.py                   # All 18 photon runs and the cooling summary
+python pileC06.py --time-s 0        # Alternatively, a single time in seconds
+python pileC06.py --analyze-only    # Reprocess all saved C06 statepoints
+python pileC06.py --summarize-only  # Rebuild the time series from flux archives
+```
+
+On the cluster, submit `sbatch batch_pileC06.sh` after C05 completes.
+Each array task handles one cooling time. Once all tasks finish, run
+`python pileC06.py --summarize-only` in the same case. Local and array
+runs use 100 batches of 100,000 photon histories per time. Each time has
+its own final statepoint under `c06/t+XXXXXXs/`. A matching existing
+statepoint is reused. Changed inputs require a fresh case directory.
+
+C06 uses the C03 one-hour irradiation and 18 cooling snapshots at 0, 10,
+60, 300, 450, 600, 900 and 1800 seconds, then 1, 2, 4, 8, 12, 17, 24, 29,
+36 and 48 hours. The 0 s snapshot is immediately after shutdown. The D–T
+source and prompt field are absent.
+
+For each initial target and reaction, a constant unit production rate
+feeds its products during irradiation. CRAM48 evolves the products and
+descendants during irradiation and subsequent decay, using the C03
+14 MeV fission-yield selection. Multiplying this response by the C05
+reaction rates gives the local source for that channel. This fixed-rate
+approximation neglects target depletion and further neutron reactions on
+products. Daughters stay in their birth voxel. The passive DU component
+uses C04 equilibrium uniformly over the nine cubes. Facility activation
+and ambient background are excluded.
+
+Sources sample voxel positions uniformly within each contributing cell.
+Photon energies use emission bin midpoints from the C03 grid refined at
+the two comparison windows. The 1 keV transport cutoff applies. Each
+`inputs.json` records photon emission rates by channel and their total.
+The source probabilities sum to one. Flux normalization uses the total
+photons/s at that time and the field voxel volume. Reported uncertainties
+cover photon transport only. Inspect C05 reaction uncertainties separately.
+
+#### Comparing detector locations
+
+- `c06/cooling.csv` and `cooling.png` compare six voxel centers near the
+  face centers about 5 cm outside the pile. The CSV includes coordinates,
+  total flux, its standard error and three energy bands. `cooling.gif`
+  shows the near-central XY plane using a common color scale. Each frame is
+  one snapshot and the time intervals vary.
+- Each time folder contains `flux.npz` in the C05 field format, in
+  photons/cm²/s, plus maps for total flux, uncertainty, four broad bands
+  separated at 500 keV, 1 MeV and 2 MeV, and two narrow windows.
+  `beam_axis.png` shows the axial profile and five spectra.
+- In C05 and each C06 time folder, `faces.png` and `faces_error.png`
+  show slices about 5 cm outside all six faces. Each panel labels the
+  actual coordinate and outlines the pile projection. The top row shows
+  −x, −y and −z, the bottom row +x, +y and +z. The source side is −x.
+- `air_flux.csv` lists all wholly external voxels with centers in cm,
+  flux and standard error, and relative error in percent. Zero flux has
+  undefined relative error (`nan`). Use zero-based `i,j,k` to extract
+  `spectrum[i,j,k,:]`. C06 adds integrated flux in 510–512 keV,
+  1000.03–1002.03 keV and ≥2 MeV. These windows include scattered photons
+  and any overlapping emissions. Detector geometry, efficiency, shielding
+  and energy resolution are outside this field calculation.
+
+Run `python tests/010_pile_c_flux/test_c_flux.py` for XML, synthetic
+activation, decay and field-analysis checks without transport.
