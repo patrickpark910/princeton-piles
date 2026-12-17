@@ -1,0 +1,91 @@
+{
+  "excalibur_mode": "coll1",
+  "standoff_cm": 4.0,
+  "source_to_face_cm": 64.96000000000001,
+  "air_enclosure_lower_xyz_cm": [
+    -130.92000000000002,
+    -65.96000000000001,
+    -45.64
+  ],
+  "air_enclosure_upper_xyz_cm": [
+    116.0,
+    65.96000000000001,
+    60.38388195004393
+  ],
+  "width_cm": 29.4,
+  "height_cm": 29.4,
+  "depth_cm": 29.4,
+  "neutrons": 100000,
+  "cycles": 100,
+  "cross_sections": "/scratch/gpfs/RJG/data/endf-b8.1-hdf5/cross_sections.xml",
+  "temperature_K": 294,
+  "source_neutrons_per_s": 500000000,
+  "du_code": "9b",
+  "cube_count": 9,
+  "cube_edge_cm": 5.08,
+  "du_density_g_cm3": 18.9,
+  "u235_wt_percent": 0.2,
+  "cube_grid_shape_xyz": [
+    5,
+    5,
+    5
+  ],
+  "cube_centers_xyz_cm": [
+    [
+      4.54,
+      10.16,
+      -10.16
+    ],
+    [
+      24.86,
+      10.16,
+      -10.16
+    ],
+    [
+      4.54,
+      -10.16,
+      -10.16
+    ],
+    [
+      24.86,
+      -10.16,
+      -10.16
+    ],
+    [
+      14.7,
+      0.0,
+      0.0
+    ],
+    [
+      4.54,
+      10.16,
+      10.16
+    ],
+    [
+      24.86,
+      10.16,
+      10.16
+    ],
+    [
+      4.54,
+      -10.16,
+      10.16
+    ],
+    [
+      24.86,
+      -10.16,
+      10.16
+    ]
+  ],
+  "border_width_cm": 2.0,
+  "border_height_cm": 2.0,
+  "border_depth_cm": 2.0,
+  "u238_kg": 22.254917657817597,
+  "pile_volume_liters": 25.412183999999996,
+  "ptfe_liters": 24.232315391999997,
+  "ptfe_density_g_cm3": 2.2,
+  "ptfe_mass_kg": 53.3110938624,
+  "loading_kg_u238_per_m3_ptfe": 918.3983163723921,
+  "flibe_reference_density_g_cm3": 1.95,
+  "loading_kg_u238_per_m3_flibe_equivalent": 814.0348713300747
+}
