@@ -21,4 +21,10 @@ B       Excalibur with P385 A3083 generator in concrete room
 
 B01     Varied z
 
+------------------------------------------------------------------------
+C       Excalibur with P383 generator in air (5e8 n/s)
+        9x 2" DU cubes in square lattice
+        Fixed source calculation
+        Pile 29.4 x 29.4 x 29.4 cm
+
 
