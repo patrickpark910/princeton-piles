@@ -7,3 +7,5 @@ node_modules/
 piles/tests/003_excalibur/outputs/
 /piles/outputs/**/c05/**/statepoint.*.h5
 /piles/outputs/**/c06/**/statepoint.*.h5
+/piles/outputs/**/c05/**/*.npz
+/piles/outputs/**/c06/**/*.npz
